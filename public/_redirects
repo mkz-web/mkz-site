@@ -5,3 +5,13 @@
 /conseils/seo/pourquoi-mon-site-napparait-pas-sur-google /conseils/seo/pourquoi-mon-site-n-apparait-pas-sur-google/ 301
 /conseils/referencement-ia/ai-overview-france/ /conseils/referencement-ia/ai-overviews-france/ 301
 /conseils/referencement-ia/ai-overview-france /conseils/referencement-ia/ai-overviews-france/ 301
+# Adresses courtes des réseaux sociaux (29/11/2026) : à taper en fin de vidéo ou à poser en bio. Redirection
+# temporaire (302) vers l'audit GEO, avec la source pour GA4. Aucune page du site ne porte ces chemins.
+/tiktok /audit-geo/?utm_source=tiktok&utm_medium=social&utm_campaign=test-tiktok 302
+/tiktok/ /audit-geo/?utm_source=tiktok&utm_medium=social&utm_campaign=test-tiktok 302
+/youtube /audit-geo/?utm_source=youtube&utm_medium=social&utm_campaign=shorts 302
+/youtube/ /audit-geo/?utm_source=youtube&utm_medium=social&utm_campaign=shorts 302
+/instagram /audit-geo/?utm_source=instagram&utm_medium=social&utm_campaign=reels 302
+/instagram/ /audit-geo/?utm_source=instagram&utm_medium=social&utm_campaign=reels 302
+/malt /audit-geo/?utm_source=malt&utm_medium=referral&utm_campaign=profil 302
+/malt/ /audit-geo/?utm_source=malt&utm_medium=referral&utm_campaign=profil 302
