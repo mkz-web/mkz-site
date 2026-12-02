@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "AI Overviews en France : l'effet réel pour un artisan",
   "metaDescription": "AI Overviews est en France depuis le 22 juillet 2026. Ce que Google affiche sur « plombier Meaux », ce que nos chiffres montrent, et les trois gestes utiles.",
   "datePublished": "2026-09-14",
-  "dateModified": "2026-09-14",
+  "dateModified": "2026-12-02",
   "readingMinutes": 10,
   "excerpt": "Google affiche des réponses écrites par son IA en France depuis le 22 juillet 2026. Avant de vous dire que tout change, j'ai regardé ce qu'il affiche vraiment sur les recherches d'un plombier de Meaux, lu les deux études sérieuses sur les clics, et relu nos propres chiffres. Voici ce que **AI Overviews en France** change pour vous, et ce qui ne change pas.",
   "tldr": [
@@ -246,7 +246,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "**3. Ouvrez le rapport IA de votre Search Console, et ne vous excluez pas.** Depuis le 31 août 2026, chaque site a un rapport « IA générative dans les résultats de recherche » (les impressions et les pages, pas les clics) et un réglage pour sortir de ces fonctions. Google écrit que ce contrôle « n'est pas utilisé comme un signal de classement pour les résultats de recherche en dehors des fonctionnalités d'IA générative » (Google France, 22 juillet 2026) et que les sites qui se retirent ne reçoivent ni trafic ni impressions de ces fonctions (blog Google, 3 juin 2026, mis à jour le 31 août, traduit). Se retirer, c'est disparaître de la réponse que votre client lit. Ne le faites pas. Pour savoir si ChatGPT, Perplexity ou l'Aperçu IA de Google vous citent, notre [protocole de mesure de la visibilité IA](/conseils/referencement-ia/mesurer-visibilite-ia/) est public."
+      "text": "**3. Ouvrez le [rapport IA de votre Search Console](/conseils/referencement-ia/clics-apercus-ia-search-console/), et ne vous excluez pas.** Depuis le 31 août 2026, chaque site a un rapport « IA générative dans les résultats de recherche » (les impressions, les pages et, depuis décembre 2026, les clics) et un réglage pour sortir de ces fonctions. Google écrit que ce contrôle « n'est pas utilisé comme un signal de classement pour les résultats de recherche en dehors des fonctionnalités d'IA générative » (Google France, 22 juillet 2026) et que les sites qui se retirent ne reçoivent ni trafic ni impressions de ces fonctions (blog Google, 3 juin 2026, mis à jour le 31 août, traduit). Se retirer, c'est disparaître de la réponse que votre client lit. Ne le faites pas. Pour savoir si ChatGPT, Perplexity ou l'Aperçu IA de Google vous citent, notre [protocole de mesure de la visibilité IA](/conseils/referencement-ia/mesurer-visibilite-ia/) est public."
     },
     {
       "type": "cta",
