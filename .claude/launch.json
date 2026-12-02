@@ -20,6 +20,12 @@
       "port": 8789
     },
     {
+      "name": "mkz-suivi-publications",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["_research/suivi-publications/banc/servir.mjs", "--port", "8796"],
+      "port": 8796
+    },
+    {
       "name": "mkz-out",
       "runtimeExecutable": "py",
       "runtimeArgs": ["-m", "http.server", "8787", "-d", "out"],
