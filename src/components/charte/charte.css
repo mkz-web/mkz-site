@@ -247,7 +247,7 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte .anim__cartes span { border-radius: 1.8cqw; background: #F3F0F8; }
 .charte .anim__pastille { position: absolute; display: inline-flex; align-items: center; gap: 1.4cqw; padding: 1.5cqw 2.6cqw 1.5cqw 1.6cqw; border-radius: 99px; background: #fff; box-shadow: var(--ombre-forte); font: 600 2.4cqw/1 var(--f-texte); color: var(--nuit); white-space: nowrap; }
 .charte .anim__pastille svg { width: 4cqw; height: 4cqw; padding: .8cqw; border-radius: 50%; background: #FBE9F2; fill: none; stroke: var(--rose-profond); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.charte .anim__enligne { left: 4%; top: 72%; }
+.charte .anim__enligne { left: 4%; top: 69%; }
 .charte .anim__optim { right: 0; top: 33%; width: 41%; }
 .charte .anim__jauges { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.9cqw; }
 .charte .anim__jauges li { display: grid; grid-template-columns: 11cqw 1fr; align-items: center; gap: 1.6cqw; font: 500 1.9cqw/1 var(--f-texte); color: var(--texte-doux); }
