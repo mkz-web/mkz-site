@@ -30,7 +30,9 @@ import { CONSENT_OPEN_EVENT, readConsent, writeConsent } from "@/lib/consent";
 //
 // Gabarit : barre en bas de l'écran sur mobile (le défaut hu-manity couvrait
 // 548 px sur 812, soit 67 % de l'écran, mesuré le 21/08/2026), carte en bas à
-// gauche à partir de 768 px. Invariant à mesurer après tout changement :
+// gauche à partir de 768 px. Sur une page à sommaire latéral (articles, pages légales), à partir de
+// 1 001 px, la carte passe sous la colonne de texte et s'allonge : le sommaire reste lisible et
+// cliquable. Invariant à mesurer après tout changement :
 // hauteur du bandeau ≤ 40 % d'un viewport de 812 px à 375 px de large.
 
 // Habillage de la nouvelle charte (22/10/2026) : polices, couleurs et boutons de la maquette codée
@@ -48,6 +50,14 @@ const C = {
   ombre: "var(--ombre-forte, 0 34px 60px -28px rgba(42, 64, 137, .55), 0 4px 14px rgba(32, 39, 72, .08))",
   filet: "rgba(32, 39, 72, .14)",
 };
+
+// Mêmes mesures que .art-corps (pages.css) : sommaire 240 px, colonne de 720 px, écart entre les deux.
+const ECART = "clamp(32px, 5vw, 80px)";
+const avecSommaire = (regles: string) => `
+  @media (min-width: 1001px) {
+    html:has(.art-cote) & { ${regles} }
+  }
+`;
 
 const Dialog = styled.section`
   position: fixed;
@@ -76,6 +86,12 @@ const Dialog = styled.section`
     box-shadow: ${C.ombre};
     padding: 22px 24px;
   }
+
+  ${avecSommaire(`
+    left: max(256px + ${ECART}, 50% - 240px + ${ECART} / 2);
+    right: max(16px, 50% - 480px - ${ECART} / 2);
+    max-width: none;
+  `)}
 `;
 
 const Title = styled.p`
@@ -153,6 +169,8 @@ const Actions = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+
+  ${avecSommaire("grid-auto-flow: column; grid-auto-columns: auto; column-gap: 14px;")}
 `;
 
 const Btn = styled.button<{ primary?: boolean }>`
@@ -173,6 +191,7 @@ const Btn = styled.button<{ primary?: boolean }>`
 
 const Customise = styled.button`
   grid-column: 1 / -1;
+  ${avecSommaire("grid-column: auto;")}
   min-height: 44px;
   padding: 8px;
   background: none;
