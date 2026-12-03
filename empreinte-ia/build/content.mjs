@@ -365,10 +365,20 @@ function paragraphes(texte) {
  * unique. Le JSON-LD reprend mot pour mot le texte affiche : toute divergence
  * serait une penalite au referencement.
  */
+/** Insecables francaises de la FAQ (meme regle que src/lib/typo.ts) : aucun mot ne change. */
+function espacesFr(texte) {
+  const nb = String.fromCharCode(160);
+  return texte
+    .replace(/ ([?!;:])(?=[\s)»"]|$)/g, nb + '$1')
+    .replace(/« /g, '«' + nb)
+    .replace(/ »/g, nb + '»')
+    .replace(/(\d) (?=[€%])/g, '$1' + nb);
+}
+
 export function renderFaq(faq, figures) {
   const entrees = faq.questions.map((q) => {
-    const question = injectFigures(q.question, figures, `faq ${q.id}`);
-    const blocs = paragraphes(injectFigures(q.answer, figures, `faq ${q.id}`));
+    const question = espacesFr(injectFigures(q.question, figures, `faq ${q.id}`));
+    const blocs = paragraphes(injectFigures(q.answer, figures, `faq ${q.id}`)).map(espacesFr);
     return { id: q.id, question, blocs, texte: blocs.join(' ') };
   });
 

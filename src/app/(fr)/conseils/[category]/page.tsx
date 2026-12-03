@@ -10,6 +10,7 @@ import {
 import type { CategorySlug } from "@/lib/articles/types";
 import { articleListSchema, breadcrumbSchema, collectionPageSchema } from "@/lib/schema";
 import RubriqueCharte from "@/components/charte/pages/RubriqueCharte";
+import { espacesFr, espacesInline } from "@/lib/typo";
 import { versCarte } from "@/components/charte/contenu";
 
 export function generateStaticParams() {
@@ -73,8 +74,8 @@ export default async function CategoryPage({
         url={url}
         name={cat.name}
         title={cat.title}
-        intro={cat.intro}
-        pillar={cat.pillar}
+        intro={cat.intro.map(espacesInline)}
+        pillar={{ ...cat.pillar, label: espacesFr(cat.pillar.label) }}
         articles={list.map(versCarte)}
         autres={categories
           .filter((c) => c.slug !== cat.slug)

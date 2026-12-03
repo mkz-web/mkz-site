@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createMetadata } from "@/lib/metadata";
 import JsonLd from "@/lib/JsonLd";
 import { breadcrumbSchema, faqSchema, SITE } from "@/lib/schema";
+import { espacesFaq } from "@/lib/typo";
 import { type AuditFaqItem, type AuditPageContent } from "@/components/audit/AuditContent";
 import AuditCharte from "@/components/charte/pages/AuditCharte";
 
@@ -32,7 +33,7 @@ export const metadata: Metadata = createMetadata("fr", {
   path: "/audit-seo/",
 });
 
-const faq: AuditFaqItem[] = [
+const faqBrute: AuditFaqItem[] = [
   {
     q: "C'est quoi, un audit SEO ?",
     a: "C'est le contrôle technique de votre site. Comme pour une voiture, on ne devine pas l'état du moteur en regardant la carrosserie : on branche les instruments et on mesure. L'audit SEO vérifie que Google peut trouver votre site, le comprendre et lui faire confiance. Cet outil fait la version express de ce contrôle : 20 points mesurés en une minute, au moment où vous cliquez.",
@@ -58,6 +59,8 @@ const faq: AuditFaqItem[] = [
     a: "Trois chemins. Vous corrigez vous-même : le détail affiché suffit pour les défauts simples. Vous demandez le rapport gratuit : Mickaël le prépare et vous l'envoie sous 24 h avec vos 3 priorités expliquées. Ou vous réservez directement 30 minutes gratuites pour en parler de vive voix. Dans les trois cas, vous savez où vous en êtes, chiffres à l'appui.",
   },
 ];
+// Affichée ET balisée avec les mêmes insécables
+const faq = espacesFaq(faqBrute);
 
 const content: AuditPageContent = {
   kicker: "Outil gratuit",

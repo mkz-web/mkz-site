@@ -20,7 +20,7 @@ export const homeFaqFr: HomeFaq[] = [
   },
   {
     q: "Combien de temps faut-il pour être visible sur Google ?",
-    a: "Personne ne peut vous donner une date honnête sans avoir regardé votre site et votre marché. Une fiche Google bien remplie bouge en quelques semaines ; le référencement d'un site se joue en mois. D'où le diagnostic gratuit de 30 minutes, puis un plan avec des étapes datées.",
+    a: "Personne ne peut vous donner une date honnête sans avoir regardé votre site et votre marché. Une fiche Google bien remplie bouge en quelques semaines ; le référencement d'un site se joue en mois. D'où le diagnostic gratuit de 30 minutes, puis un plan avec des étapes datées.",
   },
   {
     q: "Vous garantissez la première page de Google ?",

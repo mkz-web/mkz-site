@@ -4,6 +4,7 @@ import JsonLd from "@/lib/JsonLd";
 import { articles, categories, articlesByCategory } from "@/lib/articles";
 import { articleListSchema, breadcrumbSchema, collectionPageSchema } from "@/lib/schema";
 import ConseilsCharte from "@/components/charte/pages/ConseilsCharte";
+import { espacesFr } from "@/lib/typo";
 import { versCarte } from "@/components/charte/contenu";
 
 export const metadata: Metadata = createMetadata("fr", {
@@ -48,7 +49,7 @@ export default function ConseilsPage() {
         rubriques={categories.map((c) => ({
           slug: c.slug,
           name: c.name,
-          description: c.description,
+          description: espacesFr(c.description),
           url: `/conseils/${c.slug}/`,
           articles: articlesByCategory(c.slug).map(versCarte),
         }))}

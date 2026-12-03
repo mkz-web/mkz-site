@@ -939,3 +939,8 @@
 }
 /* Bloc « Audit GEO » du hub, sur fond lavande : l'étiquette garde sa pastille visible (fond blanc) */
 .charte #audit-geo .outil__num { background: #fff; }
+
+/* Intégration (03/12/2026) : les insécables françaises soudent le dernier mot d'un titre à son
+   deux-points. Un titre ne se coupe dans un mot que s'il dépasserait l'écran (lettres élargies par
+   le lecteur, WCAG 1.4.12 : 374 px mesurés à 360 sur un titre d'article). */
+.charte h1, .charte h2, .charte h3 { overflow-wrap: break-word; }

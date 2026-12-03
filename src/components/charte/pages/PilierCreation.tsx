@@ -10,6 +10,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
+import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/creation-site-internet";
 import { ficheGoogle } from "@/content/avis-google";
 import "@/components/charte/metier.css";
@@ -100,8 +101,8 @@ export default function PilierCreation() {
             <p data-revele="">Un site internet professionnel est devenu l’équipement de base d’une entreprise artisanale. 65 % des TPE-PME françaises possèdent un site présentant leur activité, selon le Baromètre France Num 2025 (DGE/CREDOC, septembre 2025). Mais dans le bâtiment, elles ne sont que 53,4 % (exploitation du Baromètre publiée sur data.gouv.fr, mai 2026). Autrement dit : près d’un artisan sur deux n’a pas de site. Votre concurrent direct, probablement non plus. Et pour être trouvé avant même d’avoir un site, il y a la fiche : <Link href="/conseils/seo/comment-apparaitre-sur-google/">comment apparaître sur Google gratuitement</Link>.</p>
             <h3 className="titre-3" data-revele="">Ce que disent les chiffres officiels</h3>
             <ul className="stats" data-revele-groupe="">
-              <li className="stat"><strong><span className="stat__num"><span data-compte="48">48</span> %</span> des TPE-PME</strong> citent l’acquisition de nouveaux clients comme premier bénéfice de leur site, loin devant l’image de modernité (39 %), selon le Baromètre France Num 2025.</li>
-              <li className="stat"><strong><span className="stat__num"><span data-compte="51">51</span> %</span> des TPE-PME</strong> obtiennent au moins 5 % de leurs clients via internet, soit 8 points de plus qu’en 2022 (Baromètre France Num 2025).</li>
+              <li className="stat"><strong><span className="stat__num"><span data-compte="48">48</span> %</span> des TPE-PME</strong> citent l’acquisition de nouveaux clients comme premier bénéfice de leur site, loin devant l’image de modernité (39 %), selon le Baromètre France Num 2025.</li>
+              <li className="stat"><strong><span className="stat__num"><span data-compte="51">51</span> %</span> des TPE-PME</strong> obtiennent au moins 5 % de leurs clients via internet, soit 8 points de plus qu’en 2022 (Baromètre France Num 2025).</li>
               <li className="stat stat--conclusion"><svg className="ico" aria-hidden="true"><use href="#i-coche"/></svg>Un site n’est donc pas une dépense d’image : c’est un outil qui ramène des chantiers.</li>
             </ul>
             <h3 className="titre-3" data-revele="">Votre fiche Google ne suffit plus, et elle ne vous appartient pas</h3>
@@ -361,7 +362,7 @@ export default function PilierCreation() {
           <p className="faq__note">Votre question n’est pas dans la liste ci-dessous ? Posez-la de vive voix, on y répond en trente minutes. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
           <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
           <div className="faq">
-            {pillar.faq.map((f) => (
+            {espacesFaq(pillar.faq).map((f) => (
               <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
             ))}
           </div>

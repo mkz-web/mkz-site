@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createMetadata } from "@/lib/metadata";
 import JsonLd from "@/lib/JsonLd";
 import { breadcrumbSchema, faqSchema, SITE } from "@/lib/schema";
+import { espacesFaq } from "@/lib/typo";
 import { type TarifsFaqItem } from "@/components/TarifsContent";
 import TarifsCharte from "@/components/charte/pages/TarifsCharte";
 
@@ -36,7 +37,7 @@ export const metadata: Metadata = createMetadata("fr", {
   path: "/tarifs/",
 });
 
-const faq: TarifsFaqItem[] = [
+const faqBrute: TarifsFaqItem[] = [
   {
     q: "Le référencement est-il inclus dans la création du site ?",
     a: "Oui, et c'est le cœur de notre approche : nous ne vendons pas « un site », nous vendons un service packagé. Chaque formule est livrée avec son optimisation SEO complète (mots-clés mesurés, balises, vitesse, sitemap, Google Search Console), son balisage pour les moteurs IA et ses premiers liens entrants : fiche Google Business reliée et annuaires de référence de votre métier. Un site sans référencement est une carte de visite rangée dans un tiroir.",
@@ -74,6 +75,8 @@ const faq: TarifsFaqItem[] = [
     a: "Le détail des pages, la rédaction des textes, l'optimisation pour Google (mots-clés, balises, vitesse, Search Console), la connexion à votre fiche Google, l'hébergement et le nom de domaine à votre nom, la formation à la mise à jour, et le prix de la maintenance. Ce qui n'y figure pas sera facturé plus tard : notre guide sur le prix d'un site internet décortique un devis ligne par ligne.",
   },
 ];
+// Affichée ET balisée avec les mêmes insécables
+const faq = espacesFaq(faqBrute);
 
 // OfferCatalog : le validateur (validate-out.mjs) n'applique la règle « item »
 // qu'aux @type ItemList stricts ; l'OfferCatalog suit le modèle schema.org

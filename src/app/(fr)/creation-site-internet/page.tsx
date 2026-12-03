@@ -3,6 +3,7 @@ import { createMetadata } from "@/lib/metadata";
 import JsonLd from "@/lib/JsonLd";
 import { breadcrumbSchema, faqSchema, SITE } from "@/lib/schema";
 import PilierCreation from "@/components/charte/pages/PilierCreation";
+import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/creation-site-internet";
 
 const URL = `${SITE}/creation-site-internet/`;
@@ -31,7 +32,7 @@ const serviceSchema = {
 };
 
 export default function CreationSiteInternetPage() {
-  const faq = faqSchema(pillar.faq);
+  const faq = faqSchema(espacesFaq(pillar.faq));
   return (
     <>
       <JsonLd data={serviceSchema} />

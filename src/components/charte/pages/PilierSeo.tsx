@@ -10,6 +10,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
+import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/referencement-seo";
 import { ficheGoogle } from "@/content/avis-google";
 import "@/components/charte/metier.css";
@@ -163,9 +164,9 @@ export default function PilierSeo() {
               <div className="fiche coeur__fiche" aria-hidden="true">
                 <div className="fiche__tete"><span className="fiche__logo"></span><p><b>Votre entreprise</b><small><i>★★★★★</i> 5,0 · Ouvert</small></p></div>
                 <ul className="fiche__actions">
-                  <li><svg><use href="#i-repere"/></svg>Itinéraire<b><span data-compte="40.4">40,4</span> %</b></li>
-                  <li><svg><use href="#i-vitrine"/></svg>Site web<b><span data-compte="30.1">30,1</span> %</b></li>
-                  <li><svg><use href="#i-tel"/></svg>Appeler<b><span data-compte="29.5">29,5</span> %</b></li>
+                  <li><svg><use href="#i-repere"/></svg>Itinéraire<b><span data-compte="40.4">40,4</span> %</b></li>
+                  <li><svg><use href="#i-vitrine"/></svg>Site web<b><span data-compte="30.1">30,1</span> %</b></li>
+                  <li><svg><use href="#i-tel"/></svg>Appeler<b><span data-compte="29.5">29,5</span> %</b></li>
                   </ul>
               </div>
             </figure>
@@ -389,7 +390,7 @@ export default function PilierSeo() {
           <p className="faq__note">Votre question n’est pas dans la liste ci-dessous ? Posez-la de vive voix, on y répond en trente minutes. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
           <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
           <div className="faq">
-            {pillar.faq.map((f) => (
+            {espacesFaq(pillar.faq).map((f) => (
               <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
             ))}
           </div>

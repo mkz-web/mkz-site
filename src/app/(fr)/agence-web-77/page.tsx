@@ -3,6 +3,7 @@ import { createMetadata } from "@/lib/metadata";
 import JsonLd from "@/lib/JsonLd";
 import { breadcrumbSchema, faqSchema, SITE } from "@/lib/schema";
 import PilierAgence77 from "@/components/charte/pages/PilierAgence77";
+import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/agence-web-77";
 
 const URL = `${SITE}/agence-web-77/`;
@@ -33,7 +34,7 @@ const serviceSchema = {
 };
 
 export default function AgenceWeb77Page() {
-  const faq = faqSchema(pillar.faq);
+  const faq = faqSchema(espacesFaq(pillar.faq));
   return (
     <>
       <JsonLd data={serviceSchema} />

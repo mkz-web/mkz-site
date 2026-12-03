@@ -156,7 +156,7 @@ function controlerFaq(html, entrees) {
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
-    .replace(/\s+/g, ' ');
+    .replace(/[ \t\r\n]+/g, ' ');
 
   for (const entree of entrees) {
     if (!visible.includes(entree.question)) {

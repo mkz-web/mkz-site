@@ -3,6 +3,7 @@ import { createMetadata } from "@/lib/metadata";
 import JsonLd from "@/lib/JsonLd";
 import { breadcrumbSchema, faqSchema, SITE } from "@/lib/schema";
 import PilierSeo from "@/components/charte/pages/PilierSeo";
+import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/referencement-seo";
 
 const URL = `${SITE}/referencement-seo/`;
@@ -31,7 +32,7 @@ const serviceSchema = {
 };
 
 export default function ReferencementSeoPage() {
-  const faq = faqSchema(pillar.faq);
+  const faq = faqSchema(espacesFaq(pillar.faq));
   return (
     <>
       <JsonLd data={serviceSchema} />

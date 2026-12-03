@@ -9,6 +9,7 @@
 import Link from "next/link";
 import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
+import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/referencement-ia";
 import { ficheGoogle } from "@/content/avis-google";
 import "@/components/charte/metier.css";
@@ -271,7 +272,7 @@ export default function PilierIa() {
           <p className="faq__note">Votre question n’est pas dans la liste ci-dessous ? Posez-la de vive voix, on y répond en trente minutes. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
           <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
           <div className="faq">
-            {pillar.faq.map((f) => (
+            {espacesFaq(pillar.faq).map((f) => (
               <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
             ))}
           </div>

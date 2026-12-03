@@ -360,7 +360,7 @@ export const ui: Record<Locale, UiStrings> = {
     switcher: {
       label: "Langue",
       otherName: "English",
-      noCounterpart: "Cette page n'existe pas en anglais : direction l'accueil anglais",
+      noCounterpart: "Cette page n'existe pas en anglais : direction l'accueil anglais",
     },
     pillar: {
       breadcrumbAria: "Fil d'Ariane",
@@ -368,11 +368,11 @@ export const ui: Record<Locale, UiStrings> = {
       faqTitle: "Questions fréquentes",
       ctaPrimary: "Réserver mon audit gratuit",
       phonePrefix: "ou",
-      fallbackPrefix: "Ou appelez directement :",
+      fallbackPrefix: "Ou appelez directement :",
       fallbackSuffix: "On décroche.",
-      midCtaBefore: "Une question sur « ",
-      midCtaAfter: " » ? Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair.",
-      preFaqCtaText: "Votre question n'est pas dans la liste ci-dessous ? Posez-la de vive voix, on y répond en trente minutes.",
+      midCtaBefore: "Une question sur « ",
+      midCtaAfter: " » ? Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair.",
+      preFaqCtaText: "Votre question n'est pas dans la liste ci-dessous ? Posez-la de vive voix, on y répond en trente minutes.",
     },
     article: {
       breadcrumbAria: "Fil d'Ariane",
@@ -412,7 +412,7 @@ export const ui: Record<Locale, UiStrings> = {
       taglineEm: "sonner",
       taglineAfter: " plus souvent.",
       cta: "Réserver mon audit gratuit",
-      phonePrefix: "ou directement :",
+      phonePrefix: "ou directement :",
       description:
         "Création de sites web et SEO pour artisans, commerçants et indépendants. Basés en Seine-et-Marne, partout en France.",
       legal: [
@@ -488,13 +488,13 @@ export const ui: Record<Locale, UiStrings> = {
       articleCount: (n) => `${n} article${n > 1 ? "s" : ""}`,
       ctaTitleBefore: "Besoin d'un ",
       ctaTitleEm: "coup de main",
-      ctaTitleAfter: " ?",
+      ctaTitleAfter: " ?",
       ctaText:
-        "Réservez un audit gratuit de 30 minutes : on analyse votre visibilité Google et vous repartez avec un plan d'action concret, que vous travailliez avec nous ou non.",
+        "Réservez un audit gratuit de 30 minutes : on analyse votre visibilité Google et vous repartez avec un plan d'action concret, que vous travailliez avec nous ou non.",
       ctaButton: "Réserver mon audit gratuit",
-      pillarPrompt: "Envie de déléguer plutôt que de tout faire vous-même ?",
+      pillarPrompt: "Envie de déléguer plutôt que de tout faire vous-même ?",
       tools: {
-        before: "Pas encore prêt à nous parler ? Deux outils gratuits mesurent votre situation sans inscription :",
+        before: "Pas encore prêt à nous parler ? Deux outils gratuits mesurent votre situation sans inscription :",
         label: "audit SEO + IA et empreinte d'une requête IA",
         href: "/outils/",
       },
@@ -508,7 +508,7 @@ export const ui: Record<Locale, UiStrings> = {
       calendlyDesc: "Audit gratuit de 30 min, sans engagement",
       labels: { phone: "Téléphone", email: "Email", address: "Adresse", hours: "Horaires" },
       addressLines: ["1 rue Françoise Sagan", "77230 Dammartin-en-Goële"],
-      hoursLines: ["Lundi - samedi : 9h - 21h", "Réponse sous 24 h garantie"],
+      hoursLines: ["Lundi - samedi : 9h - 21h", "Réponse sous 24 h garantie"],
       mapsLabel: "Voir sur Google Maps",
       explore: {
         label: "Avant de nous écrire",
@@ -529,7 +529,7 @@ export const ui: Record<Locale, UiStrings> = {
         messagePlaceholder: "Décrivez votre projet...",
         submit: "Envoyer le message",
         sending: "Envoi en cours...",
-        successTitle: "Message envoyé !",
+        successTitle: "Message envoyé !",
         successText: "Merci pour votre message. Je vous recontacte dans les 24h.",
         errorText:
           "Une erreur est survenue. Veuillez réessayer ou contactez-moi au 07 69 09 39 09.",
@@ -542,23 +542,23 @@ export const ui: Record<Locale, UiStrings> = {
       urlPlaceholder: "votre-site.fr",
       start: "Lancer l'audit gratuit",
       phases: {
-        origin: "Connexion au site : HTTPS et redirections...",
+        origin: "Connexion au site : HTTPS et redirections...",
         robots: "Lecture du robots.txt servi, des robots IA et du llms.txt...",
-        page: "Analyse de la page d'accueil : balises, données structurées, en-têtes...",
-        notfound: "Test d'une adresse inventée : vraie 404 ou soft-404...",
-        autorite: "Lecture de la base DataForSEO : liens entrants, positions sur Google France, trafic estimé...",
+        page: "Analyse de la page d'accueil : balises, données structurées, en-têtes...",
+        notfound: "Test d'une adresse inventée : vraie 404 ou soft-404...",
+        autorite: "Lecture de la base DataForSEO : liens entrants, positions sur Google France, trafic estimé...",
       },
       scoreTitle: "Votre score",
       scoreCaption: (points, max) => `${points} points sur ${max} mesurés à l'instant`,
       scoreScale:
-        "Technique et lisibilité IA : mesurées sur votre site à l'instant, rien n'est estimé. Autorité et positions : lues dans la base DataForSEO au moment du test, la seule façon de savoir qui vous cite et où Google vous affiche.",
+        "Technique et lisibilité IA : mesurées sur votre site à l'instant, rien n'est estimé. Autorité et positions : lues dans la base DataForSEO au moment du test, la seule façon de savoir qui vous cite et où Google vous affiche.",
       blocs: {
         technique: "Technique et hygiène SEO",
         ia: "Lisibilité par les IA",
         autorite: "Autorité et positions Google",
       },
       autoriteIndisponible:
-        "Autorité et positions non lues sur ce scan (plafond quotidien de lectures DataForSEO atteint, ou base injoignable) : elles figureront dans le rapport complet.",
+        "Autorité et positions non lues sur ce scan (plafond quotidien de lectures DataForSEO atteint, ou base injoignable) : elles figureront dans le rapport complet.",
       status: { ok: "OK", warn: "À améliorer", fail: "Défaut", na: "Non mesuré" },
       topTitle: "Vos priorités",
       allTitle: "Le détail des mesures",
@@ -593,11 +593,11 @@ export const ui: Record<Locale, UiStrings> = {
                 ? d.selfScan
                   ? `HTTPS servi, les variantes convergent vers ${d.origin} (variantes http non testables en auto-scan)`
                   : `HTTPS servi, toutes les variantes convergent vers ${d.origin}`
-                : `HTTPS servi, mais ${(d.distinctOrigins as string[]).length} adresses finales distinctes répondent : le site existe en double`
-              : "aucune variante HTTPS ne répond en 200 : le site n'est pas servi en sécurisé";
+                : `HTTPS servi, mais ${(d.distinctOrigins as string[]).length} adresses finales distinctes répondent : le site existe en double`
+              : "aucune variante HTTPS ne répond en 200 : le site n'est pas servi en sécurisé";
           case "robots-txt":
             return d.absent
-              ? "fichier absent : tout est autorisé par défaut, mais les moteurs préfèrent le trouver"
+              ? "fichier absent : tout est autorisé par défaut, mais les moteurs préfèrent le trouver"
               : d.starBlocked
                 ? "Disallow: / bloque tout le site pour tous les robots"
                 : `servi (${d.bytes} octets), pas de blocage global`;
@@ -606,44 +606,44 @@ export const ui: Record<Locale, UiStrings> = {
             const blocked = Object.keys(v).filter((b) => v[b] === "blocked");
             return blocked.length === 0
               ? "les 6 robots IA testés peuvent lire le site (GPTBot, ClaudeBot, PerplexityBot...)"
-              : `bloqués : ${blocked.join(", ")}. Un robot bloqué, c'est un moteur de réponse qui ne peut pas vous citer`;
+              : `bloqués : ${blocked.join(", ")}. Un robot bloqué, c'est un moteur de réponse qui ne peut pas vous citer`;
           }
           case "llms-txt":
             return d.status === 200 && !d.looksHtml
-              ? `servi (${d.bytes} octets) : les IA disposent d'un plan du site en clair`
+              ? `servi (${d.bytes} octets) : les IA disposent d'un plan du site en clair`
               : `absent (HTTP ${d.status || "aucune réponse"})`;
           case "sitemap":
             return d.url
               ? `${d.urlCount} URL(s), ${d.declared ? "déclaré dans le robots.txt" : "trouvé à /sitemap.xml sans être déclaré"}`
-              : "introuvable : les moteurs découvrent vos pages au hasard des liens";
+              : "introuvable : les moteurs découvrent vos pages au hasard des liens";
           case "indexabilite":
             return d.xRobotsTag || (d.metaRobots && /noindex/i.test(String(d.metaRobots)))
-              ? `noindex détecté (${d.xRobotsTag ? "en-tête X-Robots-Tag" : "meta robots"}) : la page demande à ne pas apparaître sur Google`
-              : "indexable : aucune balise noindex";
+              ? `noindex détecté (${d.xRobotsTag ? "en-tête X-Robots-Tag" : "meta robots"}) : la page demande à ne pas apparaître sur Google`
+              : "indexable : aucune balise noindex";
           case "title":
             return d.title
-              ? `${d.length} caractères (plafond SERP : 65)${Number(d.length) > 65 ? " : Google le tronquera" : ""}`
-              : "balise absente : Google invente votre titre à votre place";
+              ? `${d.length} caractères (plafond SERP : 65)${Number(d.length) > 65 ? " : Google le tronquera" : ""}`
+              : "balise absente : Google invente votre titre à votre place";
           case "meta-description":
             return d.description
-              ? `${d.length} caractères (plafond : 160)${Number(d.length) > 160 ? " : elle sera tronquée" : ""}`
-              : "absente : Google choisit lui-même l'extrait affiché";
+              ? `${d.length} caractères (plafond : 160)${Number(d.length) > 160 ? " : elle sera tronquée" : ""}`
+              : "absente : Google choisit lui-même l'extrait affiché";
           case "h1-hn":
             return d.h1Count === 1
               ? d.levelSkip
                 ? "un seul H1, mais la hiérarchie saute un niveau"
                 : "un seul H1, hiérarchie propre"
               : d.h1Count === 0
-                ? "aucun H1 : la page n'annonce pas son sujet"
-                : `${d.h1Count} balises H1 : une seule attendue`;
+                ? "aucun H1 : la page n'annonce pas son sujet"
+                : `${d.h1Count} balises H1 : une seule attendue`;
           case "viewport":
             return d.present
               ? "balise viewport présente"
-              : "balise viewport absente : le rendu mobile n'est pas maîtrisé";
+              : "balise viewport absente : le rendu mobile n'est pas maîtrisé";
           case "json-ld":
             return Number(d.blocks) === 0
-              ? "aucune donnée structurée : vous ne dites rien aux moteurs de qui vous êtes"
-              : `${d.blocks} bloc(s), ${d.parsed} lisible(s)${(d.itemProblems as string[])?.length ? `, ${(d.itemProblems as string[]).length} défaut(s) de structure` : ""}. Types : ${(d.types as string[])?.join(", ") || "aucun"}`;
+              ? "aucune donnée structurée : vous ne dites rien aux moteurs de qui vous êtes"
+              : `${d.blocks} bloc(s), ${d.parsed} lisible(s)${(d.itemProblems as string[])?.length ? `, ${(d.itemProblems as string[]).length} défaut(s) de structure` : ""}. Types : ${(d.types as string[])?.join(", ") || "aucun"}`;
           case "images-alt":
             return Number(d.images) === 0
               ? "pas d'image sur la page d'accueil"
@@ -654,7 +654,7 @@ export const ui: Record<Locale, UiStrings> = {
               !d.frameProtection && "X-Frame-Options ou CSP",
               !d.hsts && "HSTS",
             ].filter(Boolean);
-            return manque.length ? `manquant(s) : ${manque.join(", ")}` : "les 3 en-têtes de base sont servis";
+            return manque.length ? `manquant(s) : ${manque.join(", ")}` : "les 3 en-têtes de base sont servis";
           }
           case "hygiene": {
             const manque = [
@@ -663,33 +663,33 @@ export const ui: Record<Locale, UiStrings> = {
               !d.favicon && "favicon",
               !d.openGraph && "balises Open Graph",
             ].filter(Boolean);
-            return manque.length ? `manquant(s) : ${manque.join(", ")}` : "lang, charset, favicon et Open Graph présents";
+            return manque.length ? `manquant(s) : ${manque.join(", ")}` : "lang, charset, favicon et Open Graph présents";
           }
           case "poids":
             return `HTML de ${d.htmlKb} Ko, ${d.resources} ressources référencées`;
           case "vraie-404":
             return d.soft
-              ? "une adresse inventée répond 200 : c'est un soft-404, Google s'en méfie"
+              ? "une adresse inventée répond 200 : c'est un soft-404, Google s'en méfie"
               : d.status === 404 || d.status === 410
                 ? `une adresse inventée répond bien ${d.status}`
-                : `réponse inattendue : HTTP ${d.status}`;
+                : `réponse inattendue : HTTP ${d.status}`;
           case "page":
             return `la page d'accueil ne répond pas en 200 (HTTP ${d.status})`;
           case "domaines-referents":
             return d.reason
               ? naAutoriteFr(d.reason)
               : Number(d.domaines) === 0
-                ? "aucun domaine ne pointe vers votre site dans la base DataForSEO : sans lien entrant, Google n'a pas de raison de vous faire confiance"
+                ? "aucun domaine ne pointe vers votre site dans la base DataForSEO : sans lien entrant, Google n'a pas de raison de vous faire confiance"
                 : `${d.domaines} domaine(s) référent(s), ${d.backlinks} lien(s) entrant(s) connus de DataForSEO`;
           case "spam-score":
             return d.reason
               ? naAutoriteFr(d.reason)
-              : `score de spam ${d.spam}/100 sur vos ${d.backlinks} liens entrants (base DataForSEO)${Number(d.spam) > 30 ? " : une part de vos liens vient de sites toxiques" : Number(d.spam) > 15 ? " : profil à surveiller" : " : profil propre"}`;
+              : `score de spam ${d.spam}/100 sur vos ${d.backlinks} liens entrants (base DataForSEO)${Number(d.spam) > 30 ? " : une part de vos liens vient de sites toxiques" : Number(d.spam) > 15 ? " : profil à surveiller" : " : profil propre"}`;
           case "mots-cles":
             return d.reason
               ? naAutoriteFr(d.reason)
               : Number(d.motsCles) === 0
-                ? "aucun mot-clé dans le top 100 de Google France (base DataForSEO) : personne ne vous trouve sans taper votre nom"
+                ? "aucun mot-clé dans le top 100 de Google France (base DataForSEO) : personne ne vous trouve sans taper votre nom"
                 : `${d.motsCles} mot(s)-clé(s) dans le top 100 de Google France, dont ${d.top10} en première page (base DataForSEO)`;
           case "trafic-estime":
             return d.reason
@@ -702,9 +702,9 @@ export const ui: Record<Locale, UiStrings> = {
         }
       },
       errors: {
-        cible: "Cette adresse n'est pas analysable : donnez un nom de domaine public, par exemple votre-site.fr.",
+        cible: "Cette adresse n'est pas analysable : donnez un nom de domaine public, par exemple votre-site.fr.",
         injoignable:
-          "Impossible de joindre ce site en HTTPS. Vérifiez l'adresse ; si elle est bonne, c'est déjà un constat : votre site n'est pas servi correctement.",
+          "Impossible de joindre ce site en HTTPS. Vérifiez l'adresse ; si elle est bonne, c'est déjà un constat : votre site n'est pas servi correctement.",
         serveur: "L'outil a rencontré un problème. Réessayez dans une minute.",
       },
       emailBox: {
@@ -713,18 +713,18 @@ export const ui: Record<Locale, UiStrings> = {
         emailLabel: "Votre email",
         emailPlaceholder: "vous@entreprise.fr",
         consentBefore:
-          "J'accepte que MKZ utilise mon email et l'adresse de mon site pour m'envoyer ce rapport et me recontacter à son sujet. Détails et droits : ",
+          "J'accepte que MKZ utilise mon email et l'adresse de mon site pour m'envoyer ce rapport et me recontacter à son sujet. Détails et droits : ",
         consentLink: "politique de confidentialité",
         submit: "Recevoir mon rapport",
         sending: "Envoi...",
-        successTitle: "C'est noté !",
+        successTitle: "C'est noté !",
         successText: "Votre rapport arrive sous 24 h ouvrées, préparé par un humain qui a regardé votre site.",
         errorText: "L'envoi a échoué. Réessayez, ou écrivez à contact@mkz-consulting.fr.",
         mailSubjectPrefix: "Lead audit SEO : ",
       },
       rescan: "Tester un autre site",
       copier: "Copier le lien de ce scan",
-      copie: "Lien copié !",
+      copie: "Lien copié !",
     },
     notFound: {
       title: "Page introuvable",
@@ -734,7 +734,7 @@ export const ui: Record<Locale, UiStrings> = {
     whatsapp: "Nous contacter sur WhatsApp",
     consent: {
       title: "Vos données, votre choix",
-      text: "Ce site utilise des cookies de mesure d'audience (Google Analytics 4 et Microsoft Clarity) pour comprendre comment il est utilisé et l'améliorer. Rien n'est déposé sans votre accord, et vous pouvez changer d'avis à tout moment. Détails :",
+      text: "Ce site utilise des cookies de mesure d'audience (Google Analytics 4 et Microsoft Clarity) pour comprendre comment il est utilisé et l'améliorer. Rien n'est déposé sans votre accord, et vous pouvez changer d'avis à tout moment. Détails :",
       privacy: "politique de confidentialité",
       privacyHref: "/politique-confidentialite/",
       acceptAll: "Tout accepter",
@@ -744,7 +744,7 @@ export const ui: Record<Locale, UiStrings> = {
       necessaryLabel: "Nécessaires",
       necessaryDesc: "Fonctionnement du site et mémorisation de votre choix. Toujours actifs.",
       audienceLabel: "Mesure d'audience",
-      audienceDesc: "Google Analytics 4 et Microsoft Clarity : pages vues, clics, défilement, jamais de publicité. Cookies _ga (13 mois), _clck (1 an), _clsk (1 jour).",
+      audienceDesc: "Google Analytics 4 et Microsoft Clarity : pages vues, clics, défilement, jamais de publicité. Cookies _ga (13 mois), _clck (1 an), _clsk (1 jour).",
       manage: "Gérer les cookies",
     },
   },

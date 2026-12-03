@@ -159,11 +159,11 @@ export default function AccueilContent() {
           <dl className="chiffres">
             <div className="chiffre">
               <span className="chiffre__ico" aria-hidden="true"><svg className="chiffre__anneau" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle className="chiffre__anneau-plein" cx="24" cy="24" r="19" style={{ "--p": ".93" } as CSSProperties}/></svg></span>
-              <dt>des Français lisent les avis en ligne avant de choisir un prestataire</dt><dd><span data-compte="93">93</span> %</dd>
+              <dt>des Français lisent les avis en ligne avant de choisir un prestataire</dt><dd><span data-compte="93">93</span> %</dd>
             </div>
             <div className="chiffre">
               <span className="chiffre__ico" aria-hidden="true"><svg className="ico ico--chaud"><use href="#i-etiquette"/></svg></span>
-              <dt>le site vitrine complet, textes et référencement inclus. En agence : 3 000 à 8 000 €</dt><dd><span data-compte="1490">1 490</span> € HT</dd>
+              <dt>le site vitrine complet, textes et référencement inclus. En agence : 3 000 à 8 000 €</dt><dd><span data-compte="1490">1 490</span> € HT</dd>
             </div>
             <div className="chiffre">
               <span className="chiffre__ico" aria-hidden="true"><svg className="ico ico--chaud"><use href="#i-horloge"/></svg></span>
@@ -174,7 +174,7 @@ export default function AccueilContent() {
               <dt>pour mesurer votre site, sans inscription, score sur 100</dt><dd>1 min</dd>
             </div>
           </dl>
-          <p className="sources">Sources : Ifop pour Guest Suite, janvier 2026, 1 003 répondants · grille et relevés de marché 2026 sur la <Link href="/tarifs/">page tarifs</Link> · outil d’audit de ce site.</p>
+          <p className="sources">Sources : Ifop pour Guest Suite, janvier 2026, 1 003 répondants · grille et relevés de marché 2026 sur la <Link href="/tarifs/">page tarifs</Link> · outil d’audit de ce site.</p>
           <nav className="sommaire" aria-label="Sur cette page">
             <span>Sur cette page</span>
             <a href="#pieges">Les pièges</a><a href="#outils">L’outil gratuit</a><a href="#services">Les prix</a><a href="#methode">La méthode</a><a href="#pour-qui">Pour qui</a><a href="#questions">Vos questions</a>
@@ -195,7 +195,7 @@ export default function AccueilContent() {
           <ul className="pieges__liste">
             <li className="piege"><svg className="ico" aria-hidden="true"><use href="#i-vitrine"/></svg><div><h3 className="titre-3">On vous vend un site. Pas des clients.</h3><p>Un site sans référencement, c'est comme une vitrine dans une rue sans passage : belle, mais personne ne passe devant. Chez moi, le référencement est inclus dans chaque site livré.</p></div></li>
             <li className="piege"><svg className="ico" aria-hidden="true"><use href="#i-rapport"/></svg><div><h3 className="titre-3">Vous payez, et le rapport est incompréhensible.</h3><p>Des courbes, des positions, du jargon. La seule question qui compte : est-ce que ça ramène des clients ? Chaque mois, je vous réponds en français, avec les demandes reçues, pas avec un PDF de quarante pages.</p></div></li>
-            <li className="piege"><svg className="ico" aria-hidden="true"><use href="#i-cle"/></svg><div><h3 className="titre-3">Le site ne vous appartient pas.</h3><p>Abonnement, hébergement captif, accès que vous n'avez jamais eus : le jour où vous partez, vous repartez de zéro. Chez MKZ, le nom de domaine, le code et les contenus sont à vous. Coût de sortie : 0 €.</p></div></li>
+            <li className="piege"><svg className="ico" aria-hidden="true"><use href="#i-cle"/></svg><div><h3 className="titre-3">Le site ne vous appartient pas.</h3><p>Abonnement, hébergement captif, accès que vous n'avez jamais eus : le jour où vous partez, vous repartez de zéro. Chez MKZ, le nom de domaine, le code et les contenus sont à vous. Coût de sortie : 0 €.</p></div></li>
           </ul>
         </div>
       </section>
@@ -216,7 +216,7 @@ export default function AccueilContent() {
               <h3 className="metier__titre">Création de <em className="degrade">site internet</em></h3>
               <p>Un site qui vous ressemble, rapide, lisible sur téléphone, et déjà référencé le jour de sa mise en ligne. Vous donnez vos photos et vos tarifs, je fais le reste.</p>
               <div className="tarif">
-                <div className="tarif__ligne"><span className="tarif__montant">1 490 € HT</span><span className="tarif__libelle">Site vitrine 5 à 8 pages, textes inclus</span></div>
+                <div className="tarif__ligne"><span className="tarif__montant">1 490 € HT</span><span className="tarif__libelle">Site vitrine 5 à 8 pages, textes inclus</span></div>
               </div>
               <p className="puces">design sur mesure · textes rédigés · responsive · vitesse · référencement inclus</p>
               <Link className="bouton bouton--plein" href="/creation-site-internet/">Découvrir la création de site</Link>
@@ -230,8 +230,8 @@ export default function AccueilContent() {
               <h3 className="metier__titre"><em className="teinte">SEO</em> &amp; référencement Google</h3>
               <p>Être trouvé par les gens qui cherchent ce que vous faites, dans votre ville. Mots-clés en langage client, technique propre, contenus utiles, liens choisis à la main : du référencement qui dure, pas un feu de paille.</p>
               <div className="tarif">
-                <div className="tarif__ligne"><span className="tarif__montant">490 €</span><span className="tarif__libelle">Audit complet</span></div>
-                <div className="tarif__ligne"><span className="tarif__montant">590 à 890 € HT</span><span className="tarif__libelle">accompagnement par mois, mesure IA comprise</span></div>
+                <div className="tarif__ligne"><span className="tarif__montant">490 €</span><span className="tarif__libelle">Audit complet</span></div>
+                <div className="tarif__ligne"><span className="tarif__montant">590 à 890 € HT</span><span className="tarif__libelle">accompagnement par mois, mesure IA comprise</span></div>
               </div>
               <p className="puces">audit SEO · référencement local · contenus · netlinking · point mensuel</p>
               <Link className="bouton bouton--plein" href="/referencement-seo/">Découvrir le référencement SEO</Link>
@@ -246,8 +246,8 @@ export default function AccueilContent() {
               <p>Être cité par ChatGPT, Perplexity et Gemini quand un client leur demande un artisan ou un commerce près de chez lui. Robots autorisés, faits citables, données structurées, citations mesurées avant et après.</p>
               <div className="tarif">
                 <div className="tarif__ligne"><span className="tarif__montant">Test gratuit</span><span className="tarif__libelle">pour commencer</span></div>
-                <div className="tarif__ligne"><span className="tarif__montant">790 € HT</span><span className="tarif__libelle">audit</span></div>
-                <div className="tarif__ligne"><span className="tarif__montant">dès 290 € HT</span><span className="tarif__libelle">suivi par mois</span></div>
+                <div className="tarif__ligne"><span className="tarif__montant">790 € HT</span><span className="tarif__libelle">audit</span></div>
+                <div className="tarif__ligne"><span className="tarif__montant">dès 290 € HT</span><span className="tarif__libelle">suivi par mois</span></div>
               </div>
               <p className="puces">robots IA · llms.txt · JSON-LD · contenu citable · part de voix mesurée</p>
               <Link className="bouton bouton--plein" href="/referencement-ia/">Découvrir le référencement IA</Link>

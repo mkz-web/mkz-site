@@ -3,6 +3,7 @@ import { createMetadata } from "@/lib/metadata";
 import JsonLd from "@/lib/JsonLd";
 import { breadcrumbSchema, faqSchema, SITE } from "@/lib/schema";
 import PilierIa from "@/components/charte/pages/PilierIa";
+import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/referencement-ia";
 
 const URL = `${SITE}/referencement-ia/`;
@@ -31,7 +32,7 @@ const serviceSchema = {
 };
 
 export default function ReferencementIaPage() {
-  const faq = faqSchema(pillar.faq);
+  const faq = faqSchema(espacesFaq(pillar.faq));
   return (
     <>
       <JsonLd data={serviceSchema} />
