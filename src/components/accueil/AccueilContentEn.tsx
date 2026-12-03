@@ -120,7 +120,7 @@ export default function AccueilContentEn() {
         </header>
           <div className="ordi__cadre">
             <div className="ordi__photo">
-              <img className="ordi__fin" loading="lazy" src="/images/accueil/ouverture-640/f48.webp" srcSet="/images/accueil/ouverture-640/f48.webp 640w, /images/accueil/ouverture-1080/f48.webp 1080w" sizes="100vw" width="1080" height="1080" alt="An open laptop in the dark, its screen lighting the keyboard" />
+              <img className="ordi__fin" fetchPriority="low" src="/images/accueil/ouverture-640/f48.webp" srcSet="/images/accueil/ouverture-640/f48.webp 640w, /images/accueil/ouverture-1080/f48.webp 1080w" sizes="100vw" width="1080" height="1080" alt="An open laptop in the dark, its screen lighting the keyboard" />
               <canvas className="ordi__canvas" width="1080" height="1080" aria-hidden="true"></canvas>
               <div className="ordi__halo" aria-hidden="true"></div>
             </div>

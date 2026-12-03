@@ -951,3 +951,83 @@
 .charte .art-couleur .encadre--alerte .encadre__titre, .charte .maquette__priorites em { color: #9C4179; }
 .charte .joindre__sur, .charte .moyen .titre-3 { color: #fff; }
 .charte .rubrique__lien { background: rgba(32, 39, 72, .3); }
+
+/* ---------- Intégration (03/12/2026) · lisibilité sur téléphone ---------- */
+/* Mêmes règles pour les pages annexes ; petits textes à 13 px au moins ; éventail : seule la carte de devant porte son texte. */
+.charte .svc .svc__num,
+.charte .offre__badge,
+.charte .offre__prix small,
+.charte .empreinte .fourchette { font-size: .8125rem; }
+.charte [data-theme="sombre"] .outil__note { color: rgba(255, 255, 255, .88); }
+.charte .empreinte input[type="range"] { margin-inline: 0; font-size: 1rem; }
+.charte .eventail__carte:nth-child(1) p,
+.charte .eventail__carte:nth-child(2) p { visibility: hidden; }
+@media (max-width: 767px) {
+  .charte .ligne-appel p,
+  .charte .une__sommaire a,
+  .charte .rubrique__texte,
+  .charte .article__texte,
+  .charte .article__lien,
+  .charte .article__meta,
+  .charte .console__puces,
+  .charte .console__tel,
+  .charte .outil__liste li,
+  .charte .outil__note,
+  .charte .humain__carte p,
+  .charte .garantie p,
+  .charte .offre__texte,
+  .charte .inclus li,
+  .charte .formule li,
+  .charte .note-prix,
+  .charte .carte-sup li,
+  .charte .pack__prix s,
+  .charte .joindre__sur,
+  .charte .moyen__lien,
+  .charte .champ label,
+  .charte .art-sommaire a,
+  .charte .art-auteur,
+  .charte .mesure p,
+  .charte .audit-liens,
+  .charte .empreinte .reglage-note,
+  .charte .empreinte fieldset > p,
+  .charte .empreinte .cartouche-pied,
+  .charte .empreinte .indicateur-equivalence,
+  .charte .empreinte .tableau-comparatif,
+  .charte .empreinte .ligne-detail,
+  .charte .empreinte .encart p,
+  .charte .empreinte .e-sources li,
+  .charte .empreinte .suite-liens,
+  .charte .svc .svc__tags,
+  .charte .svc-liens__texte,
+  .charte .bio-console__ou,
+  .charte .bio-points p,
+  .charte .e404__liens a,
+  .charte .audit-hero__sur,
+  .charte .console__sur,
+  .charte .bio-texte .bio-texte__legal,
+  .charte .lecture figcaption,
+  .charte .creneau small,
+  .charte .joindre__visage span,
+  .charte .autre small,
+  .charte .raccourci small,
+  .charte .maquette__champ { font-size: 1rem; }
+  .charte .empreinte input[type="number"],
+  .charte .empreinte input[type="text"],
+  .charte .empreinte select { font-size: 1rem; }
+  .charte .moyen .moyen__lien { font-size: 1rem !important; }
+  .charte .une__sommaire a { min-height: 44px; }
+  .charte .art-sommaire summary { padding-block: 14px; }
+  .charte .moyen > div > a,
+  .charte .console__tel a { display: inline-block; padding-block: 10px; }
+  .charte .ligne-appel a:not(.bouton) { padding-block: 12px; }
+}
+@media (max-width: 640px) {
+  .charte .console__outil input,
+  .charte .audit-form input { flex: none; width: 100%; height: 54px; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .charte .svc-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charte .svc-duo::after { top: 60px; width: 52px; height: 52px; font-size: 1.6rem; }
+  .charte .svc .titre-2 { font-size: 1.45rem; }
+  .charte .svc .bouton { padding-inline: 14px; font-size: .875rem; white-space: nowrap; }
+}

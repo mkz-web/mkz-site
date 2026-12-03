@@ -90,7 +90,13 @@ const Title = styled.p`
 
 const Text = styled.p`
   margin: 0 0 12px;
-  font-size: 14.5px;
+  font-size: 16px;
+  line-height: 1.4;
+
+  @media (min-width: ${theme.breakpoints.md}) {
+    font-size: 14.5px;
+    line-height: inherit;
+  }
   color: ${C.doux};
 
   a {

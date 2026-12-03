@@ -103,7 +103,7 @@ export default function AccueilContent() {
           <div className="ordi__cadre">
             <div className="ordi__photo">
               {/* Séquence de 48 images tirée de la vidéo (canvas piloté par le scroll) ; la dernière image sert de repli */}
-              <img className="ordi__fin" loading="lazy" src="/images/accueil/ouverture-640/f48.webp" srcSet="/images/accueil/ouverture-640/f48.webp 640w, /images/accueil/ouverture-1080/f48.webp 1080w" sizes="100vw" width="1080" height="1080" alt="Un ordinateur portable ouvert dans le noir, son écran sombre éclaire le clavier en bleu et violet" />
+              <img className="ordi__fin" fetchPriority="low" src="/images/accueil/ouverture-640/f48.webp" srcSet="/images/accueil/ouverture-640/f48.webp 640w, /images/accueil/ouverture-1080/f48.webp 1080w" sizes="100vw" width="1080" height="1080" alt="Un ordinateur portable ouvert dans le noir, son écran sombre éclaire le clavier en bleu et violet" />
               <canvas className="ordi__canvas" width="1080" height="1080" aria-hidden="true"></canvas>
               <div className="ordi__halo" aria-hidden="true"></div>
             </div>

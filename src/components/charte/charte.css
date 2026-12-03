@@ -669,3 +669,63 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
   .charte *, .charte *::before, .charte *::after { transition-duration: .01ms !important; }
   .js .charte [data-entree] { opacity: 1; }
 }
+
+/* ---------- Intégration (03/12/2026) · lisibilité sur téléphone ---------- */
+/* Textes de lecture à 16 px, cibles à 44 px, photos à leur taille nette entre 641 et 899 px. */
+@media (max-width: 767px) {
+  .charte .surtitre,
+  .charte .hero__surtitre,
+  .charte .hero__video,
+  .charte .video-intro__texte,
+  .charte .chiffre dt,
+  .charte .sommaire a,
+  .charte .piege p,
+  .charte .note-centre,
+  .charte .carte-photo__texte,
+  .charte .avis__carte blockquote,
+  .charte .avis__original,
+  .charte .engagement p,
+  .charte .faq details p,
+  .charte .partage__texte,
+  .charte .partage__lien,
+  .charte .zones,
+  .charte .appel__direct,
+  .charte .appel__note,
+  .charte .pied,
+  .charte .pied h3,
+  .charte .puces,
+  .charte .sources,
+  .charte .audit input { font-size: 1rem; }
+  .charte .avis__original { line-height: 1.5; }
+  .charte .sommaire a { min-height: 44px; }
+  .charte .pied ul { gap: 0; }
+  .charte .pied__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  .charte .pied__grille > :nth-child(4),
+  .charte .pied__grille > :nth-child(5) { grid-column: 1 / -1; }
+  .charte .pied__grille > :nth-child(5) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .charte .pied__grille li a,
+  .charte .pied__appel strong a,
+  .charte .pied__bas a { display: inline-block; padding-block: 11px; }
+  .charte .pied__bas,
+  .charte .pied .petit,
+  .charte .avis__carte figcaption span,
+  .charte .avis__carte figcaption strong { font-size: 1rem; }
+  .charte .pied__bas p { align-items: center; gap: 0 18px; }
+  .charte .pied .pied__cookies { min-height: 44px; }
+  .charte .nav__logo { padding-block: 10px; }
+  .charte .zones + .lien,
+  .charte .ecran-ui__liens .lien,
+  .charte .carte-photo__corps .lien { display: inline-block; padding-block: 10px; }
+  .charte .hero__infos a,
+  .charte .appel__direct a,
+  .charte .faq__note a,
+  .charte .sources a,
+  .charte .avis-section .lien { padding-block: 12px; }
+  .charte .bouton { line-height: 1.25; text-align: center; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .charte .ordi__cadre { max-width: 720px; margin-inline: auto; }
+  .charte .partage__col { flex-direction: row; align-items: stretch; }
+  .charte .partage__image { position: relative; flex: 0 0 38%; height: auto; min-height: 200px; }
+  .charte .partage__image img { position: absolute; inset: 0; }
+}

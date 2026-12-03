@@ -841,3 +841,39 @@
   .chiffres li:first-child { padding-top: 0; border-top: 0; }
   .comparatif div { grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; }
 }
+
+/* ---------- Intégration (03/12/2026) · lisibilité sur téléphone ---------- */
+/* Mêmes règles pour les pages de métier. */
+@media (max-width: 767px) {
+  .mhero__surtitre,
+  .sommaire-carte a,
+  .stat,
+  .tableau table,
+  .relance p,
+  .frise__pied,
+  .jalons li,
+  .carte-ico,
+  .infos li,
+  .coeur li.coeur__carte,
+  .bento p,
+  .chiffres p,
+  .zone-carte p:last-child,
+  .questions p,
+  .encadre__titre,
+  .intro__points li,
+  .mhero .note-google,
+  .citation footer { font-size: 1rem; }
+  .coeur__carte a:not(.bouton),
+  .bento p a,
+  .frise__pied a,
+  .relance p a { padding-block: 4px; }
+  .cta-bande .bouton { white-space: normal; max-width: 100%; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .coeur { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; }
+  .coeur__photo { position: sticky; top: calc(var(--nav) + 32px); aspect-ratio: 4 / 5; }
+  .coeur li.coeur__carte { grid-template-columns: 1fr; gap: 12px; }
+  .coeur__photo .mgoogle__recherche { font-size: 10px; white-space: normal; }
+  .coeur__carte .titre-3 { text-wrap: balance; }
+  .retenir { padding-left: 26px; }
+}

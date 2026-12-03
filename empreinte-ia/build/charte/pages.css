@@ -894,3 +894,83 @@
   .svc-duo::after { width: 52px; height: 52px; font-size: 1.6rem; }
   .bio-console .hero__actions { flex-direction: column; gap: 10px; }
 }
+
+/* ---------- Intégration (03/12/2026) · lisibilité sur téléphone ---------- */
+/* Mêmes règles pour les pages annexes ; petits textes à 13 px au moins ; éventail : seule la carte de devant porte son texte. */
+.svc .svc__num,
+.offre__badge,
+.offre__prix small,
+.empreinte .fourchette { font-size: .8125rem; }
+[data-theme="sombre"] .outil__note { color: rgba(255, 255, 255, .88); }
+.empreinte input[type="range"] { margin-inline: 0; font-size: 1rem; }
+.eventail__carte:nth-child(1) p,
+.eventail__carte:nth-child(2) p { visibility: hidden; }
+@media (max-width: 767px) {
+  .ligne-appel p,
+  .une__sommaire a,
+  .rubrique__texte,
+  .article__texte,
+  .article__lien,
+  .article__meta,
+  .console__puces,
+  .console__tel,
+  .outil__liste li,
+  .outil__note,
+  .humain__carte p,
+  .garantie p,
+  .offre__texte,
+  .inclus li,
+  .formule li,
+  .note-prix,
+  .carte-sup li,
+  .pack__prix s,
+  .joindre__sur,
+  .moyen__lien,
+  .champ label,
+  .art-sommaire a,
+  .art-auteur,
+  .mesure p,
+  .audit-liens,
+  .empreinte .reglage-note,
+  .empreinte fieldset > p,
+  .empreinte .cartouche-pied,
+  .empreinte .indicateur-equivalence,
+  .empreinte .tableau-comparatif,
+  .empreinte .ligne-detail,
+  .empreinte .encart p,
+  .empreinte .e-sources li,
+  .empreinte .suite-liens,
+  .svc .svc__tags,
+  .svc-liens__texte,
+  .bio-console__ou,
+  .bio-points p,
+  .e404__liens a,
+  .audit-hero__sur,
+  .console__sur,
+  .bio-texte .bio-texte__legal,
+  .lecture figcaption,
+  .creneau small,
+  .joindre__visage span,
+  .autre small,
+  .raccourci small,
+  .maquette__champ { font-size: 1rem; }
+  .empreinte input[type="number"],
+  .empreinte input[type="text"],
+  .empreinte select { font-size: 1rem; }
+  .moyen .moyen__lien { font-size: 1rem !important; }
+  .une__sommaire a { min-height: 44px; }
+  .art-sommaire summary { padding-block: 14px; }
+  .moyen > div > a,
+  .console__tel a { display: inline-block; padding-block: 10px; }
+  .ligne-appel a:not(.bouton) { padding-block: 12px; }
+}
+@media (max-width: 640px) {
+  .console__outil input,
+  .audit-form input { flex: none; width: 100%; height: 54px; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .svc-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-duo::after { top: 60px; width: 52px; height: 52px; font-size: 1.6rem; }
+  .svc .titre-2 { font-size: 1.45rem; }
+  .svc .bouton { padding-inline: 14px; font-size: .875rem; white-space: nowrap; }
+}

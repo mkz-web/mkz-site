@@ -857,3 +857,39 @@
 .charte .refus .refus__duel .refus__non { color: #666B82; }
 /* Sous 641 px le tableau perd son fond blanc : sa légende se lit sur le fond sombre de la section */
 @media (max-width: 640px) { .charte [data-theme="sombre"] .tableau caption { color: #E4E8FF; } }
+
+/* ---------- Intégration (03/12/2026) · lisibilité sur téléphone ---------- */
+/* Mêmes règles pour les pages de métier. */
+@media (max-width: 767px) {
+  .charte .mhero__surtitre,
+  .charte .sommaire-carte a,
+  .charte .stat,
+  .charte .tableau table,
+  .charte .relance p,
+  .charte .frise__pied,
+  .charte .jalons li,
+  .charte .carte-ico,
+  .charte .infos li,
+  .charte .coeur li.coeur__carte,
+  .charte .bento p,
+  .charte .chiffres p,
+  .charte .zone-carte p:last-child,
+  .charte .questions p,
+  .charte .encadre__titre,
+  .charte .intro__points li,
+  .charte .mhero .note-google,
+  .charte .citation footer { font-size: 1rem; }
+  .charte .coeur__carte a:not(.bouton),
+  .charte .bento p a,
+  .charte .frise__pied a,
+  .charte .relance p a { padding-block: 4px; }
+  .charte .cta-bande .bouton { white-space: normal; max-width: 100%; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .charte .coeur { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; }
+  .charte .coeur__photo { position: sticky; top: calc(var(--nav) + 32px); aspect-ratio: 4 / 5; }
+  .charte .coeur li.coeur__carte { grid-template-columns: 1fr; gap: 12px; }
+  .charte .coeur__photo .mgoogle__recherche { font-size: 10px; white-space: normal; }
+  .charte .coeur__carte .titre-3 { text-wrap: balance; }
+  .charte .retenir { padding-left: 26px; }
+}

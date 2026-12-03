@@ -604,3 +604,63 @@ em { font-style: normal; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   .js [data-entree] { opacity: 1; }
 }
+
+/* ---------- Intégration (03/12/2026) · lisibilité sur téléphone ---------- */
+/* Textes de lecture à 16 px, cibles à 44 px, photos à leur taille nette entre 641 et 899 px. */
+@media (max-width: 767px) {
+  .surtitre,
+  .hero__surtitre,
+  .hero__video,
+  .video-intro__texte,
+  .chiffre dt,
+  .sommaire a,
+  .piege p,
+  .note-centre,
+  .carte-photo__texte,
+  .avis__carte blockquote,
+  .avis__original,
+  .engagement p,
+  .faq details p,
+  .partage__texte,
+  .partage__lien,
+  .zones,
+  .appel__direct,
+  .appel__note,
+  .pied,
+  .pied h3,
+  .puces,
+  .sources,
+  .audit input { font-size: 1rem; }
+  .avis__original { line-height: 1.5; }
+  .sommaire a { min-height: 44px; }
+  .pied ul { gap: 0; }
+  .pied__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  .pied__grille > :nth-child(4),
+  .pied__grille > :nth-child(5) { grid-column: 1 / -1; }
+  .pied__grille > :nth-child(5) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .pied__grille li a,
+  .pied__appel strong a,
+  .pied__bas a { display: inline-block; padding-block: 11px; }
+  .pied__bas,
+  .pied .petit,
+  .avis__carte figcaption span,
+  .avis__carte figcaption strong { font-size: 1rem; }
+  .pied__bas p { align-items: center; gap: 0 18px; }
+  .pied .pied__cookies { min-height: 44px; }
+  .nav__logo { padding-block: 10px; }
+  .zones + .lien,
+  .ecran-ui__liens .lien,
+  .carte-photo__corps .lien { display: inline-block; padding-block: 10px; }
+  .hero__infos a,
+  .appel__direct a,
+  .faq__note a,
+  .sources a,
+  .avis-section .lien { padding-block: 12px; }
+  .bouton { line-height: 1.25; text-align: center; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .ordi__cadre { max-width: 720px; margin-inline: auto; }
+  .partage__col { flex-direction: row; align-items: stretch; }
+  .partage__image { position: relative; flex: 0 0 38%; height: auto; min-height: 200px; }
+  .partage__image img { position: absolute; inset: 0; }
+}
