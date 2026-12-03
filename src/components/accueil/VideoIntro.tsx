@@ -61,11 +61,11 @@ export default function VideoIntro({ locale }: { locale: "fr" | "en" }) {
   return (
     <>
       <a className="hero__video" href={v.src} onClick={ouvrir} data-entree="">
-        <span className="hero__video-vignette" aria-hidden="true">
+        <span className="hero__video-vignette">
           {/* loading="lazy" : sinon React pose un préchargement de la vignette en tête de page, avant celui
               des polices (mesuré le 05/11/2026), et les polices de la charte se jouent à quelques ms près. */}
-          <img src={v.vignette} width={72} height={40} alt="" decoding="async" loading="lazy" />
-          <svg viewBox="0 0 24 24"><path d="M9 7v10l8.5-5z" /></svg>
+          <img src={v.vignette} width={72} height={40} alt={v.vignetteAlt} decoding="async" loading="lazy" />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10l8.5-5z" /></svg>
         </span>
         <span>
           {v.libelle} <span className="hero__video-duree">({v.duree})</span>

@@ -266,7 +266,8 @@ export default function ConsentBanner({ locale = "fr" }: { locale?: Locale }) {
       )}
 
       <Actions>
-        <Btn type="button" onClick={() => decide(false)}>
+        {/* Même forme que « Tout accepter » : refuser doit se voir autant (CNIL) */}
+        <Btn type="button" primary onClick={() => decide(false)}>
           {t.refuseAll}
         </Btn>
         {panel ? (

@@ -235,7 +235,7 @@
 .charte [data-theme="sombre"] .coches { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .14); }
 .charte [data-theme="sombre"] .coches li { color: #fff; border-top-color: rgba(255, 255, 255, .1); }
 .charte .coches__titre { margin: 32px 0 0; font: 600 .9375rem var(--f-texte); color: var(--violet); }
-.charte [data-theme="sombre"] .coches__titre { color: #C7CFFF; }
+.charte [data-theme="sombre"] .coches__titre { color: #E4E8FF; }
 
 /* Frise d'étapes verticale */
 .charte .prose > .frise { max-width: none; }
@@ -848,3 +848,12 @@
   .charte .chiffres li:first-child { padding-top: 0; border-top: 0; }
   .charte .comparatif div { grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; }
 }
+
+/* Intégration (03/12/2026) : contrastes du texte à 4,5 au moins (3 pour les étoiles), mesurés à 360 et
+   1 280 px. Teintes de la charte assombries sur fond clair, éclaircies sur fond sombre. À faire valider. */
+.charte .alerte .petit { color: #9C4179; }
+.charte .mhero[data-theme="sombre"] .mhero__surtitre, .charte .mhero[data-theme="sombre"] .note-google { background: rgba(20, 18, 52, .5); color: #fff; }
+.charte .mhero[data-theme="sombre"] .note-google .etoile { color: var(--orange); }
+.charte .refus .refus__duel .refus__non { color: #666B82; }
+/* Sous 641 px le tableau perd son fond blanc : sa légende se lit sur le fond sombre de la section */
+@media (max-width: 640px) { .charte [data-theme="sombre"] .tableau caption { color: #E4E8FF; } }

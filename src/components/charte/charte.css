@@ -37,7 +37,7 @@ html:has(.charte) {
   --roi: #2A4089;
   --violet: #705398;
   --orange: #ECAF79;
-  --orange-dense: #E39A5A; /* étoiles et pictos sur fond clair */
+  --orange-dense: #BF7020; /* étoiles et pictos sur fond clair */
   --gris: #F2F2F2;
   --blanc: #FFFFFF;
   --halo-bleu: #8DB2F8;
@@ -96,7 +96,7 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte .degrade { background-image: linear-gradient(100deg, var(--roi) 0%, var(--violet) 50%, var(--rose-profond) 100%); filter: drop-shadow(0 0 20px rgba(180, 80, 140, .22)); }
 .charte .teinte { color: var(--violet); }
 .charte [data-theme="sombre"] .degrade { background-image: linear-gradient(100deg, var(--halo-bleu) 0%, var(--halo-lavande) 40%, #D9AEE6 70%, var(--halo-peche) 100%); filter: drop-shadow(0 0 24px rgba(156, 158, 247, .45)); }
-.charte [data-theme="sombre"] .teinte { color: #C7CFFF; }
+.charte [data-theme="sombre"] .teinte { color: #E4E8FF; } /* 03/12/2026 : #C7CFFF donnait 4,0 sur violet */
 .charte .degrade-chaud { background-image: linear-gradient(100deg, #FFFFFF 0%, #FFE2C6 40%, var(--halo-peche) 100%); filter: drop-shadow(0 0 22px rgba(235, 196, 157, .45)); }
 .charte .degrade-rose { background-image: linear-gradient(100deg, #C9B6F5 0%, var(--rose) 100%); filter: drop-shadow(0 0 24px rgba(242, 167, 207, .4)); }
 
@@ -107,7 +107,7 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte .s-gris { background: var(--gris); }
 .charte .s-nuit { background: var(--nuit); color: #fff; }
 .charte .s-noir { background: var(--noir); color: #fff; }
-.charte [data-theme="sombre"] .surtitre, .charte [data-theme="sombre"] .petit { color: #C7CFFF; }
+.charte [data-theme="sombre"] .surtitre, .charte [data-theme="sombre"] .petit { color: #E4E8FF; }
 .charte [data-theme="sombre"] .chapeau { color: var(--texte-sombre-doux); }
 .charte .entete { max-width: 820px; margin: 0 auto clamp(36px, 4.5vw, 56px); text-align: center; }
 

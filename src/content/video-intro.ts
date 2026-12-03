@@ -12,6 +12,7 @@ export type VideoIntro = {
   src: string;
   affiche: string;
   vignette: string;
+  vignetteAlt: string;
   duree: string;
   dureeIso: string;
   libelle: string;
@@ -29,6 +30,7 @@ export const videoIntro: Record<"fr" | "en", VideoIntro> = {
     src: "/videos/mkz-intro-fr.mp4",
     affiche: "/videos/mkz-intro-fr.webp",
     vignette: "/videos/mkz-intro-fr-vignette.webp",
+    vignetteAlt: "Aperçu de la vidéo de présentation",
     duree: `34${NBSP}s`,
     dureeIso: "PT34S",
     libelle: "Voir la vidéo",
@@ -53,6 +55,7 @@ export const videoIntro: Record<"fr" | "en", VideoIntro> = {
     src: "/videos/mkz-intro-en.mp4",
     affiche: "/videos/mkz-intro-en.webp",
     vignette: "/videos/mkz-intro-en-vignette.webp",
+    vignetteAlt: "Preview of the intro video",
     duree: "34 s",
     dureeIso: "PT34S",
     libelle: "Watch the video",
