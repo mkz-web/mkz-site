@@ -15,7 +15,7 @@ import Link from "next/link";
 import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { homeFaqFr } from "@/content/home-faq";
-import { avisGoogle, ficheGoogle } from "@/content/avis-google";
+import { avisGoogle, etoiles, ficheGoogle, libellesAvis } from "@/content/avis-google";
 import AccueilScripts from "./AccueilScripts";
 import VideoIntro from "./VideoIntro";
 const NBSP = String.fromCharCode(160);
@@ -37,7 +37,7 @@ export default function AccueilContent() {
             </div>
             <VideoIntro locale="fr" />
             <div className="hero__infos" data-entree="">
-              <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener"><span className="etoile" aria-hidden="true">★</span> 5,0 sur Google · 5 avis</a>
+              <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener"><span className="etoile" aria-hidden="true">★</span> {libellesAvis.fr.badge}</a>
               <p>Dammartin-en-Goële (77) · lun-sam 9h-21h · <a href="tel:0769093909">07 69 09 39 09</a> (on décroche)</p>
               <p>Consultant SEO · devis gratuit, réponse sous 24 h</p>
             </div>
@@ -317,14 +317,14 @@ export default function AccueilContent() {
           <header className="entete">
             <p className="avis__etoiles" aria-hidden="true">★★★★★</p>
             <p className="surtitre">Avis Google</p>
-            <h2 className="titre-2"><em className="degrade-chaud">5,0 sur 5 :</em> les cinq avis, tels qu’ils sont écrits.</h2>
-            <p className="chapeau">Relevés sur la fiche Google de MKZ le 14 septembre 2026, sans une virgule changée. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Les lire sur Google</a>.</span></p>
+            <h2 className="titre-2"><em className="degrade-chaud">{libellesAvis.fr.titreNote}</em> {libellesAvis.fr.titreSuite}</h2>
+            <p className="chapeau">Relevés sur la fiche Google de MKZ le {libellesAvis.fr.date}, sans une virgule changée. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Les lire sur Google</a>.</span></p>
           </header>
         </div>
         <div className="avis" tabIndex={0} aria-label="Avis Google, défilement horizontal">
           <div className="avis__piste">
             {avisGoogle.map((a) => (
-              <figure className="avis__carte" key={a.auteur}><blockquote>{"«" + NBSP + a.texte + NBSP + "»"}</blockquote><figcaption><span className="avis__initiale" aria-hidden="true">{a.auteur.charAt(0).toUpperCase()}</span><span><strong>{a.auteur}</strong> · avis Google, {a.mois} <span className="etoiles" aria-label="5 étoiles sur 5">★★★★★</span></span></figcaption></figure>
+              <figure className="avis__carte" key={a.url}><blockquote>{"«" + NBSP + a.texte + NBSP + "»"}</blockquote><figcaption><span className="avis__initiale" aria-hidden="true">{a.auteur.charAt(0).toUpperCase()}</span><span><strong>{a.auteur}</strong> · avis Google, {a.mois} <span className="etoiles" aria-label={`${a.note} étoiles sur 5`}>{etoiles(a.note)}</span></span></figcaption></figure>
             ))}
           </div>
         </div>

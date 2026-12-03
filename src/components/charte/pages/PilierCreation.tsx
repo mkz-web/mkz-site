@@ -12,7 +12,7 @@ import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/creation-site-internet";
-import { ficheGoogle } from "@/content/avis-google";
+import { ficheGoogle, libellesAvis } from "@/content/avis-google";
 import "@/components/charte/metier.css";
 
 export default function PilierCreation() {
@@ -30,7 +30,7 @@ export default function PilierCreation() {
               <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
               <a className="mhero__tel" href="tel:0769093909">ou 07 69 09 39 09</a>
             </div>
-            <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener" data-entree=""><span className="etoile" aria-hidden="true">★</span> 5,0 sur Google · 5 avis</a>
+            <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener" data-entree=""><span className="etoile" aria-hidden="true">★</span> {libellesAvis.fr.badge}</a>
           </div>
 
           {/* Visuel : un ordinateur portable qui affiche un site d'artisan, et des cartes d'interface (décoratifs) */}

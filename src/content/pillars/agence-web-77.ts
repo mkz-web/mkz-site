@@ -85,7 +85,7 @@ const pillar: PillarPage = {
         "Un seul interlocuteur : Mickaël, qui construit votre site et décroche quand vous appelez",
         "Des prix publics, la même grille pour tout le monde : un site vitrine de 5 à 8 pages, textes inclus, coûte 1 490 € HT",
         "Vous restez propriétaire à 100 % de votre site : nom de domaine, code, contenus",
-        "Cinq avis Google, 5,0 sur 5, affichés tels qu'ils sont écrits"
+        "De vrais avis Google, cités mot pour mot"
       ]
     },
     {

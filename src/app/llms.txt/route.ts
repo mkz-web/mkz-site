@@ -10,7 +10,7 @@ import {
   formatDateFr,
 } from "@/lib/articles";
 import { homeFaqFr } from "@/content/home-faq";
-import { ficheGoogle } from "@/content/avis-google";
+import { avisGoogle, ficheGoogle } from "@/content/avis-google";
 
 // llms.txt (format llmstxt.org) généré au build depuis les registres de contenu.
 // Bilingue : le fichier servi à l'emplacement conventionnel couvre les deux
@@ -70,7 +70,7 @@ Faits clés :
 
 ## Pages
 
-- [Accueil](${SITE}/): test gratuit du site dès le premier écran (formulaire vers l'audit en ligne : score sur 100 en une minute, sans inscription), trois pièges à connaître avant de signer, les trois services avec leurs prix publics, la méthode en 3 étapes, une entrée par métier (plombier, restaurateur, cabinet), les ${ficheGoogle.nombreAvis} avis Google reproduits mot pour mot (note ${noteGoogle} sur 5 relevée le ${formatDateFr(ficheGoogle.releveLe)}), un consultant et pas une agence, FAQ
+- [Accueil](${SITE}/): test gratuit du site dès le premier écran (formulaire vers l'audit en ligne : score sur 100 en une minute, sans inscription), trois pièges à connaître avant de signer, les trois services avec leurs prix publics, la méthode en 3 étapes, une entrée par métier (plombier, restaurateur, cabinet), ${avisGoogle.length === ficheGoogle.nombreAvis ? `les ${ficheGoogle.nombreAvis}` : `${avisGoogle.length} des ${ficheGoogle.nombreAvis}`} avis Google reproduits mot pour mot (note ${noteGoogle} sur 5 relevée le ${formatDateFr(ficheGoogle.releveLe)}), un consultant et pas une agence, FAQ
 - [Création de site internet](${SITE}/creation-site-internet/): service de création de site pour artisans, commerçants et TPE (process, tarifs, garanties)
 - [Référencement SEO](${SITE}/referencement-seo/): service SEO (audit, stratégie de contenu, référencement local, suivi mensuel)
 - [Consultant web en Seine-et-Marne (77)](${SITE}/agence-web-77/): hub local (interventions à Meaux, Melun, Chelles et dans tout le 77)

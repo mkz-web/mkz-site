@@ -12,7 +12,7 @@ import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/agence-web-77";
-import { ficheGoogle } from "@/content/avis-google";
+import { ficheGoogle, libellesAvis } from "@/content/avis-google";
 import "@/components/charte/metier.css";
 
 export default function PilierAgence77() {
@@ -30,7 +30,7 @@ export default function PilierAgence77() {
               <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
               <a className="mhero__tel" href="tel:0769093909">ou 07 69 09 39 09</a>
             </div>
-            <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener" data-entree=""><span className="etoile" aria-hidden="true">★</span> 5,0 sur Google · 5 avis</a>
+            <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener" data-entree=""><span className="etoile" aria-hidden="true">★</span> {libellesAvis.fr.badge}</a>
           </div>
 
           <div className="mvisuel mvisuel--carte" aria-hidden="true">
@@ -154,7 +154,7 @@ export default function PilierAgence77() {
                 <li className="engagement"><svg className="ico" aria-hidden="true"><use href="#i-tel"/></svg><p>Un seul interlocuteur : Mickaël, qui construit votre site et décroche quand vous appelez</p></li>
                 <li className="engagement"><svg className="ico" aria-hidden="true"><use href="#i-etiquette"/></svg><p>Des prix publics, la même grille pour tout le monde : un site vitrine de 5 à 8 pages, textes inclus, coûte 1 490 € HT</p></li>
                 <li className="engagement"><svg className="ico" aria-hidden="true"><use href="#i-libre"/></svg><p>Vous restez propriétaire à 100 % de votre site : nom de domaine, code, contenus</p></li>
-                <li className="engagement"><svg className="ico" aria-hidden="true"><use href="#i-etoile"/></svg><p>Cinq avis Google, 5,0 sur 5, affichés tels qu’ils sont écrits</p></li>
+                <li className="engagement"><svg className="ico" aria-hidden="true"><use href="#i-etoile"/></svg><p>De vrais avis Google, cités mot pour mot</p></li>
               </ul>
             </aside>
           </div>

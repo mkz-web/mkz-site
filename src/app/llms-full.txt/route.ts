@@ -99,7 +99,7 @@ Hub Seine-et-Marne : ${SITE}/agence-web-77/ (Meaux, Melun, Chelles, Dammartin-en
 
 ## Avis Google
 
-${avisGoogle.map((a) => `- ${a.auteur}, avis Google (${a.mois}, 5 étoiles sur 5) : « ${a.texte} »`).join("\n")}
+${avisGoogle.map((a) => `- ${a.auteur}, avis Google (${a.mois}, ${a.note} étoiles sur 5) : « ${a.texte} »`).join("\n")}
 
 Note ${ficheGoogle.note.toFixed(1).replace(".", ",")} sur 5, ${ficheGoogle.nombreAvis} avis, relevés sur la fiche Google de MKZ le ${ficheGoogle.releveLe} (${ficheGoogle.url}). Aucun autre témoignage n'est publié : un avis affiché ici existe sur Google, mot pour mot.
 

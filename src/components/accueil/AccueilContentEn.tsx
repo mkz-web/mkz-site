@@ -11,7 +11,7 @@ import Link from "next/link";
 import { CALENDLY, ui } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { homeFaqEn } from "@/content/home-faq";
-import { avisGoogle, ficheGoogle } from "@/content/avis-google";
+import { avisGoogle, etoiles, ficheGoogle, libellesAvis } from "@/content/avis-google";
 import AccueilScripts from "./AccueilScripts";
 import VideoIntro from "./VideoIntro";
 
@@ -55,7 +55,7 @@ export default function AccueilContentEn() {
             </div>
             <VideoIntro locale="en" />
             <div className="hero__infos" data-entree="">
-              <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener"><span className="etoile" aria-hidden="true">★</span> 5.0 on Google · 5 reviews</a>
+              <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener"><span className="etoile" aria-hidden="true">★</span> {libellesAvis.en.badge}</a>
               <p>Mickaël Leclerc · native French, based near Paris · Mon-Sat 9am-9pm CET · <a href={TEL}>{TEL_TEXTE}</a></p>
               <p>French SEO consultant · near Paris, France · free review, reply within 24h</p>
             </div>
@@ -284,17 +284,17 @@ export default function AccueilContentEn() {
           <header className="entete">
             <p className="avis__etoiles" aria-hidden="true">★★★★★</p>
             <p className="surtitre">Google reviews</p>
-            <h2 className="titre-2"><em className="degrade-chaud">5.0 out of 5:</em> the five reviews, as written.</h2>
-            <p className="chapeau">Read on MKZ’s Google listing on 14 September 2026. Reviews are in French; the English is my translation, the original follows each one. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Read them on Google</a>.</span></p>
+            <h2 className="titre-2"><em className="degrade-chaud">{libellesAvis.en.titreNote}</em> {libellesAvis.en.titreSuite}</h2>
+            <p className="chapeau">Read on MKZ’s Google listing on {libellesAvis.en.date}. Reviews are in French; the English is my translation, the original follows each one. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Read them on Google</a>.</span></p>
           </header>
         </div>
         <div className="avis" tabIndex={0} aria-label="Google reviews, horizontal scroll">
           <div className="avis__piste">
             {avisGoogle.map((a) => (
-              <figure className="avis__carte" key={a.auteur}>
+              <figure className="avis__carte" key={a.url}>
                 <blockquote>{"“" + a.traductionEn + "”"}</blockquote>
                 <p className="avis__original" lang="fr">{"Original: «" + NBSP + a.texte + NBSP + "»"}</p>
-                <figcaption><span className="avis__initiale" aria-hidden="true">{a.auteur.charAt(0).toUpperCase()}</span><span><strong>{a.auteur}</strong> · Google review, {a.month} <span className="etoiles" aria-label="5 stars out of 5">★★★★★</span></span></figcaption>
+                <figcaption><span className="avis__initiale" aria-hidden="true">{a.auteur.charAt(0).toUpperCase()}</span><span><strong>{a.auteur}</strong> · Google review, {a.month} <span className="etoiles" aria-label={`${a.note} stars out of 5`}>{etoiles(a.note)}</span></span></figcaption>
               </figure>
             ))}
           </div>
