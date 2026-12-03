@@ -73,19 +73,11 @@ export function Bloc({ b, locale }: { b: Block; locale: Locale }) {
         </aside>
       );
     case "screenshot":
+      // Sans image, rien ne s'affiche : un cadre vide n'apporte rien au lecteur. Le bloc reste dans les données.
+      if (!b.src) return null;
       return (
         <figure>
-          {b.src ? (
-            <img decoding="async" src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" style={b.maxWidth ? { display: "block", maxWidth: b.maxWidth, marginInline: "auto" } : undefined} />
-          ) : (
-            <div aria-label={b.alt}>
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5l-2-3z"></path>
-                <circle cx="12" cy="13" r="3.5"></circle>
-              </svg>
-              {locale === "en" ? "Screenshot coming soon" : "Capture d’écran à venir"}
-            </div>
-          )}
+          <img decoding="async" src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" style={b.maxWidth ? { display: "block", maxWidth: b.maxWidth, marginInline: "auto" } : undefined} />
           <figcaption>{b.caption}</figcaption>
         </figure>
       );

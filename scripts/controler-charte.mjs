@@ -90,7 +90,7 @@ function textesAttendus(c, article) {
     else if (b.type === "table") t.push(...(b.headers || []), ...b.rows.flat());
     else if (b.type === "callout") t.push(...(b.text ? [b.text] : []), ...(b.items || []));
     else if (b.type === "cta") t.push(b.title, b.text, b.button);
-    else if (b.type === "screenshot") t.push(b.caption);
+    else if (b.type === "screenshot" && b.src) t.push(b.caption);
     else if (b.type === "code") t.push(b.code);
   }
   for (const f of c.faq || []) t.push(f.q, f.a);
