@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Google Search Console : connecter son site pas à pas",
   "metaDescription": "Ajoutez votre site à Google Search Console en 15 minutes : propriété, vérification, sitemap, indexation. Tutoriel illustré, zéro jargon, 100 % gratuit.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-06",
   "readingMinutes": 9,
   "excerpt": "Vous avez un site, mais aucune idée de ce que Google en fait ? **Google Search Console** vous montre gratuitement les recherches qui amènent vos clients. Ce tutoriel pas-à-pas, écrit pour les artisans, commerçants et TPE, vous connecte en 15 minutes, sans jargon et sans rien casser.",
   "tldr": [
@@ -336,14 +336,14 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "L'**indexation**, c'est l'entrée de vos pages dans le grand annuaire de Google. Tant qu'une page n'y figure pas, elle ne peut pas apparaître dans les résultats, même parfaite. Pour accélérer : Si, plusieurs semaines après, une page reste absente, passez en revue les sept causes de [pourquoi mon site n'apparaît pas sur Google](/conseils/seo/pourquoi-mon-site-n-apparait-pas-sur-google/)."
+      "text": "L'**indexation**, c'est l'entrée de vos pages dans le grand annuaire de Google. Tant qu'une page n'y figure pas, elle ne peut pas apparaître dans les résultats, même parfaite. Pour accélérer, suivez les quatre gestes ci-dessous. Si, plusieurs semaines après, une page reste absente, passez en revue les sept causes de [pourquoi mon site n'apparaît pas sur Google](/conseils/seo/pourquoi-mon-site-n-apparait-pas-sur-google/)."
     },
     {
       "type": "ol",
       "items": [
         "Collez l'adresse complète de votre page d'accueil dans la **barre d'inspection**, tout en haut de la Search Console.",
-        "Lisez le verdict : « L'URL est sur Google » (tout va bien) ou « L'URL n'est pas sur Google » (à traiter).",
-        "Cliquez sur **Demander une indexation** : la page rejoint une file d'attente prioritaire.",
+        "Lisez le verdict : « Cette URL est sur Google » (tout va bien) ou « Cette URL n'a pas été indexée par Google » (à traiter).",
+        "Cliquez sur **Demander une indexation** : Google teste la page, ce qui prend une minute ou deux, puis la place dans une file d'attente prioritaire.",
         "Répétez pour vos 3 à 5 pages clés : accueil, services, contact."
       ]
     },
@@ -357,7 +357,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "La demande accélère la découverte, mais l'indexation reste à la main de Google : de quelques jours à quelques semaines. Les demandes quotidiennes étant limitées, réservez-les aux pages qui comptent."
+      "text": "La demande accélère la découverte, mais l'indexation reste à la main de Google : de quelques jours à quelques semaines. Les demandes quotidiennes sont limitées (au-delà, Google répond « Quota dépassé » et propose de réessayer le lendemain) : réservez-les aux pages qui comptent."
     },
     {
       "type": "h2",
