@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "llms.txt : à quoi ça sert vraiment ? Le point honnête",
   "metaDescription": "llms.txt : ce que c'est, qui le lit réellement aujourd'hui, comment en créer un en 10 minutes, et pourquoi ce n'est pas le raccourci qu'on vous vend.",
   "datePublished": "2026-08-07",
-  "dateModified": "2026-08-08",
+  "dateModified": "2026-12-06",
   "readingMinutes": 9,
   "excerpt": "Sur ce sujet, le web se partage entre « fichier miracle » et « fichier inutile ». Les deux camps ont des arguments, et vous n'avez ni le temps ni l'envie d'arbitrer. Voici ce que le fichier fait réellement aujourd'hui, ce qu'il ne fait pas, et dans quel cas les dix minutes de mise en place se justifient.",
   "tldr": [
@@ -43,6 +43,14 @@ const article: Article = {
     {
       "type": "p",
       "text": "La structure tient en quatre éléments : un titre en H1 avec le nom du site, un bloc de citation qui résume l'activité en deux phrases, des sections en Markdown, et des listes de liens annotés vers les pages clés. Rien de plus. Vous pouvez en lire un tout de suite : celui de ce site est publié à l'adresse `/llms.txt`."
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/llms-txt-mkz.webp",
+      "width": 1400,
+      "height": 699,
+      "caption": "Le début du llms.txt de mkz-consulting.fr : un titre, un résumé en citation, puis les faits clés en liste.",
+      "alt": "Fichier llms.txt de mkz-consulting.fr affiché dans le navigateur : titre # MKZ, résumé en citation, puis la liste des faits clés"
     },
     {
       "type": "p",
@@ -119,6 +127,14 @@ const article: Article = {
     {
       "type": "p",
       "text": "Le détail compte plus que l'existence de l'audit. Cette catégorie contient six contrôles, mais trois portent sur WebMCP, un standard encore en incubation : ils sortent en « non applicable », avec un poids de zéro, tant que le site ne déclare aucun outil. Restent trois contrôles qui pèsent réellement : l'arbre d'accessibilité, la stabilité visuelle de la page, et llms.txt. **Autrement dit, dans le seul score que Google publie aujourd'hui sur la préparation d'un site aux agents IA, ce fichier compte pour un tiers.**"
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/pagespeed-mkz-mobile.webp",
+      "width": 1400,
+      "height": 632,
+      "caption": "PageSpeed Insights sur l'accueil de mkz-consulting.fr, en mobile : la catégorie Navigation agentique affiche 3 sur 3 à côté des quatre notes habituelles.",
+      "alt": "Rapport PageSpeed Insights sur mobile pour mkz-consulting.fr : Performances, Accessibilité, Bonnes pratiques et SEO à 100, Navigation agentique 3 sur 3"
     },
     {
       "type": "callout",

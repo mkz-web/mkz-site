@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Refonte de site internet : prix, étapes, pièges (2026)",
   "metaDescription": "Quand et comment refaire son site internet sans perdre son référencement ? Signes, prix réels, 7 étapes et conseils d'expert pour artisans et TPE.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-06-12",
+  "dateModified": "2026-12-06",
   "readingMinutes": 10,
   "excerpt": "Votre site a pris un coup de vieux, ne ramène plus de clients ou s'affiche mal sur téléphone ? Ce guide sans jargon vous donne les **prix réels** d'une refonte, les **7 étapes** à suivre et le moyen d'éviter le piège n°1 : perdre votre référencement Google. Écrit pour les artisans, commerçants et TPE.",
   "tldr": [
@@ -334,8 +334,11 @@ const article: Article = {
     },
     {
       "type": "screenshot",
-      "caption": "La signature du piège n°1 dans Google Search Console : le trafic s'effondre au lendemain d'une refonte mise en ligne sans redirections 301.",
-      "alt": "Graphique Google Search Console montrant une chute brutale des clics juste après la mise en ligne d'une refonte sans plan de redirections 301"
+      "src": "/images/conseils/redirection-301-chaine.webp",
+      "width": 1400,
+      "height": 386,
+      "caption": "Une ancienne adresse de notre site testée avec httpstatus.io : deux redirections 301, vers la version https sans www puis vers la nouvelle adresse, et la page finale qui répond 200.",
+      "alt": "Résultat httpstatus.io pour une ancienne adresse de mkz-consulting.fr : 301 en http sur www, 301 en https, puis 200 sur la nouvelle adresse de l'article"
     },
     {
       "type": "h3",

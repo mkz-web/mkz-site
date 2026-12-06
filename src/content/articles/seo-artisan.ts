@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "SEO artisan : le plan simple pour être visible sur Google",
   "metaDescription": "Plombier, électricien, menuisier : le plan SEO artisan en 2 h par semaine. Fiche Google, avis, pages locales : soyez visible et décrochez des chantiers.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-09-14",
+  "dateModified": "2026-12-06",
   "readingMinutes": 10,
   "excerpt": "Plombier, électricien, menuisier… vos clients tapent votre métier et leur ville dans Google avant d'appeler. Pas besoin d'être un expert du web pour apparaître devant eux. Voici le plan **SEO** de l'artisan qui n'a pas le temps : concret, sans jargon, honnête sur les prix.",
   "tldr": [
@@ -129,8 +129,12 @@ const article: Article = {
     },
     {
       "type": "screenshot",
-      "caption": "Une fiche Google Business Profile d'artisan complète : catégorie précise, photos de chantiers, avis et zone d'intervention.",
-      "alt": "Fiche Google Business Profile d'un artisan plombier affichée dans Google, avec catégorie, note moyenne, photos de chantiers et zone d'intervention en Seine-et-Marne."
+      "src": "/images/conseils/fiche-google-mkz.webp",
+      "width": 548,
+      "height": 470,
+      "maxWidth": 320,
+      "caption": "La fiche Google de MKZ, vue depuis le compte qui la gère : photos, note et nombre d'avis, catégorie et ville, boutons Site Web et Itinéraire.",
+      "alt": "Fiche Google de MKZ : deux photos, une carte, la note de 5,0 sur 5 avec 7 avis, la catégorie Concepteur de sites web à Dammartin-en-Goële et les boutons Site Web et Itinéraire"
     },
     {
       "type": "h3",

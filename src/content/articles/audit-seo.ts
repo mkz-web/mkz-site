@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Audit SEO : guide simple + checklist gratuite (2026)",
   "metaDescription": "Comprenez l'audit SEO sans jargon : checklist gratuite en 10 points pour tester votre site en 30 minutes, prix réels d'un audit pro et pièges à éviter.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-09-03",
+  "dateModified": "2026-12-06",
   "readingMinutes": 10,
   "excerpt": "Le téléphone ne sonne plus et votre site reste invisible sur Google ? Avant de payer qui que ce soit, passez-le au contrôle technique vous-même. Nous vous expliquons l'**audit SEO** sans jargon : checklist gratuite en 30 minutes, vrais prix d'un audit pro et pièges à éviter.",
   "tldr": [
@@ -200,8 +200,11 @@ const article: Article = {
     },
     {
       "type": "screenshot",
+      "src": "/images/conseils/serp-site-mkz.webp",
+      "width": 1400,
+      "height": 769,
       "caption": "Le test « site: » montre en quelques secondes si Google connaît vos pages",
-      "alt": "Résultats Google pour la commande site:exemple.fr listant les pages indexées d'un site d'artisan"
+      "alt": "Page de résultats Google pour la recherche site:mkz-consulting.fr, avec les pages du site listées sous une publicité pour la Search Console"
     },
     {
       "type": "h3",
@@ -218,8 +221,11 @@ const article: Article = {
     },
     {
       "type": "screenshot",
+      "src": "/images/conseils/pagespeed-mkz-mobile.webp",
+      "width": 1400,
+      "height": 632,
       "caption": "PageSpeed Insights note gratuitement la vitesse de votre site sur mobile et sur ordinateur",
-      "alt": "Rapport PageSpeed Insights affichant le score de performance mobile d'un site vitrine"
+      "alt": "Rapport PageSpeed Insights sur mobile pour mkz-consulting.fr : Performances, Accessibilité, Bonnes pratiques et SEO à 100, Navigation agentique 3 sur 3"
     },
     {
       "type": "h3",

@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "AI Overviews en France : l'effet réel pour un artisan",
   "metaDescription": "AI Overviews est en France depuis le 22 juillet 2026. Ce que Google affiche sur « plombier Meaux », ce que nos chiffres montrent, et les trois gestes utiles.",
   "datePublished": "2026-09-14",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-06",
   "readingMinutes": 10,
   "excerpt": "Google affiche des réponses écrites par son IA en France depuis le 22 juillet 2026. Avant de vous dire que tout change, j'ai regardé ce qu'il affiche vraiment sur les recherches d'un plombier de Meaux, lu les deux études sérieuses sur les clics, et relu nos propres chiffres. Voici ce que **AI Overviews en France** change pour vous, et ce qui ne change pas.",
   "tldr": [
@@ -168,6 +168,14 @@ const article: Article = {
       "variant": "attention",
       "title": "Ce relevé se périme",
       "text": "Google décide recherche par recherche. Je rejoue ces trois recherches le 14 octobre 2026 et je mets à jour cette page avec la différence, quelle qu'elle soit."
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/serp-plombier-meaux-apercu-ia.webp",
+      "width": 1400,
+      "height": 632,
+      "caption": "La même recherche, « plombier meaux », relevée en décembre 2026 dans un navigateur : l'aperçu IA s'affiche désormais en tête, avant le bloc des fiches d'artisans.",
+      "alt": "Page de résultats Google pour plombier meaux avec un aperçu IA en tête qui présente un plombier de Meaux, sa note et ses sources"
     },
     {
       "type": "h2",

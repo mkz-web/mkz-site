@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Business Hub ChatGPT : revendiquer sa fiche en France",
   "metaDescription": "Business Hub ChatGPT : revendiquer la fiche de son entreprise en France. Les étapes, la vérification par le domaine que j'ai suivie, les limites.",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-06",
   "readingMinutes": 7,
   "excerpt": "Depuis novembre 2026, une entreprise en ligne éligible qui a un site peut revendiquer sa fiche dans ChatGPT, depuis le Business Hub. Je l'ai fait pour MKZ, en France, par le nom de domaine. Voici les étapes et ce que la fiche corrige : elle complète le travail pour [être cité par ChatGPT](/conseils/referencement-ia/etre-cite-par-chatgpt/), elle ne le remplace pas.",
   "tldr": [
@@ -81,6 +81,14 @@ const article: Article = {
       ]
     },
     {
+      "type": "screenshot",
+      "src": "/images/conseils/business-hub-liste.webp",
+      "width": 1400,
+      "height": 304,
+      "caption": "La liste Business du Business Hub, avec la fiche de MKZ revendiquée.",
+      "alt": "Écran Business de ChatGPT : Gérez la façon dont vos entreprises apparaissent dans ChatGPT, avec la fiche MKZ et son adresse à Dammartin-en-Goële"
+    },
+    {
       "type": "h3",
       "text": "La méthode du domaine, si le téléphone ou l'e-mail ne conviennent pas"
     },
@@ -125,6 +133,14 @@ const article: Article = {
     {
       "type": "p",
       "text": "La vue d'ensemble affiche les **Statistiques de la marque**, sur 7 ou 28 jours : les mentions, les vues du profil (les ouvertures de votre fiche), les clics vers votre site et les sujets de découverte (les thèmes des réponses qui mentionnent ou citent votre entreprise). Les questions exactes des utilisateurs ne sont pas transmises aux entreprises."
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/business-hub-vue-ensemble.webp",
+      "width": 1400,
+      "height": 529,
+      "caption": "La vue d'ensemble de la fiche MKZ : les Statistiques de la marque sur 7 ou 28 jours, mentions, vues du profil et clics vers le site, encore vides quelques jours après la revendication.",
+      "alt": "Vue d'ensemble de la fiche MKZ dans le Business Hub : cartes Premiers pas, puis Statistiques de la marque avec Mentions, Vues du profil et Clics vers le site web encore vides"
     },
     {
       "type": "ul",

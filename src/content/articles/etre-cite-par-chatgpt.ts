@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Référencement ChatGPT : comment se faire citer par l'IA",
   "metaDescription": "Référencement ChatGPT : la méthode en 5 gestes pour être cité par les IA, avec la mesure avant et après. Sans jargon, pour artisans, commerçants et TPE.",
   "datePublished": "2026-08-07",
-  "dateModified": "2026-09-14",
+  "dateModified": "2026-12-06",
   "readingMinutes": 9,
   "excerpt": "Un client demande à ChatGPT « quel couvreur à Meaux ? ». L'IA cite deux entreprises. Ce ne sont pas forcément les mieux placées sur Google, ce sont les mieux documentées. Voici les cinq gestes qui font la différence, et comment vérifier qu'ils marchent chez vous.",
   "tldr": [
@@ -160,6 +160,14 @@ const article: Article = {
         "**Horaires** : à jour. Une fiche qui annonce une ouverture le samedi quand le site dit l'inverse fabrique du doute.",
         "**Zone d'intervention** : écrite en toutes lettres, ville par ville, plutôt que « toute la région »."
       ]
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/chatgpt-sources-consultant-seo-77.webp",
+      "width": 1400,
+      "height": 531,
+      "caption": "Les sources que ChatGPT dit avoir consultées pour recommander un consultant SEO en Seine-et-Marne : deux annuaires, un profil de consultant et France Num. Votre site n'est qu'une source parmi d'autres.",
+      "alt": "Fin d'une réponse de ChatGPT intitulée Les sources utilisées : Pros de la Visibilité, Agences Web France, un profil de consultant et France Num, suivie d'une mise en garde sur les classements d'annuaires"
     },
     {
       "type": "p",

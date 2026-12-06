@@ -23,7 +23,7 @@ const article: Article = {
   metaDescription:
     "You cannot read the deliverable, so judge the method instead. Seven questions that separate a real French SEO partner from a translation workflow with a markup.",
   datePublished: "2026-07-30",
-  dateModified: "2026-07-30",
+  dateModified: "2026-12-06",
   readingMinutes: 8,
   excerpt:
     "The hard part of hiring a French SEO partner is that you cannot audit the work: it is in a language you do not read. So you have to judge the method instead. Here are the seven questions that actually separate the real ones, and the answers that should worry you.",
@@ -69,6 +69,15 @@ const article: Article = {
       variant: "attention",
       title: "Why this single answer matters so much",
       text: "Measured in France on 30 July 2026: création site internet gets 6,600 searches a month, while conception de site web, an equally correct translation of the same idea, gets 320. A translated keyword list picks one of those at random. Twenty times the market, decided by a step that takes an afternoon.",
+    },
+    {
+      type: "screenshot",
+      src: "/images/conseils/chatgpt-en-criteres-consultant.webp",
+      width: 1400,
+      height: 522,
+      caption:
+        "Asked by a US software company which French SEO consultant to hire, ChatGPT put native-level French SEO first on its list of criteria, ahead of SaaS experience.",
+      alt: "A ChatGPT answer listing five criteria to choose a French SEO consultant: native-level French SEO, B2B SaaS experience, international SEO, Google.fr link building and demonstrable results",
     },
     {
       type: "h2",

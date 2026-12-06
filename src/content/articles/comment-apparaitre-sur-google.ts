@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Comment apparaître sur Google gratuitement : 5 étapes",
   "metaDescription": "Apparaître sur Google gratuitement quand on est artisan, commerçant ou TPE : les 5 étapes dans l'ordre, de la fiche Google au site, avec les délais réels.",
   "datePublished": "2026-09-03",
-  "dateModified": "2026-09-03",
+  "dateModified": "2026-12-06",
   "readingMinutes": 10,
   "excerpt": "Vous tapez le nom de votre entreprise dans Google et rien ne sort ? Vos concurrents s'affichent sur « plombier Meaux » et pas vous ? **Apparaître sur Google** ne s'achète pas et ne demande aucune compétence technique : ça se déclare, en cinq gestes gratuits, dans un ordre précis. Le premier prend 30 minutes.",
   "tldr": [
@@ -119,6 +119,14 @@ const article: Article = {
       "text": "Bonne nouvelle : il n'y a rien à « ajouter sur Google Maps ». La fiche de l'étape 1, une fois validée, est votre présence sur Maps. Ce qui se joue maintenant, c'est votre place parmi les fiches affichées quand un client tape votre métier et sa ville : le **pack local**, les trois fiches sous la carte."
     },
     {
+      "type": "screenshot",
+      "src": "/images/conseils/serp-plombier-meaux-entreprises.webp",
+      "width": 1204,
+      "height": 930,
+      "caption": "Ce que voit un client qui tape « plombier meaux » : le bloc Entreprises, la carte, puis les fiches des artisans avec leur note et leurs avis.",
+      "alt": "Bloc Entreprises de Google pour la recherche plombier meaux : une carte de Meaux avec des repères notés, puis deux fiches de plombiers avec leur note et leurs avis"
+    },
+    {
       "type": "p",
       "text": "Google ne cache pas sa recette. La pertinence, c'est « dans quelle mesure une fiche d'établissement correspond à la requête saisie par l'utilisateur ». La distance, « l'éloignement entre chaque établissement et le client qui effectue la recherche ». La popularité, que Google appelle aussi « proéminence », c'est le fait d'être connu : les sites qui parlent de vous, le nombre et la qualité de vos avis."
     },
@@ -179,6 +187,14 @@ const article: Article = {
         "Envoyez votre sitemap, le plan du site : Google recommande cette méthode « pour demander l'indexation de nombreuses pages nouvelles ou mises à jour ».",
         "Pour une page précise, utilisez l'outil d'inspection d'URL et le bouton « Demander une indexation ». Google annonce que « l'indexation peut prendre jusqu'à une ou deux semaines », et qu'elle « n'est jamais instantanée »."
       ]
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/serp-site-mkz.webp",
+      "width": 1400,
+      "height": 769,
+      "caption": "Le test site: sur notre propre domaine : chaque résultat est une page que Google connaît.",
+      "alt": "Page de résultats Google pour la recherche site:mkz-consulting.fr, avec les pages du site listées sous une publicité pour la Search Console"
     },
     {
       "type": "p",

@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Trouver des chantiers sans plateforme : la méthode Google",
   "metaDescription": "Trouver des chantiers sans payer chaque contact : ce que coûtent vraiment les plateformes (prix publiés) et la méthode Google gratuite en 4 étapes.",
   "datePublished": "2026-09-03",
-  "dateModified": "2026-09-14",
+  "dateModified": "2026-12-06",
   "readingMinutes": 12,
   "excerpt": "Le carnet se vide, et le premier réflexe, c'est de s'inscrire sur une plateforme et de payer le contact. Je comprends. Mais un contact acheté, c'est un client loué : le jour où vous arrêtez de payer, il ne reste rien. Voici, chiffres publiés à l'appui, comment **trouver des chantiers** qui vous appartiennent, gratuitement, avec Google.",
   "tldr": [
@@ -119,6 +119,14 @@ const article: Article = {
     {
       "type": "p",
       "text": "Quand il tape « plombier Meaux », Google affiche d'abord la carte et trois fiches : le **pack local**, c'est-à-dire la vitrine gratuite de la rue la plus passante de votre ville, réservée à trois artisans. Selon la méta-analyse de First Page Sage (décembre 2025), ces trois fiches affichent un taux de clic de **17,6 %, 15,4 % et 15,1 %**. Y figurer, c'est recevoir l'appel avant que le particulier n'ouvre une plateforme. Et quand c'est une IA qui répond à sa place, elle donne le même conseil : j'ai posé la question à ChatGPT, recherche web activée, le 14 septembre 2026, en lui demandant ses sources : comment un plombier de Seine-et-Marne trouve-t-il des chantiers sans plateforme payante ? Il n'en a cité aucune. Il a répondu fiche Google, coordonnées identiques partout, annuaires officiels, chambre de métiers, et cinq à dix avis clients à demander. Trois des quatre gestes de cet article, et pas une plateforme."
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/serp-plombier-meaux-entreprises.webp",
+      "width": 1204,
+      "height": 930,
+      "caption": "« plombier meaux », relevé en décembre 2026 : le bloc Entreprises, la carte et les fiches des artisans, avec leur note et leurs avis. Ce jour-là, un aperçu IA s'affichait au-dessus.",
+      "alt": "Bloc Entreprises de Google pour la recherche plombier meaux : une carte de Meaux avec des repères notés, puis deux fiches de plombiers avec leur note et leurs avis"
     },
     {
       "type": "p",

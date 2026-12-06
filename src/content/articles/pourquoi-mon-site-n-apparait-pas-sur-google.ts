@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Pourquoi mon site n'apparaît pas sur Google ? 7 causes",
   "metaDescription": "Votre site n'apparaît pas sur Google ? Les 7 causes documentées par Google, dans l'ordre où les vérifier, et le test gratuit qui dit laquelle vous bloque.",
   "datePublished": "2026-09-03",
-  "dateModified": "2026-09-03",
+  "dateModified": "2026-12-06",
   "readingMinutes": 9,
   "excerpt": "Vous avez payé un site, il est en ligne, et quand vous tapez votre nom dans Google, rien. Pas de panique : dans la plupart des cas, un site absent n'est pas puni, il est inconnu de Google ou bloqué par un réglage. Voici les **sept causes** que Google documente lui-même, dans l'ordre où les vérifier, et un test gratuit pour trouver la vôtre.",
   "tldr": [
@@ -51,8 +51,24 @@ const article: Article = {
       ]
     },
     {
+      "type": "screenshot",
+      "src": "/images/conseils/serp-site-mkz.webp",
+      "width": 1400,
+      "height": 769,
+      "caption": "Le test site: sur notre propre domaine : des résultats s'affichent, donc le site est indexé.",
+      "alt": "Page de résultats Google pour la recherche site:mkz-consulting.fr, avec les pages du site listées sous une publicité pour la Search Console"
+    },
+    {
       "type": "p",
       "text": "Pour une page précise plutôt que le site entier, l'outil d'inspection d'URL de la Search Console « fournit des informations sur la version indexée par Google d'une page spécifique », et dit pourquoi elle ne l'est pas. Pas encore de compte ? Notre tutoriel pour [connecter son site à la Search Console](/conseils/tutoriels/connecter-site-google-search-console/) prend 15 minutes, captures d'écran à l'appui."
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/gsc-inspection-non-indexee.webp",
+      "width": 1200,
+      "height": 555,
+      "caption": "L'inspection d'URL sur un de nos propres articles : « Explorée, actuellement non indexée ». Google a lu la page et ne l'a pas retenue, ce qui n'est ni une panne ni un blocage.",
+      "alt": "Inspection d'URL de la Search Console : Cette URL n'a pas été indexée par Google, avec le motif Explorée, actuellement non indexée et la date de dernière exploration"
     },
     {
       "type": "h2",

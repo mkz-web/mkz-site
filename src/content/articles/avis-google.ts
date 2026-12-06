@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Avis Google : en obtenir plus, supprimer un faux avis",
   "metaDescription": "Avis Google : le lien et le QR code pour en obtenir plus, comment répondre à un avis négatif, et la procédure officielle pour faire supprimer un faux avis.",
   "datePublished": "2026-09-03",
-  "dateModified": "2026-09-03",
+  "dateModified": "2026-12-06",
   "readingMinutes": 11,
   "excerpt": "Un client mécontent, un concurrent malveillant, ou simplement des clients contents qui ne pensent pas à le dire : les **avis Google** décident de votre téléphone plus que votre devanture. Voici, avec les règles et les libellés exacts de Google, comment en obtenir davantage, comment répondre à un avis négatif sans envenimer, et comment faire supprimer un faux avis, jusqu'au recours.",
   "tldr": [
@@ -100,6 +100,14 @@ const article: Article = {
         "Précision de Google : « les QR codes pour les avis ne peuvent être générés que dans un navigateur sur ordinateur, et non sur un appareil mobile ».",
         "Diffusez-le : Google suggère lui-même l'e-mail, le message WhatsApp ou une publication Facebook, en plus de l'affichage en boutique ou sur un reçu."
       ]
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/avis-lien-google.webp",
+      "width": 1170,
+      "height": 560,
+      "caption": "Depuis la fiche, le bouton « Demander des avis » ouvre cette fenêtre : le lien à copier, les boutons de partage, et le QR code juste en dessous.",
+      "alt": "Fenêtre Recueillez plus d'avis de Google : boutons E-mail, WhatsApp et Facebook, et champ Lien de l'avis avec une adresse g.page à copier"
     },
     {
       "type": "p",

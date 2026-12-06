@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Clics des aperçus IA dans la Search Console : où les lire",
   "metaDescription": "Depuis décembre 2026, le rapport IA générative de la Search Console compte les clics des aperçus IA et du mode IA. Où l'ouvrir, quoi comparer, ses limites.",
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-06",
   "readingMinutes": 7,
   "excerpt": "Depuis décembre 2026, la Search Console de Google compte les clics que votre site reçoit depuis les aperçus IA et le mode IA, plus seulement les affichages. Voici où ouvrir ce rapport, quoi comparer pour qu'il dise quelque chose, et ce qu'il ne montre toujours pas. C'est une pièce de la méthode pour [mesurer si les IA parlent de vous](/conseils/referencement-ia/mesurer-visibilite-ia/).",
   "tldr": [
@@ -38,7 +38,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Il vous faut un accès à la Search Console de votre site. Si ce n'est pas fait, commencez par [connecter votre site à Google Search Console](/conseils/tutoriels/connecter-site-google-search-console/). Je n'ai pas encore pu relever les clics de mon propre site dans ce rapport : les étapes suivent l'aide officielle de Google, et l'écran peut employer un libellé voisin."
+      "text": "Il vous faut un accès à la Search Console de votre site. Si ce n'est pas fait, commencez par [connecter votre site à Google Search Console](/conseils/tutoriels/connecter-site-google-search-console/). Les étapes suivent l'aide officielle de Google, et la capture plus bas montre le rapport tel qu'il s'affiche sur notre propre site."
     },
     {
       "type": "ol",
@@ -50,6 +50,14 @@ const article: Article = {
         "**Filtrez par Pays et par Appareils.** Gardez la France si votre clientèle est française, et regardez le mobile à part de l'ordinateur.",
         "**Notez trois chiffres par page, une fois par mois** : impressions IA, clics IA, taux de clics IA. Prenez le même jour du mois, pour comparer des périodes égales."
       ]
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/gsc-rapport-ia-mkz.webp",
+      "width": 1400,
+      "height": 492,
+      "caption": "Le rapport « Fonctionnalités d'IA générative » de la Search Console sur notre site, clics et impressions affichés, sur trois mois.",
+      "alt": "Rapport Fonctionnalités d'IA générative de la Search Console sur trois mois : 27 clics, 1,96 k impressions, CTR moyen 1,4 %, avec la courbe quotidienne des clics et des impressions"
     },
     {
       "type": "p",

@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Mentions légales site internet : obligatoires et exemple",
   "metaDescription": "Mentions légales d'un site internet : la liste que la loi impose à un artisan ou une TPE, deux exemples à compléter, et ce que risque un site qui n'en a pas.",
   "datePublished": "2026-09-29",
-  "dateModified": "2026-09-29",
+  "dateModified": "2026-12-06",
   "readingMinutes": 8,
   "excerpt": "Votre site vous présente, mais la loi exige aussi qu'il dise **qui vous êtes**. Voici la liste des **mentions légales** obligatoires pour un artisan ou une TPE, lue dans le texte en vigueur le 29 septembre 2026, deux exemples à compléter, et où les placer. C'est une étape de la [création d'un site vitrine](/conseils/creation-site-internet/site-vitrine/) qu'on ne peut pas sauter.",
   "tldr": [
@@ -123,6 +123,15 @@ const article: Article = {
     {
       "type": "p",
       "text": "Voici deux squelettes, l'un pour un artisan en entreprise individuelle, l'autre pour une petite société. Les crochets sont à remplacer par vos propres informations ; le numéro d'immatriculation figure sur votre extrait d'immatriculation."
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/mentions-legales-editeur-mkz.webp",
+      "width": 1328,
+      "height": 851,
+      "maxWidth": 600,
+      "caption": "Le bloc Éditeur du site des mentions légales de MKZ, une SAS : forme et capital, SIRET, RCS, TVA, activité, siège, téléphone, e-mail et directeur de la publication.",
+      "alt": "Bloc Éditeur du site des mentions légales de mkz-consulting.fr avec la forme juridique, le capital, le SIRET, le RCS, le numéro de TVA, l'activité, le siège, le téléphone, l'e-mail et le directeur de la publication"
     },
     {
       "type": "h3",

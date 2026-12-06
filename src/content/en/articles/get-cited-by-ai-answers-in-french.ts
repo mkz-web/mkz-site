@@ -22,7 +22,7 @@ const article: Article = {
   metaDescription:
     "Five steps to being quoted by ChatGPT, Perplexity and Google AI answers, plus why French-language answers have fewer credible sources competing for the slot.",
   datePublished: "2026-07-30",
-  dateModified: "2026-07-30",
+  dateModified: "2026-12-06",
   readingMinutes: 9,
   excerpt:
     "Being cited inside an AI answer is a different game from ranking, and it is measurable today. Here are the five things that actually decide it, in the order they have to happen, and why doing this in French is currently much cheaper than doing it in English.",
@@ -160,6 +160,15 @@ const article: Article = {
     {
       type: "p",
       text: "Generate it from your content at build time rather than maintaining it by hand, otherwise it goes stale within a quarter and starts contradicting your pages. This site publishes [llms.txt](/llms.txt) and a full version at [llms-full.txt](/llms-full.txt); open them and copy the shape.",
+    },
+    {
+      type: "screenshot",
+      src: "/images/conseils/llms-txt-mkz.webp",
+      width: 1400,
+      height: 699,
+      caption:
+        "The top of this site's llms.txt: a title, a short summary as a quote, then the key facts as a list. It is in French because the site's market is French.",
+      alt: "The llms.txt file of mkz-consulting.fr shown in a browser: the title # MKZ, a quoted summary, then a list of key facts, in French",
     },
     {
       type: "h2",

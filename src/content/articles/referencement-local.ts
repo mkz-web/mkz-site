@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Référencement local : le guide pour artisans et TPE (2026)",
   "metaDescription": "Référencement local : la méthode en 5 étapes pour être trouvé sur Google dans votre ville. Fiche Google, avis, prix honnêtes, plan 90 jours. Sans jargon.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-09-03",
+  "dateModified": "2026-12-06",
   "readingMinutes": 11,
   "excerpt": "Vous êtes artisan, commerçant ou patron de TPE, et vos concurrents passent devant vous sur Google ? Ce guide vous donne la méthode complète : **fiche Google**, avis, site web, annuaires et IA, dans l'ordre, avec le temps et le budget réels de chaque action. Sans jargon, promis.",
   "tldr": [
@@ -97,8 +97,11 @@ const article: Article = {
     },
     {
       "type": "screenshot",
-      "caption": "La page Google pour « plombier meaux » : le pack local en haut, les résultats classiques dessous",
-      "alt": "Capture d'écran d'une recherche Google « plombier meaux » montrant l'encadré pack local avec la carte et trois fiches d'entreprises locales, au-dessus des résultats naturels classiques"
+      "src": "/images/conseils/serp-plombier-meaux-entreprises.webp",
+      "width": 1204,
+      "height": 930,
+      "caption": "La page Google pour « plombier meaux », relevée en décembre 2026 : le bloc Entreprises, avec la carte et les fiches des artisans. Ce jour-là, un aperçu IA s'affichait au-dessus.",
+      "alt": "Bloc Entreprises de Google pour la recherche plombier meaux : une carte de Meaux avec des repères notés, puis deux fiches de plombiers avec leur note et leurs avis"
     },
     {
       "type": "h2",

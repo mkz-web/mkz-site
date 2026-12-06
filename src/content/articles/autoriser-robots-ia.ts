@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "GPTBot, ClaudeBot : faut-il autoriser les robots IA ?",
   "metaDescription": "GPTBot, ClaudeBot, PerplexityBot : faut-il les laisser lire votre site ? Le vrai débat, le piège du robots.txt servi, et comment décider en 10 minutes.",
   "datePublished": "2026-08-07",
-  "dateModified": "2026-08-07",
+  "dateModified": "2026-12-06",
   "readingMinutes": 8,
   "excerpt": "Autoriser les robots des IA, c'est accepter qu'elles lisent votre contenu gratuitement. Les bloquer, c'est accepter de ne jamais être cité dans leurs réponses. Le débat mérite mieux qu'un slogan : voici de quoi trancher, avec le piège technique qui décide à votre place si vous ne regardez pas.",
   "tldr": [
@@ -132,6 +132,15 @@ const article: Article = {
         "Si aucun de ces noms n'apparaît, ils sont autorisés par défaut : l'absence de règle vaut permission.",
         "Refaites ce contrôle après chaque changement d'hébergeur, de CDN ou d'offre de sécurité. C'est là que ça bascule sans prévenir."
       ]
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/robots-txt-mkz.webp",
+      "width": 1230,
+      "height": 880,
+      "maxWidth": 640,
+      "caption": "Le robots.txt réellement servi par mkz-consulting.fr : les robots des IA nommés un par un, tous autorisés (Allow: /).",
+      "alt": "Fichier robots.txt de mkz-consulting.fr affiché dans le navigateur : GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended et d'autres robots suivis de Allow: /"
     },
     {
       "type": "callout",

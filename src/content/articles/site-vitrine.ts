@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Création site vitrine : prix, étapes et pièges (2026)",
   "metaDescription": "Combien coûte vraiment un site vitrine ? Prix 2026, étapes, propriété du site : le guide honnête pour artisans et TPE, avec des chiffres sourcés.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-09-03",
+  "dateModified": "2026-12-06",
   "readingMinutes": 10,
   "excerpt": "Vous êtes artisan, commerçant ou à la tête d'une TPE, et on vous répète qu'il vous faut un **site vitrine**, sans jamais vous dire combien ça coûte vraiment, ni à qui il appartiendra. Voici le guide honnête : prix réels 2026, étapes concrètes et pièges à déjouer avant de signer.",
   "tldr": [
@@ -430,8 +430,11 @@ const article: Article = {
     },
     {
       "type": "screenshot",
+      "src": "/images/conseils/gsc-rapport-performances.webp",
+      "width": 1219,
+      "height": 719,
       "caption": "Le rapport « Performances » de la Search Console : les expressions tapées par vos clients et les clics vers votre site.",
-      "alt": "Rapport Performances de Google Search Console affichant les requêtes, les clics et les impressions d'un site vitrine d'artisan"
+      "alt": "Rapport Performances de Google Search Console affichant les tuiles clics, impressions, CTR moyen et position moyenne au-dessus des courbes"
     },
     {
       "type": "callout",

@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Outil GEO : mesurer si les IA parlent de vous",
   "metaDescription": "Outils GEO payants ou protocole gratuit ? La méthode pour mesurer votre part de voix dans ChatGPT et Perplexity, et les pièges qui faussent la mesure.",
   "datePublished": "2026-08-07",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-06",
   "readingMinutes": 9,
   "excerpt": "Depuis le 31 août 2026, la Search Console compte vos impressions dans les Aperçus IA de Google, et vos clics depuis décembre 2026. Depuis novembre 2026, ChatGPT compte pour les entreprises vérifiées les réponses qui citent leur site, dans son Business Hub ; rien pour Perplexity ou Gemini. Personne ne vous enverra de rapport disant combien de fois ChatGPT a prononcé votre nom. Voici le protocole gratuit qui vous donne ce chiffre en une heure, les pièges qui le faussent, et le moment où un outil payant devient justifié.",
   "tldr": [
@@ -137,6 +137,14 @@ const article: Article = {
     {
       "type": "p",
       "text": "La colonne la plus instructive est la dernière. Elle vous dit qui occupe la place, et donc quoi aller regarder. Neuf fois sur dix, les entreprises citées ne sont pas les mieux référencées : ce sont les mieux documentées, au sens de notre guide [comment être cité par ChatGPT](/conseils/referencement-ia/etre-cite-par-chatgpt/)."
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/audit-geo-resultat-mkz.webp",
+      "width": 1400,
+      "height": 469,
+      "caption": "Notre test gratuit appliqué à MKZ : deux demandes de recommandation posées à ChatGPT, MKZ cité dans aucune. La question sur l'entreprise, elle, s'appuie sur notre site.",
+      "alt": "Résultat du test GEO gratuit de MKZ : 0 sur 2 demandes de recommandation, et l'IA s'appuie sur le site quand on lui parle de l'entreprise"
     },
     {
       "type": "h2",
