@@ -136,7 +136,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Google fait confiance aux sites recommandés par d'autres : annuaires sérieux, presse locale, fournisseurs, fédérations professionnelles. Ces liens entrants, le **netlinking**, sont des bons points de réputation. L'audit vérifie combien vous en avez, et surtout leur qualité."
+      "text": "Google fait confiance aux sites recommandés par d'autres : annuaires sérieux, presse locale, fournisseurs, fédérations professionnelles. Ces [liens entrants](/conseils/seo/backlink/), le **netlinking**, sont des bons points de réputation. L'audit vérifie combien vous en avez, et surtout leur qualité."
     },
     {
       "type": "h3",
