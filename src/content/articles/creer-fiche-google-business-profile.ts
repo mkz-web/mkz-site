@@ -6,7 +6,7 @@ import type { Article } from "@/lib/articles/types";
 const article: Article = {
   "slug": "creer-fiche-google-business-profile",
   "category": "tutoriels",
-  "title": "Créer une fiche Google (fiche d'établissement) : tutoriel complet et gratuit",
+  "title": "Créer une fiche Google gratuite : le tutoriel pas à pas",
   "metaTitle": "Créer une fiche Google (fiche d'établissement) en 30 min",
   "metaDescription": "Créer une fiche Google (fiche d'établissement) gratuitement, en 30 min : tutoriel pas à pas pour artisans et commerçants, Google Maps et vérification inclus.",
   "datePublished": "2026-06-12",
@@ -177,10 +177,11 @@ const article: Article = {
     {
       "type": "screenshot",
       "caption": "Le nom de l'entreprise et ses catégories : une seule porte la mention PRINCIPAL",
-      "alt": "Écran À propos de votre établissement affichant le nom MKZ et trois catégories, Concepteur de sites Web étant la catégorie principale",
+      "alt": "Écran À propos de votre établissement affichant le nom MKZ et quatre catégories, Concepteur de sites Web étant la catégorie principale",
       "src": "/images/conseils/gbp-nom-et-categorie.webp",
-      "width": 397,
-      "height": 316
+      "width": 640,
+      "height": 466,
+      "maxWidth": 320
     },
     {
       "type": "callout",
@@ -229,8 +230,9 @@ const article: Article = {
       "caption": "La description de la fiche, 750 caractères pour dire qui vous êtes, ce que vous faites et où",
       "alt": "Champ Description d'une fiche d'établissement Google contenant la présentation de l'entreprise",
       "src": "/images/conseils/gbp-description.webp",
-      "width": 1059,
-      "height": 340
+      "width": 1150,
+      "height": 355,
+      "maxWidth": 575
     },
     {
       "type": "callout",
