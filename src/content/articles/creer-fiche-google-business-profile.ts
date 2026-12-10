@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Créer une fiche Google (fiche d'établissement) en 30 min",
   "metaDescription": "Créer une fiche Google (fiche d'établissement) gratuitement, en 30 min : tutoriel pas à pas pour artisans et commerçants, Google Maps et vérification inclus.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-09-03",
+  "dateModified": "2026-12-10",
   "readingMinutes": 9,
   "excerpt": "Vous êtes artisan ou commerçant et vous voulez apparaître sur Google et sur Maps sans débourser un centime ? La **fiche Google** (fiche d'établissement, ex-Google My Business) est gratuite et se crée en 30 minutes. Voici le tutoriel pas à pas 2026, vérification vidéo et cas « sans boutique » inclus.",
   "tldr": [
@@ -485,7 +485,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Dernier conseil : une fiche sans site, c'est une vitrine sans boutique. Un [site vitrine bien construit](/creation-site-internet/) capte les recherches plus larges et reste le seul espace dont vous êtes pleinement propriétaire. Déjà un site ? [Connectez-le à la Search Console](/conseils/tutoriels/connecter-site-google-search-console/), puis piochez la suite dans notre [guide SEO pour artisans](/conseils/seo/seo-artisan/)."
+      "text": "Dernier conseil : une fiche sans site, c'est une vitrine sans boutique. Un [site vitrine bien construit](/creation-site-internet/) capte les recherches plus larges et reste le seul espace dont vous êtes pleinement propriétaire. Déjà un site ? [Connectez-le à la Search Console](/conseils/tutoriels/connecter-site-google-search-console/), puis piochez la suite dans notre [guide SEO pour artisans](/conseils/seo/seo-artisan/). Un prestataire s'occupe de votre fiche ? [Donnez-lui un accès à son nom](/conseils/tutoriels/donner-acces-fiche-google/), sans votre mot de passe."
     },
     {
       "type": "h2",
