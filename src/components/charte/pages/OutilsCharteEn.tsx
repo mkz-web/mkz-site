@@ -9,6 +9,7 @@ import { CALENDLY, ui } from "@/lib/i18n";
 import type { ToolsPageContent } from "@/components/ToolsContent";
 import ChartePage from "@/components/charte/ChartePage";
 import { enLigne } from "@/components/charte/contenu";
+import { formulaireScan } from "@/lib/webmcp-formulaires";
 import "@/components/charte/metier.css";
 import "@/components/charte/pages.css";
 
@@ -24,9 +25,9 @@ export default function OutilsCharteEn({ content: c }: { content: ToolsPageConte
           <h1 data-entree="">{c.h1Before}<em className="degrade">{c.h1Em + c.h1After}</em></h1>
           <p className="console__intro" data-entree="">{c.sub}</p>
           <div className="console__outil" data-entree="">
-            <form action="/en/seo-audit/" method="get">
+            <form action="/en/seo-audit/" method="get" {...formulaireScan.en.form}>
               <label htmlFor="console-site">{a.urlLabel}</label>
-              <input id="console-site" name="site" type="text" inputMode="url" autoComplete="url" placeholder={a.urlPlaceholder} />
+              <input id="console-site" name="site" toolparamdescription={formulaireScan.en.champs.site} type="text" inputMode="url" autoComplete="url" placeholder={a.urlPlaceholder} />
               <button className="bouton bouton--plein" type="submit">{c.primary.label}</button>
             </form>
           </div>

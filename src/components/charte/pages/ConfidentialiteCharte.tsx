@@ -106,6 +106,9 @@ export default function ConfidentialiteCharte() {
           <p>Anthropic efface les entrées et les sorties de son API sous 30 jours, sauf conversation signalée pour violation de sa politique d’usage (jusqu’à 2 ans) ou obligation légale, et ne les utilise pas pour entraîner ses modèles (<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener noreferrer">durée de conservation</a>, <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank" rel="noopener noreferrer">entraînement des modèles</a>).</p>
           <p>Ne saisissez pas de données personnelles dans vos questions. Pour être rappelé, utilisez le formulaire proposé dans l’assistant : votre demande est acheminée par Web3Forms, comme le formulaire de contact, et conservée dans les mêmes conditions. Ce traitement repose sur l’intérêt légitime de MKZ à répondre aux questions des visiteurs à partir du contenu publié, et sur votre consentement pour la demande de rappel.</p>
 
+          <p>Les réponses de l’assistant sont rédigées par une intelligence artificielle et marquées comme telles. Claude, le modèle d’Anthropic, y inscrit un filigrane invisible qui suit le texte quand vous le copiez et ne contient aucune information sur vous (<a href="https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content" target="_blank" rel="noopener noreferrer">fonctionnement du marquage, en anglais</a>). La page les étiquette aussi pour les logiciels qui la lisent. Sur une réponse très courte, le filigrane peut ne pas être détectable. Pour toute question sur l’origine d’un texte attribué à l’assistant, écrivez à <a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a>.</p>
+          <p>Si votre navigateur intègre un agent IA compatible (proposition de standard WebMCP), le site lui propose quelques outils : lire nos tarifs, chercher un guide, mesurer un site public, poser une question à l’assistant, remplir un formulaire. Aucun de ces outils n’envoie de message : l’envoi d’un formulaire attend votre clic. Une question posée à l’assistant par votre agent est traitée comme une question posée dans la fenêtre. L’éditeur de votre navigateur ou de votre agent applique, de son côté, sa propre politique de confidentialité.</p>
+
           <h2 id="vos-droits">Vos droits</h2>
           <p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants :</p>
           <ul>
@@ -129,7 +132,7 @@ export default function ConfidentialiteCharte() {
 
           <h2 id="modifications">Modifications</h2>
           <p>MKZ se réserve le droit de modifier la présente politique de confidentialité à tout moment. Toute modification sera publiée sur cette page avec une date de mise à jour.</p>
-          <p className="legal-maj">Dernière mise à jour : novembre 2026</p>
+          <p className="legal-maj">Dernière mise à jour : décembre 2026</p>
         </div>
       </div>
     </ChartePage>

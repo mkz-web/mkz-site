@@ -10,6 +10,7 @@ import type { AuditFaqItem, AuditPageContent } from "@/components/audit/AuditCon
 import ChartePage from "@/components/charte/ChartePage";
 import AuditScan from "@/components/audit/AuditScan";
 import { enLigne } from "@/components/charte/contenu";
+import { formulaireScan } from "@/lib/webmcp-formulaires";
 import "@/components/charte/metier.css";
 import "@/components/charte/pages.css";
 
@@ -27,9 +28,9 @@ export default function AuditCharteEn({ content: c, faq }: { content: AuditPageC
             <h1 data-entree="">{c.h1Before}<em className="degrade">{c.h1Em}</em>{c.h1After}</h1>
             <p className="audit-hero__intro" data-entree="">{c.sub}</p>
             <div className="audit-form" data-entree="">
-              <form id="audit-form-charte" action="/en/seo-audit/" method="get">
+              <form id="audit-form-charte" action="/en/seo-audit/" method="get" {...formulaireScan.en.form}>
                 <label htmlFor="audit-url">{a.urlLabel}</label>
-                <input id="audit-url" name="site" type="text" inputMode="url" autoComplete="url" placeholder={a.urlPlaceholder} required />
+                <input id="audit-url" name="site" toolparamdescription={formulaireScan.en.champs.site} type="text" inputMode="url" autoComplete="url" placeholder={a.urlPlaceholder} required />
                 <button className="bouton bouton--plein" type="submit">{a.start}</button>
               </form>
             </div>

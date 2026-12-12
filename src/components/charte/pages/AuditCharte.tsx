@@ -11,6 +11,7 @@ import Link from "next/link";
 import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import AuditScan from "@/components/audit/AuditScan";
+import { formulaireScan } from "@/lib/webmcp-formulaires";
 import "@/components/charte/metier.css";
 import "@/components/charte/pages.css";
 
@@ -25,9 +26,9 @@ export default function AuditCharte({ faq }: { faq: { q: string; a: string }[] }
             <h1 data-entree="">Audit SEO gratuit : votre site, <em className="degrade">mesuré</em>, pas estimé.</h1>
             <p className="audit-hero__intro" data-entree="">Entrez votre adresse. En une minute, l’outil fait 20 mesures réelles : votre technique, votre lisibilité par Google, et ce que personne ne vous montre, votre lisibilité par les IA comme ChatGPT et Perplexity. Un score clair, vos priorités, zéro inscription.</p>
             <div className="audit-form" data-entree="">
-              <form id="audit-form-charte" action="/audit-seo/" method="get">
+              <form id="audit-form-charte" action="/audit-seo/" method="get" {...formulaireScan.fr.form}>
                 <label htmlFor="audit-url">L’adresse de votre site</label>
-                <input id="audit-url" name="site" type="text" inputMode="url" autoComplete="url" placeholder="votre-site.fr" required />
+                <input id="audit-url" name="site" toolparamdescription={formulaireScan.fr.champs.site} type="text" inputMode="url" autoComplete="url" placeholder="votre-site.fr" required />
                 <button className="bouton bouton--plein" type="submit">Lancer l’audit gratuit</button>
               </form>
             </div>

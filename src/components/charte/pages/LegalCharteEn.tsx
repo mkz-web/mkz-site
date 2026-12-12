@@ -191,6 +191,9 @@ export function PrivacyCharteEn() {
                 <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" {...ext}>retention</a>,{" "}
                 <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" {...ext}>model training</a>).</p>
               <p>Please do not type personal data into your questions. To be called back, use the form offered in the assistant: your request goes through Web3Forms, like the contact form, and is kept on the same terms. This processing relies on MKZ&rsquo;s legitimate interest in answering visitors&rsquo; questions from the published content, and on your consent for the call-back request.</p>
+              <p>The assistant&rsquo;s answers are written by an artificial intelligence and marked as such. Claude, Anthropic&rsquo;s model, weaves an invisible watermark into the text: it stays when you copy the text elsewhere and contains no information about you (
+                <a href="https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content" {...ext}>how the marking works</a>). The page also labels these answers for the software that reads it. On a very short answer, the watermark may not be detectable. For any question about the origin of a text attributed to the assistant, write to <a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a>.</p>
+              <p>If your browser includes a compatible AI agent (proposed WebMCP standard), the site offers it a few tools: search our guides, check a public website, ask the assistant a question, fill in a form. None of these tools sends a message: submitting a form waits for your click. A question your agent asks the assistant is processed like a question typed in the window. The publisher of your browser or agent applies its own privacy policy on its side.</p>
             </>
           ),
         },

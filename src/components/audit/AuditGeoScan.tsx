@@ -28,6 +28,7 @@ import { useEffect, useRef, useState } from "react";
 import styled from "@emotion/styled";
 import { gaEvent } from "@/lib/ga";
 import { ui } from "@/lib/i18n";
+import { repondreAgent } from "@/lib/webmcp-formulaires";
 import { typoFr } from "@/lib/typo";
 
 const WEB3FORMS_KEY = "5f80cd7f-a0fb-484c-995c-a6a1a5534c34";
@@ -476,6 +477,13 @@ function verdict(c: Citation): string {
   return c.cite ? "Vous êtes cité" : "Vous n'êtes pas cité";
 }
 
+/** Résultat rendu à l'agent qui aurait rempli le formulaire (WebMCP). */
+function resumerCitations(citations: Citation[]): string {
+  return citations
+    .map((c) => `- ${c.question || "Question " + c.n} ${c.statut === "ok" ? verdict(c) : "Non mesuré"}.`)
+    .join("\n");
+}
+
 // ── Composant ───────────────────────────────────────────────────────────────
 
 export default function AuditGeoScan({ formulaire }: { formulaire: string }) {
@@ -491,7 +499,7 @@ export default function AuditGeoScan({ formulaire }: { formulaire: string }) {
   const champs = useRef<{ site: string; nom: string; metier: string; zone: string } | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
   const entreeRef = useRef<HTMLHeadingElement>(null);
-  const lancer = useRef<(e: Event) => void>(() => {});
+  const lancer = useRef<(e: Event) => Promise<string>>(async () => "");
 
   async function appel(corps: Record<string, string | number>) {
     const res = await fetch("/api/scan", {
@@ -504,22 +512,23 @@ export default function AuditGeoScan({ formulaire }: { formulaire: string }) {
     return res.json();
   }
 
-  async function run(e: Event) {
+  async function run(e: Event): Promise<string> {
     e.preventDefault();
     const form = formRef.current;
-    if (!form || etat === "cours") return;
+    if (!form || etat === "cours") return t.errors.serveur;
     const lu = Object.fromEntries(new FormData(form)) as Record<string, string>;
     const propre = (v: string) => (v || "").replace(/\s+/g, " ").trim();
     const saisie = { site: propre(lu.site), nom: propre(lu.nom), metier: propre(lu.metier), zone: propre(lu.zone) };
-    if (!saisie.site) return;
+    if (!saisie.site) return t.errors.cible;
     setCitations({});
     setMesures(null);
     setOrigine(null);
     setEnvoi("repos");
     if (![saisie.nom, saisie.metier, saisie.zone].every((v) => CHAMP.test(v))) {
-      setErreur("Nom, métier et zone : 2 à 60 caractères, avec des lettres, des chiffres, des espaces, des apostrophes et des traits d'union seulement.");
+      const message = "Nom, métier et zone : 2 à 60 caractères, avec des lettres, des chiffres, des espaces, des apostrophes et des traits d'union seulement.";
+      setErreur(message);
       setEtat("erreur");
-      return;
+      return message;
     }
     champs.current = saisie;
     setErreur(null);
@@ -531,7 +540,7 @@ export default function AuditGeoScan({ formulaire }: { formulaire: string }) {
       if (!premier.origin) {
         setErreur(t.errors.injoignable);
         setEtat("erreur");
-        return;
+        return t.errors.injoignable;
       }
       const o: string = premier.origin;
       setOrigine(o);
@@ -566,10 +575,13 @@ export default function AuditGeoScan({ formulaire }: { formulaire: string }) {
       const reco = recues.filter((c) => c.type === "recommandation" && c.statut === "ok");
       gaEvent("test_geo_termine", { domaine: o, cite: reco.filter((c) => c.cite).length, mesurees: reco.length });
       setEtat("fini");
+      return resumerCitations(recues);
     } catch (err) {
-      setErreur(err instanceof Error && err.message === "cible" ? t.errors.cible : t.errors.serveur);
+      const message = err instanceof Error && err.message === "cible" ? t.errors.cible : t.errors.serveur;
+      setErreur(message);
       setEtat("erreur");
       setEnCours(null);
+      return message;
     }
   }
 
@@ -593,7 +605,7 @@ export default function AuditGeoScan({ formulaire }: { formulaire: string }) {
     const form = document.getElementById(formulaire) as HTMLFormElement | null;
     if (!form) return;
     formRef.current = form;
-    const surEnvoi = (e: Event) => lancer.current(e);
+    const surEnvoi = (e: Event) => repondreAgent(e, lancer.current(e));
     form.addEventListener("submit", surEnvoi);
     const q = new URLSearchParams(window.location.search);
     const noms = ["site", "nom", "metier", "zone"] as const;

@@ -18,6 +18,7 @@ import { homeFaqFr } from "@/content/home-faq";
 import { avisGoogle, etoiles, ficheGoogle, libellesAvis } from "@/content/avis-google";
 import AccueilScripts from "./AccueilScripts";
 import VideoIntro from "./VideoIntro";
+import { formulaireScan } from "@/lib/webmcp-formulaires";
 const NBSP = String.fromCharCode(160);
 
 export default function AccueilContent() {
@@ -110,8 +111,8 @@ export default function AccueilContent() {
             <div className="ordi__ecran">
               <div className="ecran-ui">
                 <label className="ecran-ui__titre" htmlFor="adresse-site">Où en est votre site ? Une minute, sans inscription.</label>
-                <form className="audit" action="/audit-seo/" method="get">
-                  <input id="adresse-site" name="site" type="text" inputMode="url" autoComplete="url" placeholder="votre-site.fr" />
+                <form className="audit" action="/audit-seo/" method="get" {...formulaireScan.fr.form}>
+                  <input id="adresse-site" name="site" toolparamdescription={formulaireScan.fr.champs.site} type="text" inputMode="url" autoComplete="url" placeholder="votre-site.fr" />
                   <button className="bouton bouton--plein" type="submit">Tester mon site</button>
                 </form>
                 <div className="ecran-ui__liens">

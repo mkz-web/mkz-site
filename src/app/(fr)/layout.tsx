@@ -12,6 +12,7 @@ import JsonLd, {
   personSchema,
 } from "@/lib/JsonLd";
 import { createMetadata } from "@/lib/metadata";
+import WebMcp from "@/components/WebMcp";
 
 // Root layout de la locale française (route group « (fr) », URLs inchangées).
 // Le pendant anglais vit dans src/app/(en)/layout.tsx : deux root layouts, donc
@@ -45,6 +46,8 @@ export default function FrRootLayout({
           <WhatsAppButton locale="fr" />
           <ConsentBanner locale="fr" />
         </EmotionRegistry>
+        {/* Outils pour les agents IA du navigateur : rien n'est chargé sans WebMCP. */}
+        <WebMcp locale="fr" />
         {/* Bandeau de consentement : composant maison ConsentBanner (dans le
             EmotionRegistry ci-dessus), qui a remplacé hu-manity le 21/08/2026.
             Les deux chargeurs ci-dessous lisent son cookie « mkz-consent ». */}

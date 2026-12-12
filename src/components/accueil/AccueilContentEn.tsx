@@ -14,6 +14,7 @@ import { homeFaqEn } from "@/content/home-faq";
 import { avisGoogle, etoiles, ficheGoogle, libellesAvis } from "@/content/avis-google";
 import AccueilScripts from "./AccueilScripts";
 import VideoIntro from "./VideoIntro";
+import { formulaireScan } from "@/lib/webmcp-formulaires";
 
 const NBSP = String.fromCharCode(160);
 const TEL = ui.en.header.phoneHref;
@@ -127,8 +128,8 @@ export default function AccueilContentEn() {
             <div className="ordi__ecran">
               <div className="ecran-ui">
                 <label className="ecran-ui__titre" htmlFor="adresse-site">Where does your site stand in France? One minute, no signup.</label>
-                <form className="audit" action="/en/seo-audit/" method="get">
-                  <input id="adresse-site" name="site" type="text" inputMode="url" autoComplete="url" placeholder="your-site.com" />
+                <form className="audit" action="/en/seo-audit/" method="get" {...formulaireScan.en.form}>
+                  <input id="adresse-site" name="site" toolparamdescription={formulaireScan.en.champs.site} type="text" inputMode="url" autoComplete="url" placeholder="your-site.com" />
                   <button className="bouton bouton--plein" type="submit">Test my site</button>
                 </form>
                 <div className="ecran-ui__liens">

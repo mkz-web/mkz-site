@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ui, type Locale } from "@/lib/i18n";
 import { gaEvent } from "@/lib/ga";
+import { formulaireContact, repondreAgent } from "@/lib/webmcp-formulaires";
 
 const WEB3FORMS_KEY = "5f80cd7f-a0fb-484c-995c-a6a1a5534c34";
 
@@ -28,10 +29,14 @@ export default function FormulaireContact({ locale = "fr" }: { locale?: Locale }
     if (sujet && sujetRef.current && !sujetRef.current.value) sujetRef.current.value = sujet.slice(0, 120);
   }, []);
 
-  async function envoyer(e: React.FormEvent<HTMLFormElement>) {
+  // Le message de retour est aussi rendu à l'agent qui aurait rempli le formulaire (WebMCP).
+  function surEnvoi(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    repondreAgent(e.nativeEvent, envoyer(e.currentTarget));
+  }
+
+  async function envoyer(form: HTMLFormElement): Promise<string> {
     setEtat("envoi");
-    const form = e.currentTarget;
     const d = Object.fromEntries(new FormData(form));
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -50,15 +55,16 @@ export default function FormulaireContact({ locale = "fr" }: { locale?: Locale }
       if (resultat.success) {
         setEtat("succes");
         gaEvent("envoi_contact");
-        form.reset();
-      } else {
-        console.error("Web3Forms error:", resultat);
-        setEtat("erreur");
+        // Vidé après coup : pour un agent, vider le formulaire avant la réponse vaut annulation.
+        setTimeout(() => form.reset(), 0);
+        return t.successTitle + " " + t.successText;
       }
+      console.error("Web3Forms error:", resultat);
     } catch (err) {
       console.error("Fetch error:", err);
-      setEtat("erreur");
     }
+    setEtat("erreur");
+    return t.errorText;
   }
 
   const retour =
@@ -66,12 +72,12 @@ export default function FormulaireContact({ locale = "fr" }: { locale?: Locale }
 
   return (
     <>
-      <form onSubmit={envoyer}>
+      <form onSubmit={surEnvoi} {...formulaireContact[locale].form}>
         <div className="formulaire__grille">
-          <p className="champ"><label htmlFor="nom">{l.nom}</label><input id="nom" name="nom" type="text" autoComplete="name" placeholder={l.nomEx} required /></p>
-          <p className="champ"><label htmlFor="email">{l.email}</label><input id="email" name="email" type="email" autoComplete="email" placeholder={l.emailEx} required /></p>
-          <p className="champ champ--large"><label htmlFor="sujet">{l.sujet}</label><input ref={sujetRef} id="sujet" name="sujet" type="text" placeholder={l.sujetEx} required /></p>
-          <p className="champ champ--large"><label htmlFor="message">{l.message}</label><textarea id="message" name="message" placeholder={l.messageEx} required></textarea></p>
+          <p className="champ"><label htmlFor="nom">{l.nom}</label><input id="nom" name="nom" toolparamdescription={formulaireContact[locale].champs.nom} type="text" autoComplete="name" placeholder={l.nomEx} required /></p>
+          <p className="champ"><label htmlFor="email">{l.email}</label><input id="email" name="email" toolparamdescription={formulaireContact[locale].champs.email} type="email" autoComplete="email" placeholder={l.emailEx} required /></p>
+          <p className="champ champ--large"><label htmlFor="sujet">{l.sujet}</label><input ref={sujetRef} id="sujet" name="sujet" toolparamdescription={formulaireContact[locale].champs.sujet} type="text" placeholder={l.sujetEx} required /></p>
+          <p className="champ champ--large"><label htmlFor="message">{l.message}</label><textarea id="message" name="message" toolparamdescription={formulaireContact[locale].champs.message} placeholder={l.messageEx} required></textarea></p>
         </div>
         <button className="bouton bouton--plein" type="submit" disabled={etat === "envoi"}>{l.envoyer}</button>
       </form>

@@ -281,7 +281,12 @@
         fil.removeChild(attente);
         if (res.statut === 200 && res.j && res.j.ok && res.j.reponse) {
           historique.push({ role: "assistant", content: res.j.reponse });
-          message("assistant", rendreReponse(res.j.reponse, res.j.sources));
+          var recue = message("assistant", rendreReponse(res.j.reponse, res.j.sources));
+          // Étiquette lisible par machine sur la seule réponse rédigée par l'IA (ni l'accueil, ni un repli).
+          if (res.j.marquage && res.j.marquage.genereParIa) {
+            recue.setAttribute("data-ai-generated", "true");
+            recue.setAttribute("data-digital-source-type", res.j.marquage.typeSource || "");
+          }
           reponses++;
           if (reponses === 2) proposerRappel();
           return;

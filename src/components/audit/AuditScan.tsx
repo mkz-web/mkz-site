@@ -20,6 +20,8 @@ import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import { gaEvent } from "@/lib/ga";
 import { ui, type Locale } from "@/lib/i18n";
+import { repondreAgent } from "@/lib/webmcp-formulaires";
+import { resumerScan } from "@/lib/webmcp-resume";
 
 // Jetons de la nouvelle charte (22/10/2026) : l'écran de résultat ne s'affiche plus que sur des
 // pages à la charte (/audit-seo/, /en/seo-audit/) ; variables posées sur html:has(.charte), valeurs
@@ -442,7 +444,7 @@ export default function AuditScan({
 
   // Formulaire externe (nouvelle charte) : on lit son champ et on écoute sa soumission. Déclaré
   // avant l'effet ?site= ci-dessous, qui soumet alors ce formulaire-là.
-  const runRef = useRef<(e: React.FormEvent | Event) => void>(() => {});
+  const runRef = useRef<(e: Event) => Promise<string>>(async () => "");
   useEffect(() => {
     if (!formulaireExterne) return;
     const form = document.getElementById(formulaireExterne) as HTMLFormElement | null;
@@ -450,7 +452,8 @@ export default function AuditScan({
     if (!form || !champ) return;
     formRef.current = form;
     urlRef.current = champ;
-    const surEnvoi = (e: Event) => runRef.current(e);
+    // Le résultat est aussi rendu à l'agent qui aurait rempli le formulaire (WebMCP).
+    const surEnvoi = (e: Event) => repondreAgent(e, runRef.current(e));
     form.addEventListener("submit", surEnvoi);
     return () => form.removeEventListener("submit", surEnvoi);
   }, [formulaireExterne]);
@@ -477,10 +480,10 @@ export default function AuditScan({
     return res.json();
   }
 
-  async function run(e: React.FormEvent | Event) {
+  async function run(e: React.FormEvent | Event): Promise<string> {
     e.preventDefault();
     const url = urlRef.current?.value.trim();
-    if (!url || status === "running") return;
+    if (!url || status === "running") return t.errors.serveur;
     setStatus("running");
     setChecks([]);
     setOrigin(null);
@@ -495,7 +498,7 @@ export default function AuditScan({
       if (!first.origin) {
         setError(t.errors.injoignable);
         setStatus(first.checks?.length ? "done" : "error");
-        return;
+        return t.errors.injoignable;
       }
       setOrigin(first.origin);
 
@@ -513,11 +516,12 @@ export default function AuditScan({
         score_max: mesurables.reduce((s, c) => s + c.max, 0),
       });
       setStatus("done");
+      return resumerScan(locale, first.origin, all);
     } catch (err) {
-      setError(
-        err instanceof Error && err.message === "cible" ? t.errors.cible : t.errors.serveur
-      );
+      const message = err instanceof Error && err.message === "cible" ? t.errors.cible : t.errors.serveur;
+      setError(message);
       setStatus("error");
+      return message;
     } finally {
       setPhase(null);
     }

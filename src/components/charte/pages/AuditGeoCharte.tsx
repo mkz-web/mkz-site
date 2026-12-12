@@ -13,6 +13,7 @@ import Link from "next/link";
 import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import AuditGeoScan from "@/components/audit/AuditGeoScan";
+import { formulaireGeo } from "@/lib/webmcp-formulaires";
 import "@/components/charte/metier.css";
 import "@/components/charte/pages.css";
 
@@ -27,22 +28,22 @@ export default function AuditGeoCharte({ faq }: { faq: { q: string; a: string }[
             <h1 data-entree="">Audit GEO gratuit&nbsp;: ChatGPT <em className="degrade">cite-t-il</em>{" "}votre entreprise&nbsp;?</h1>
             <p className="audit-hero__intro" data-entree="">Vos clients demandent déjà un nom à une IA. Ce test pose trois questions à ChatGPT, comme le ferait l’un d’eux, et vous montre la réponse : votre entreprise y est, ou d’autres y sont à sa place. Une minute, sans inscription.</p>
             <div className="audit-geo-form" data-entree="">
-              <form id="audit-geo-form" action="/audit-geo/" method="get">
+              <form id="audit-geo-form" action="/audit-geo/" method="get" {...formulaireGeo.form}>
                 <p>
                   <label htmlFor="geo-site">Votre site</label>
-                  <input id="geo-site" name="site" type="text" inputMode="url" autoComplete="url" placeholder="votre-site.fr" required />
+                  <input id="geo-site" name="site" toolparamdescription={formulaireGeo.champs.site} type="text" inputMode="url" autoComplete="url" placeholder="votre-site.fr" required />
                 </p>
                 <p>
                   <label htmlFor="geo-nom">Le nom de votre entreprise</label>
-                  <input id="geo-nom" name="nom" type="text" autoComplete="organization" placeholder="Dupont Plomberie" minLength={2} maxLength={60} required />
+                  <input id="geo-nom" name="nom" toolparamdescription={formulaireGeo.champs.nom} type="text" autoComplete="organization" placeholder="Dupont Plomberie" minLength={2} maxLength={60} required />
                 </p>
                 <p>
                   <label htmlFor="geo-metier">Votre métier</label>
-                  <input id="geo-metier" name="metier" type="text" autoComplete="off" placeholder="plombier chauffagiste" minLength={2} maxLength={60} required />
+                  <input id="geo-metier" name="metier" toolparamdescription={formulaireGeo.champs.metier} type="text" autoComplete="off" placeholder="plombier chauffagiste" minLength={2} maxLength={60} required />
                 </p>
                 <p>
                   <label htmlFor="geo-zone">Votre ville ou votre zone</label>
-                  <input id="geo-zone" name="zone" type="text" autoComplete="address-level2" placeholder="Meaux" minLength={2} maxLength={60} required />
+                  <input id="geo-zone" name="zone" toolparamdescription={formulaireGeo.champs.zone} type="text" autoComplete="address-level2" placeholder="Meaux" minLength={2} maxLength={60} required />
                 </p>
                 <button className="bouton bouton--plein" type="submit">Poser les trois questions</button>
                 <p className="audit-geo-form__note">Gratuit. Les réponses s’affichent ici, en une minute environ.</p>

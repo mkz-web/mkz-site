@@ -8,6 +8,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { CALENDLY } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
+import { formulaireScan } from "@/lib/webmcp-formulaires";
 import "@/components/charte/metier.css";
 import "@/components/charte/pages.css";
 
@@ -21,9 +22,9 @@ export default function OutilsCharte() {
           <h1 data-entree="">Mesurez avant de nous parler. <em className="degrade">Gratuitement.</em></h1>
           <p className="console__intro" data-entree="">Trois outils en libre-service, sans inscription, construits avec la même règle que nos prestations : on mesure, on n’estime pas. Ils vous disent où vous en êtes. Ce que vous en faites ensuite vous appartient.</p>
           <div className="console__outil" data-entree="">
-            <form action="/audit-seo/" method="get">
+            <form action="/audit-seo/" method="get" {...formulaireScan.fr.form}>
               <label htmlFor="console-site">Adresse de votre site</label>
-              <input id="console-site" name="site" type="text" inputMode="url" autoComplete="url" placeholder="votre-site.fr" />
+              <input id="console-site" name="site" toolparamdescription={formulaireScan.fr.champs.site} type="text" inputMode="url" autoComplete="url" placeholder="votre-site.fr" />
               <button className="bouton bouton--plein" type="submit">Tester mon site en 1 minute</button>
             </form>
           </div>

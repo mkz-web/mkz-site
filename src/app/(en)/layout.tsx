@@ -12,6 +12,7 @@ import JsonLd, {
   personSchemaEn,
 } from "@/lib/JsonLd";
 import { createMetadata } from "@/lib/metadata";
+import WebMcp from "@/components/WebMcp";
 
 // Root layout de la locale anglaise. Second root layout autorisé par Next
 // (route groups), ce qui permet un vrai `lang="en"` : impossible depuis un
@@ -48,6 +49,8 @@ export default function EnRootLayout({
           <WhatsAppButton locale="en" />
           <ConsentBanner locale="en" />
         </EmotionRegistry>
+        {/* Outils pour les agents IA du navigateur : rien n'est chargé sans WebMCP. */}
+        <WebMcp locale="en" />
         {/* Bandeau de consentement : composant maison ConsentBanner (dans le
             EmotionRegistry ci-dessus), bilingue, qui a remplacé hu-manity le
             21/08/2026 (son bandeau restait en français, la localisation étant

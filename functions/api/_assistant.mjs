@@ -235,6 +235,14 @@ async function cleAnthropic(env, nom) {
   return "";
 }
 
+// Étiquette lisible par machine d'une réponse rédigée par le modèle (12/12/2026), avec la valeur du vocabulaire IPTC
+// pour un contenu produit par un modèle entraîné. Elle COMPLÈTE le filigrane que Claude pose dans le texte lui-même :
+// c'est ce filigrane, et lui seul, que le Code de pratique européen attend pour un texte de discussion (sous-mesure
+// 1.1.2 ; un texte libre ne porte pas de métadonnées). Donc un modèle de la liste d'Anthropic, et jamais temperature,
+// top_p ni top_k. Un repli est un texte fixe du site : il ne porte pas d'étiquette.
+export const TYPE_SOURCE_IA = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia";
+const marquageIa = (modele) => ({ genereParIa: true, typeSource: TYPE_SOURCE_IA, modele, date: new Date().toISOString() });
+
 // options : { dev, cheminIndex, secret, limiteur }. dev = hôte technique (préproduction) : cause d'un 503, jetons
 // consommés, pages jointes et texte brut d'une réponse écartée sont renvoyés dans « mesure ». Jamais sur le site public.
 export async function traiterChat(request, env, options) {
@@ -348,7 +356,7 @@ export async function traiterChat(request, env, options) {
   for (const m of texte.matchAll(/(?:^|[\s«"'])(\/[a-z][a-z0-9-]*(?:\/[a-z0-9-]+)*)/g)) if (index.parAdresse.has(m[1])) adresses.push(m[1]);
   const sources = sourcesDe(adresses);
   journal(Object.assign({ statut: 200, tours: questions.length, passages: passages.length, details: details.length, sources: sources.length, page, signales: signales.length }, usage));
-  return json(Object.assign({ ok: true, reponse: texte, sources }, mesure(Object.assign({ signales }, usage))));
+  return json(Object.assign({ ok: true, reponse: texte, sources, marquage: marquageIa(index.modele.id) }, mesure(Object.assign({ signales }, usage))));
 }
 
 // Worker minimal : route de l'assistant, index jamais servi, assets du site ; hôte technique fermé aux moteurs.
