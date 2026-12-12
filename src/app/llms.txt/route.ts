@@ -11,6 +11,7 @@ import {
 } from "@/lib/articles";
 import { homeFaqFr } from "@/content/home-faq";
 import { avisGoogle, ficheGoogle } from "@/content/avis-google";
+import { ADRESSE_MCP } from "@/lib/mcp-catalogue";
 
 // llms.txt (format llmstxt.org) généré au build depuis les registres de contenu.
 // Bilingue : le fichier servi à l'emplacement conventionnel couvre les deux
@@ -134,6 +135,7 @@ ${insightsSection}
 - [Privacy policy (EN)](${SITE}/en/privacy-policy/)
 - [Contexte et consignes pour les assistants IA (ai.txt)](${SITE}/ai.txt)
 - [Version détaillée pour LLM](${SITE}/llms-full.txt)
+- [Serveur MCP pour les agents IA (ard.json)](${SITE}/.well-known/ard.json): adresse ${ADRESSE_MCP}, à ajouter comme connecteur dans Claude, ChatGPT ou un autre client MCP, sans compte ni clé ; trois outils en lecture seule : mesurer le SEO d'un site public, chercher un guide, voir les tarifs
 `;
 
   return new Response(body, {

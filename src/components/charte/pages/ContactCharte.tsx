@@ -22,10 +22,10 @@ export default function ContactCharte() {
           <p className="joindre__intro" data-entree="">Remplissez le formulaire ou contactez-moi directement. Je réponds sous 24 h, et c’est bien moi qui décroche.</p>
           <p className="joindre__visage" data-entree=""><img src="/images/charte/mickael-160.webp" width="56" height="56" alt="" /><span><b>Mickaël Leclerc</b>fondateur de MKZ</span></p>
           <ul className="moyens" data-entree="">
-            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-tel"/></svg></span><div><h3 className="titre-3">Téléphone</h3><a href="tel:0769093909">07 69 09 39 09</a></div></li>
-            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-bulle"/></svg></span><div><h3 className="titre-3">Email</h3><a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a></div></li>
-            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-repere"/></svg></span><div><h3 className="titre-3">Adresse</h3><p>1 rue Françoise Sagan<br />77230 Dammartin-en-Goële</p><a className="moyen__lien" href="https://maps.app.goo.gl/8afecUcXiR92QEAm6">Voir sur Google Maps</a></div></li>
-            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-horloge"/></svg></span><div><h3 className="titre-3">Horaires</h3><p>Lundi - samedi : 9h - 21h<br />Réponse sous 24 h garantie</p></div></li>
+            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-tel"/></svg></span><div><p className="titre-3">Téléphone</p><a href="tel:0769093909">07 69 09 39 09</a></div></li>
+            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-bulle"/></svg></span><div><p className="titre-3">Email</p><a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a></div></li>
+            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-repere"/></svg></span><div><p className="titre-3">Adresse</p><p>1 rue Françoise Sagan<br />77230 Dammartin-en-Goële</p><a className="moyen__lien" href="https://maps.app.goo.gl/8afecUcXiR92QEAm6">Voir sur Google Maps</a></div></li>
+            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-horloge"/></svg></span><div><p className="titre-3">Horaires</p><p>Lundi - samedi : 9h - 21h<br />Réponse sous 24 h garantie</p></div></li>
           </ul>
         </div>
         <div className="ecrire" data-theme="clair">

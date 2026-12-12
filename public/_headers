@@ -32,6 +32,11 @@ https://:version.:project.pages.dev/*
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.clarity.ms https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 
+# Annonce du serveur MCP aux annuaires d'agents IA : lisible par un client web d'une autre origine.
+# (/mcp et /mcp/server-card sont des fonctions : elles posent leurs propres en-têtes.)
+/.well-known/ard.json
+  Access-Control-Allow-Origin: *
+
 # Assets Next.js fingerprintés (hash dans le nom de fichier) → 1 an immuable
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable

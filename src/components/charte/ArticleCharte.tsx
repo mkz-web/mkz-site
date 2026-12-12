@@ -170,7 +170,7 @@ export default function ArticleCharte({
                 </details>
               </nav>
             )}
-            <div className="art-ia" aria-label={t.aiBar.groupAria}>
+            <div className="art-ia" role="group" aria-label={t.aiBar.groupAria}>
               <p>{t.aiBar.label}</p>
               <div>
                 {ASSISTANTS.map((a) => (

@@ -249,7 +249,7 @@ const Mono = styled.span`
   color: ${T.texteDoux};
 `;
 
-const SectionTitle = styled.h3`
+const SectionTitle = styled.h2`
   margin-top: ${theme.spacing.xl};
   font-family: ${T.titre};
   font-size: 20px;

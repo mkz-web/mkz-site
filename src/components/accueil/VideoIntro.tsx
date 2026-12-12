@@ -95,6 +95,7 @@ export default function VideoIntro({ locale }: { locale: "fr" | "en" }) {
           onEnded={() => gaEvent("video_intro", { etape: "fin", langue: locale })}
         >
           <source src={v.src} type="video/mp4" />
+          <track kind="captions" src={v.sousTitres} srcLang={locale} label={v.sousTitresLibelle} />
         </video>
         <details className="video-intro__texte">
           <summary>{v.texteLibelle}</summary>

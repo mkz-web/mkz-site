@@ -8,7 +8,7 @@
  * Trois etapes :
  *   1. data/*.yaml                    -> src/dataset.generated.js (module ESM)
  *   2. build/index.template.html
- *      + src/engine.js + src/ui.js    -> public/index.html (statique autonome)
+ *      + src/engine.js, ui.js, agents.js -> public/index.html (statique autonome)
  *   3. contenu reel de la page        -> public/llms.txt
  *
  * La sortie est du statique pur : aucun Node n'est requis en production,
@@ -75,6 +75,19 @@ function inlineModule(source) {
     .replace(/^import[^;]+;\s*$/gm, '')
     .replace(/^export\s+(const|function|class|let)\s/gm, '$1 ')
     .trim();
+}
+
+/**
+ * Jetons d'essai qui activent WebMCP (src/agents.js) chez les visiteurs de
+ * Chrome et d'Edge. Source unique : src/lib/essais-navigateurs.ts du site,
+ * lu ici comme du texte. Par balise, jamais par en-tete HTTP (voir ce fichier).
+ */
+function balisesJetons() {
+  const source = readFileSync(join(ROOT, '..', 'src', 'lib', 'essais-navigateurs.ts'), 'utf8');
+  const liste = source.slice(source.indexOf('JETONS_ESSAI = ['));
+  const jetons = [...liste.matchAll(/^\s*"([A-Za-z0-9+/=]{100,})",?$/gm)].map((m) => m[1]);
+  if (!jetons.length) throw new Error('aucun jeton d\'essai lu dans src/lib/essais-navigateurs.ts');
+  return jetons.map((jeton) => `<meta http-equiv="origin-trial" content="${jeton}">`).join('\n');
 }
 
 function formatDatasetLabel(dataset) {
@@ -212,6 +225,7 @@ export function writePage(dataset, faq) {
 
   const engine = inlineModule(readFileSync(join(SRC_DIR, 'engine.js'), 'utf8'));
   const ui = inlineModule(readFileSync(join(SRC_DIR, 'ui.js'), 'utf8'));
+  const agents = inlineModule(readFileSync(join(SRC_DIR, 'agents.js'), 'utf8'));
 
   let html = readFileSync(templatePath, 'utf8')
     .replace('<!--__JSONLD__-->', renderJsonLd(dataset, entrees))
@@ -224,7 +238,9 @@ export function writePage(dataset, faq) {
     .replace('<!--__FAQ-->', faqHtml)
     .replace('/*__DATASET__*/', `const DATASET = ${JSON.stringify(dataset)};`)
     .replace('/*__ENGINE__*/', engine)
-    .replace('/*__UI__*/', ui)
+    .replace('/*__UI__*/', () => ui)
+    .replace('/*__AGENTS__*/', () => agents)
+    .replace('<!--__JETONS_ESSAI-->', balisesJetons())
     .replace(/__CANONICAL__/g, SITE.url)
     .replace(/__DATASET_VERSION__/g, dataset.version)
     .replace(/__DATASET_LABEL__/g, formatDatasetLabel(dataset));

@@ -11,6 +11,9 @@ const MESSAGE: Record<Locale, string> = {
   en: "Hello, I would like to know more about your services.",
 };
 
+// Nom du repère de page : sans lui, un lecteur d'écran qui saute de repère en repère ne trouve pas la bulle.
+const REPERE: Record<Locale, string> = { fr: "Contact rapide", en: "Quick contact" };
+
 const FloatingLink = styled.a`
   position: fixed;
   bottom: 24px;
@@ -51,6 +54,7 @@ const WhatsAppIcon = () => (
 
 export default function WhatsAppButton({ locale = "fr" }: { locale?: Locale }) {
   return (
+    <aside aria-label={REPERE[locale]}>
     <FloatingLink
       href={`https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE[locale])}`}
       target="_blank"
@@ -62,5 +66,6 @@ export default function WhatsAppButton({ locale = "fr" }: { locale?: Locale }) {
     >
       <WhatsAppIcon />
     </FloatingLink>
+    </aside>
   );
 }

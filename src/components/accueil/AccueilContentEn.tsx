@@ -289,13 +289,13 @@ export default function AccueilContentEn() {
             <p className="chapeau">Read on MKZ’s Google listing on {libellesAvis.en.date}. Reviews are in French; the English is my translation, the original follows each one. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Read them on Google</a>.</span></p>
           </header>
         </div>
-        <div className="avis" tabIndex={0} aria-label="Google reviews, horizontal scroll">
+        <div className="avis" role="region" tabIndex={0} aria-label="Google reviews, horizontal scroll">
           <div className="avis__piste">
             {avisGoogle.map((a) => (
               <figure className="avis__carte" key={a.url}>
                 <blockquote>{"“" + a.traductionEn + "”"}</blockquote>
                 <p className="avis__original" lang="fr">{"Original: «" + NBSP + a.texte + NBSP + "»"}</p>
-                <figcaption><span className="avis__initiale" aria-hidden="true">{a.auteur.charAt(0).toUpperCase()}</span><span><strong>{a.auteur}</strong> · Google review, {a.month} <span className="etoiles" aria-label={`${a.note} stars out of 5`}>{etoiles(a.note)}</span></span></figcaption>
+                <figcaption><span className="avis__initiale" aria-hidden="true">{a.auteur.charAt(0).toUpperCase()}</span><span><strong>{a.auteur}</strong> · Google review, {a.month} <span className="etoiles" role="img" aria-label={`${a.note} stars out of 5`}>{etoiles(a.note)}</span></span></figcaption>
               </figure>
             ))}
           </div>

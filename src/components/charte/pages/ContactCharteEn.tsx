@@ -27,10 +27,10 @@ export default function ContactCharteEn() {
           <p className="joindre__intro" data-entree="">{t.subtitle}</p>
           <p className="joindre__visage" data-entree=""><img src="/images/charte/mickael-160.webp" width="56" height="56" alt="" /><span><b>Mickaël Leclerc</b>founder of MKZ</span></p>
           <ul className="moyens" data-entree="">
-            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-tel"/></svg></span><div><h3 className="titre-3">{t.labels.phone}</h3><a href={ui.en.header.phoneHref}>{ui.en.header.phoneLabel}</a></div></li>
-            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-bulle"/></svg></span><div><h3 className="titre-3">{t.labels.email}</h3><a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a></div></li>
-            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-repere"/></svg></span><div><h3 className="titre-3">{t.labels.address}</h3><p>{t.addressLines[0]}<br />{t.addressLines[1]}</p><a className="moyen__lien" href="https://maps.app.goo.gl/8afecUcXiR92QEAm6">{t.mapsLabel}</a></div></li>
-            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-horloge"/></svg></span><div><h3 className="titre-3">{t.labels.hours}</h3><p>{t.hoursLines[0]}<br />{t.hoursLines[1]}</p></div></li>
+            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-tel"/></svg></span><div><p className="titre-3">{t.labels.phone}</p><a href={ui.en.header.phoneHref}>{ui.en.header.phoneLabel}</a></div></li>
+            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-bulle"/></svg></span><div><p className="titre-3">{t.labels.email}</p><a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a></div></li>
+            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-repere"/></svg></span><div><p className="titre-3">{t.labels.address}</p><p>{t.addressLines[0]}<br />{t.addressLines[1]}</p><a className="moyen__lien" href="https://maps.app.goo.gl/8afecUcXiR92QEAm6">{t.mapsLabel}</a></div></li>
+            <li className="moyen"><span className="moyen__ico" aria-hidden="true"><svg><use href="#i-horloge"/></svg></span><div><p className="titre-3">{t.labels.hours}</p><p>{t.hoursLines[0]}<br />{t.hoursLines[1]}</p></div></li>
           </ul>
         </div>
         <div className="ecrire" data-theme="clair">

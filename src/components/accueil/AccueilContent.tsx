@@ -322,10 +322,10 @@ export default function AccueilContent() {
             <p className="chapeau">Relevés sur la fiche Google de MKZ le {libellesAvis.fr.date}, sans une virgule changée. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Les lire sur Google</a>.</span></p>
           </header>
         </div>
-        <div className="avis" tabIndex={0} aria-label="Avis Google, défilement horizontal">
+        <div className="avis" role="region" tabIndex={0} aria-label="Avis Google, défilement horizontal">
           <div className="avis__piste">
             {avisGoogle.map((a) => (
-              <figure className="avis__carte" key={a.url}><blockquote>{"«" + NBSP + a.texte + NBSP + "»"}</blockquote><figcaption><span className="avis__initiale" aria-hidden="true">{a.auteur.charAt(0).toUpperCase()}</span><span><strong>{a.auteur}</strong> · avis Google, {a.mois} <span className="etoiles" aria-label={`${a.note} étoiles sur 5`}>{etoiles(a.note)}</span></span></figcaption></figure>
+              <figure className="avis__carte" key={a.url}><blockquote>{"«" + NBSP + a.texte + NBSP + "»"}</blockquote><figcaption><span className="avis__initiale" aria-hidden="true">{a.auteur.charAt(0).toUpperCase()}</span><span><strong>{a.auteur}</strong> · avis Google, {a.mois} <span className="etoiles" role="img" aria-label={`${a.note} étoiles sur 5`}>{etoiles(a.note)}</span></span></figcaption></figure>
             ))}
           </div>
         </div>

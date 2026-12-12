@@ -192,11 +192,13 @@ function renderIndicator(spec, triplet, dataset, options = {}) {
   const scaleKey = options.scaleKey || spec.scale;
   const titre = options.titre || spec.titre;
   const attribut = options.attribut || 'data-indicateur';
+  // Juste sous le h1 pour les indicateurs du simulateur, sous un h2 pour ceux de la section agent.
+  const balise = options.balise || 'h3';
   const equivalence = describeEquivalence(triplet[1], dataset.equivalences[spec.equiv], spec.unitKey);
 
   return [
     `<article class="indicateur" ${attribut}="${spec.cle}" data-echelle="${scaleKey}">`,
-    `<h3 class="indicateur-titre">${escapeHtml(titre)}</h3>`,
+    `<${balise} class="indicateur-titre">${escapeHtml(titre)}</${balise}>`,
     `<p class="indicateur-valeur"><span data-champ="valeur">${formatValue(triplet[1])}</span><span class="unite">${escapeHtml(spec.unite)}</span></p>`,
     renderGauge(triplet, scaleKey, spec.unite, titre),
     renderGaugeAxis(scaleKey),
@@ -208,7 +210,7 @@ function renderIndicator(spec, triplet, dataset, options = {}) {
 
 export function renderIndicators(dataset) {
   const r = referenceEstimate(dataset, 'moyen', LENGTH_PRESETS.standard);
-  return INDICATEURS.map((spec) => renderIndicator(spec, r[spec.cle], dataset)).join('\n');
+  return INDICATEURS.map((spec) => renderIndicator(spec, r[spec.cle], dataset, { balise: 'h2' })).join('\n');
 }
 
 /** Bloc de la section agent : energie et emissions d'un run complet. */

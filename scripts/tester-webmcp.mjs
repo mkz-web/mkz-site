@@ -142,6 +142,7 @@ try {
     "/contact/": [...FR, "mesurer_site_seo", "preparer_message_contact"],
     "/tarifs/": [...FR, "mesurer_site_seo"],
     "/conseils/seo/backlink/": [...FR, "mesurer_site_seo"],
+    "/empreinte-ia/": ["estimer_empreinte_ia"],
     "/en/": [...EN, "prepare_seo_audit"],
     "/en/seo-audit/": [...EN, "prepare_seo_audit"],
     "/en/tools/": [...EN, "prepare_seo_audit"],
@@ -199,6 +200,16 @@ try {
   simuler.scan = "debit";
   verifier("mesurer_site_seo, débit dépassé : message utile", /Trop de demandes/.test(await executer(n, "mesurer_site_seo", { adresse: "exemple.fr" })));
   simuler.scan = "ok";
+
+  // Simulateur : l'outil rend les chiffres que la page affiche pour la même requête.
+  await n.aller("/empreinte-ia/");
+  const affiche = await n.evaluer(`const v = (k) => [...document.querySelectorAll('[data-indicateur="' + k + '"] [data-champ]')].slice(0, 3).map((e) => e.textContent); return { requete: document.getElementById("requete").value, energyWh: v("energyWh"), co2eG: v("co2eG"), waterMl: v("waterMl") }`);
+  const empreinte = await executer(n, "estimer_empreinte_ia", { requete: affiche.requete });
+  const absents = ["energyWh", "co2eG", "waterMl"].filter((k) => !(affiche[k].length === 3 && empreinte.split("\n").some((l) => affiche[k].every((x) => l.includes(" " + x + " ")))));
+  verifier("estimer_empreinte_ia : mêmes valeurs et mêmes fourchettes que la page", absents.length === 0, JSON.stringify(affiche) + empreinte);
+  verifier("estimer_empreinte_ia sans requête : dit quoi donner", /Requête manquante/.test(await executer(n, "estimer_empreinte_ia", {})));
+  verifier("estimer_empreinte_ia, modèle inconnu : cite les valeurs permises", /petit, moyen, grand, raisonnement/.test(await executer(n, "estimer_empreinte_ia", { requete: "Bonjour", modele: "constructor" })));
+  if (VERBEUX) console.log(empreinte);
 
   await n.aller("/tarifs/");
   const reponse = await executer(n, "demander_assistant", { question: "Que faites-vous ?" });

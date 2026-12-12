@@ -29,6 +29,7 @@
 //    routeur client les demande sous un nom à points : chaque lien préchargé sortait en 404
 //    (15 à 17 requêtes par page). `npm run build` enchaîne scripts/aplatir-segments-export.mjs ;
 //    ce contrôle attrape un `next build` lancé seul.
+// 11 et 12 : jetons d'essai WebMCP et ard.json, décrits à leur place en fin de fichier.
 // 10. ai.txt (ajouté le 04/10/2026) : /ai.txt (format aitxt.ing + lignes Spawning) et
 //     /.well-known/ai.txt (brouillon IETF) existent dans out/ et disent la même chose que la
 //     ligne Content-Signal du robots.txt de out/. Mesuré sur la sortie : la route vérifie déjà
@@ -310,10 +311,10 @@ if (nestedSegmentDirs.length) {
   }
 }
 
-// 11. Jetons d'essai WebMCP (balises origin-trial des deux accueils) : lisibles et au bon domaine, sinon
+// 11. Jetons d'essai WebMCP (balises origin-trial des deux accueils et du simulateur, page hors Next) : lisibles et au bon domaine, sinon
 //     erreur. Un jeton périmé ou proche de l'échéance n'est qu'un avertissement : le site marche sans lui.
 //     L'en-tête Origin-Trial est refusé, voir src/lib/essais-navigateurs.ts.
-for (const page of ["index.html", "en/index.html"]) {
+for (const page of ["index.html", "en/index.html", "empreinte-ia/index.html"]) {
   const html = readFileSync(join(outDir, page), "utf8");
   const jetons = [...html.matchAll(/<meta http-equiv="origin-trial" content="([^"]+)"/gi)].map((m) => m[1]);
   if (!jetons.length) errors.push(`${page} : aucun jeton d'essai WebMCP`);
@@ -333,6 +334,30 @@ for (const page of ["index.html", "en/index.html"]) {
 }
 if (existsSync(join(outDir, "_headers")) && /^\s+Origin-Trial:/im.test(readFileSync(join(outDir, "_headers"), "utf8")))
   errors.push("_headers : en-tête Origin-Trial interdit, il peut bloquer les scripts (src/lib/essais-navigateurs.ts)");
+
+// 12. ard.json (ajouté le 12/12/2026) : annonce du serveur MCP aux annuaires d'agents. Un manifeste
+//     faux fait baisser la note Lighthouse, alors qu'un manifeste absent ne coûte rien : erreur ici.
+//     Accord avec le serveur et sa carte : scripts/tester-mcp.mjs.
+{
+  const f = join(outDir, ".well-known", "ard.json");
+  if (!existsSync(f)) errors.push(".well-known/ard.json absent");
+  else {
+    try {
+      const { entries } = JSON.parse(readFileSync(f, "utf8"));
+      if (!Array.isArray(entries) || !entries.length) errors.push("ard.json : aucune entrée");
+      for (const e of entries ?? []) {
+        if (!/^urn:air:mkz-consulting\.fr:[\w/-]+(:[\w/-]+)?$/.test(e.identifier ?? "")) errors.push(`ard.json : identifiant invalide « ${e.identifier} »`);
+        if (!e.displayName || !/^application\/[\w.+-]+$/.test(e.type ?? "")) errors.push("ard.json : displayName ou type invalide");
+        if (("url" in e) === ("data" in e)) errors.push("ard.json : il faut url ou data, jamais les deux");
+        if (e.url && !e.url.startsWith("https://mkz-consulting.fr/")) errors.push(`ard.json : ressource hors du site (${e.url})`);
+        const q = e.representativeQueries;
+        if (!Array.isArray(q) || q.length < 2 || q.length > 5) errors.push("ard.json : 2 à 5 questions types attendues");
+      }
+    } catch {
+      errors.push("ard.json : JSON illisible");
+    }
+  }
+}
 
 const frPages = [...localeGraph.values()].filter((p) => p.lang === "fr").length;
 const enPages = [...localeGraph.values()].filter((p) => p.lang === "en").length;

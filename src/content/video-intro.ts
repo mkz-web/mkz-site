@@ -13,6 +13,9 @@ export type VideoIntro = {
   affiche: string;
   vignette: string;
   vignetteAlt: string;
+  /** Piste de sous-titres : la bande-son est une musique sans paroles, le texte est dessiné dans l'image. */
+  sousTitres: string;
+  sousTitresLibelle: string;
   duree: string;
   dureeIso: string;
   libelle: string;
@@ -31,6 +34,8 @@ export const videoIntro: Record<"fr" | "en", VideoIntro> = {
     affiche: "/videos/mkz-intro-fr.webp",
     vignette: "/videos/mkz-intro-fr-vignette.webp",
     vignetteAlt: "Aperçu de la vidéo de présentation",
+    sousTitres: "/videos/mkz-intro-fr.vtt",
+    sousTitresLibelle: "Français",
     duree: `34${NBSP}s`,
     dureeIso: "PT34S",
     libelle: "Voir la vidéo",
@@ -56,6 +61,8 @@ export const videoIntro: Record<"fr" | "en", VideoIntro> = {
     affiche: "/videos/mkz-intro-en.webp",
     vignette: "/videos/mkz-intro-en-vignette.webp",
     vignetteAlt: "Preview of the intro video",
+    sousTitres: "/videos/mkz-intro-en.vtt",
+    sousTitresLibelle: "English",
     duree: "34 s",
     dureeIso: "PT34S",
     libelle: "Watch the video",

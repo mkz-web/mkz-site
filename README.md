@@ -48,7 +48,8 @@
 - ✅ **Ouvert aux agents IA du navigateur.** Les formulaires et quelques outils en lecture seule (grille de prix, guides, scan d'un site, question à l'assistant) sont déclarés en [WebMCP](https://developer.chrome.com/docs/ai/webmcp), un standard proposé : l'agent remplit, le visiteur clique pour envoyer. Sans effet dans un navigateur qui ne le connaît pas.
 - ✅ **La vie privée par construction.** Bandeau de consentement maison, Google Analytics 4 et Microsoft Clarity chargés uniquement après accord, zéro ressource externe dans le HTML statique.
 - ✅ **Une mise en production qui part d'un commit.** Chaque push sur `master` construit le site sous Linux, le contrôle, le publie, puis prouve que le site en ligne sert exactement ce build.
-- ✅ **18 scripts Node sans dépendance.** Ingestion des articles, validation du build, contrôle de la charte, déploiement, captures d'écran, harnais de test du moteur d'audit.
+- ✅ **Serveur MCP public.** `https://mkz-consulting.fr/mcp` donne à un assistant IA trois outils en lecture seule (mesurer le SEO d'un site, chercher un guide, lire les tarifs), sans compte ni clé. Même code que les outils WebMCP, annoncé par `/.well-known/ard.json`.
+- ✅ **20 scripts Node sans dépendance.** Ingestion des articles, validation du build, contrôle de la charte, déploiement, captures d'écran, harnais de test du moteur d'audit.
 - ✅ **Le journal des décisions.** Chaque choix, chaque mesure et chaque piège payé sont consignés avec leur date dans un journal tenu hors du dépôt public depuis le 09/09/2026 (il portait des notes internes). Les décisions qui structurent le code sont reprises plus bas.
 
 ## Démarrer en trois commandes
@@ -116,7 +117,7 @@ src/lib/                i18n.ts (interface, paires hreflang), charte.ts, consent
 functions/api/          /api/scan : moteur de l'outil d'audit (Cloudflare Pages Functions)
 empreinte-ia/           simulateur d'empreinte (sans dépendance), construit dans public/
 public/                 _headers (CSP, HSTS), _redirects, robots.txt, polices, images
-scripts/                18 scripts Node sans dépendance (tableau ci-dessous)
+scripts/                20 scripts Node sans dépendance (tableau ci-dessous)
 ```
 
 `src/components/` garde encore les gabarits d'avant la charte (`Header`, `Footer`, `PillarContent`, `ArticleRenderer`...) : plus aucune page ne les rend depuis le 22/10/2026, ils seront retirés. Les dossiers `_content-staging/`, `_research/`, `_veille/` et `_backlinks/` sont ignorés par git : matière de travail éditoriale, pas du site.
@@ -137,6 +138,8 @@ Tous en Node natif, sans rien installer. Chaque script porte en tête sa command
 | `saboter-audit-geo.mjs` | Réintroduit un défaut à la fois dans une copie du moteur de citations et exige que le banc le voie |
 | `tester-webmcp.mjs` | Banc des outils WebMCP dans un vrai Chrome, sur le build servi en local : jeu d'outils page par page, sorties, rien d'envoyé avant le clic |
 | `saboter-webmcp.mjs` | Réintroduit un défaut à la fois dans une copie du build et exige que le banc WebMCP le voie |
+| `tester-mcp.mjs` | Banc du serveur MCP, de sa carte et de son annonce : deux générations du protocole, refus, outils, sans réseau (`npm run test:mcp`) |
+| `saboter-mcp.mjs` | Réintroduit un défaut à la fois dans une copie du code et exige que le banc MCP le voie |
 | `capturer-accueil-readme.mjs` | Captures réelles de l'accueil en production pour ce README, bandeau refusé, contrôles avant capture ; extrait aussi le logo clair et sombre du site servi |
 | `capturer-apercu-scan.mjs` | Capture réelle du résultat du scan ; ses images ne sont plus affichées depuis la charte |
 | `convertir-captures.mjs` | Convertit des captures PNG en WebP avec le canvas de Chrome en headless |

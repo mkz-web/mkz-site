@@ -42,6 +42,7 @@ const SABOTAGES = [
   ["le scan a deux portes sur la page du formulaire", js(/\["mesurer_site_seo","check_site_seo"\]/, '["aucun"]'), "outils attendus"],
   ["la question part avant le délai de la route", js(/3200-performance\.now\(\)/, "0"), "posé dès l'arrivée"],
   ["l'assistant anglais lit l'index français", js(/\/api\/chat\?langue=en/, "/api/chat"), "index anglais"],
+  ["le simulateur n'a plus son outil", html("empreinte-ia/index.html", /estimer_empreinte_ia/, "outil_inconnu"), "/empreinte-ia/ : outils attendus"],
   ["le module est chargé sans WebMCP", html("index.html", /<\/body>/, () => `<script src="${moduleOutils()}"></script></body>`), "module des outils non chargé"],
 ];
 

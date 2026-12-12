@@ -1,8 +1,8 @@
 // Résumé d'un scan pour un agent IA (WebMCP) : mêmes mesures et mêmes libellés que l'écran de
 // résultat, en moins de 1 500 caractères. Sert au formulaire de /audit-seo/ (les 20 mesures) et à
-// l'outil mesurer_site_seo (sans les quatre lectures de la base DataForSEO, voir webmcp.ts).
+// l'outil mesurer_site_seo (sans les quatre lectures de la base DataForSEO, voir outils-agents.ts).
 
-import { ui, type Locale } from "@/lib/i18n";
+import { ui, type Locale } from "./i18n";
 
 export interface MesureScan {
   id: string;
