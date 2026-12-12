@@ -350,9 +350,22 @@ export async function traiterChat(request, env, options) {
   const garde = index.gardesRe.find((g) => g.q.test(question) && g.r.test(texte));
   if (garde) return repli("garde", Object.assign({ garde: garde.nom }, usage), texte);
   const signales = index.regles.filter((x) => !x.bloquant && x.re.test(texte)).map((x) => x.pourquoi || x.re.source.slice(0, 40));
-  // Adresses de pages citées : gardées si la page existe ; une adresse inconnue entre parenthèses est retirée du texte.
+  // Une parenthèse peut citer plusieurs pages, « (/a, /b) » ou « (/a et /b) » : jusqu'au 12/12/2026, seule la forme à
+  // une page était lue, et une adresse inventée restait affichée. Dans une liste, les pages connues restent, les
+  // inventées partent, et la parenthèse disparaît si aucune n'est connue ; une parenthèse toute connue reste telle quelle.
   const adresses = [];
-  texte = texte.replace(/\s?\((\/[a-z0-9\-/]*)\)/g, (m, adr) => { const a = adr.length > 1 ? adr.replace(/\/+$/, "") : adr; if (index.parAdresse.has(a)) { adresses.push(a); return m; } return ""; });
+  // Parenthèse doublée autour d'une adresse, « ((/a)) » : ramenée à une seule avant la lecture des adresses.
+  texte = texte.replace(/\(\s*(\(\/[^()]*\))\s*\)/g, "$1");
+  const sansBarre = (adr) => (adr.length > 1 ? adr.replace(/\/+$/, "") : adr);
+  // Listes lues : virgule, point-virgule, « et », « ou », « and », « or », avec ou sans « voir » en tête.
+  texte = texte.replace(/\s?\(((?:voir|see)\s+)?(\/[a-z0-9\-/]*(?:(?:\s*[,;]\s*|\s+(?:et|and|ou|or)\s+)\/[a-z0-9\-/]*)*)\)/gi, (m, voir, liste) => {
+    const citees = liste.split(/\s*[,;]\s*|\s+(?:et|and|ou|or)\s+/i);
+    const connues = [...new Set(citees.map(sansBarre).filter((a) => index.parAdresse.has(a)))];
+    adresses.push(...connues);
+    if (!connues.length) return "";
+    if (connues.length === citees.length) return m;
+    return m.slice(0, m.indexOf("(")) + "(" + (voir || "") + connues.join(", ") + ")";
+  });
   for (const m of texte.matchAll(/(?:^|[\s«"'])(\/[a-z][a-z0-9-]*(?:\/[a-z0-9-]+)*)/g)) if (index.parAdresse.has(m[1])) adresses.push(m[1]);
   const sources = sourcesDe(adresses);
   journal(Object.assign({ statut: 200, tours: questions.length, passages: passages.length, details: details.length, sources: sources.length, page, signales: signales.length }, usage));

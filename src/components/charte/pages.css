@@ -224,7 +224,11 @@
 .charte .ticket span { font-size: .8125rem; color: var(--violet); font-weight: 600; }
 
 .charte .sous-nav { position: sticky; top: var(--nav); z-index: 40; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid rgba(32, 39, 72, .07); }
-.charte .sous-nav ul { display: flex; gap: 6px; justify-content: center; margin: 0 auto; padding: 10px 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+/* Centré par les marges des bouts, pas par justify-content : quand la liste est plus large que l'écran, un centrage
+   pousse les premiers onglets hors de portée, à gauche, sans défilement possible. */
+.charte .sous-nav ul { display: flex; gap: 6px; margin: 0 auto; padding: 10px 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.charte .sous-nav li:first-child { margin-left: auto; }
+.charte .sous-nav li:last-child { margin-right: auto; }
 .charte .sous-nav ul::-webkit-scrollbar { display: none; }
 .charte .sous-nav a { display: block; padding: 8px 14px; border-radius: 99px; font-size: .875rem; font-weight: 600; color: var(--nuit); text-decoration: none; white-space: nowrap; transition: background-color .2s, color .2s; }
 .charte .sous-nav a:hover { background: var(--nuit); color: #fff; }
@@ -414,7 +418,10 @@
 /* Bouton à contour sur fond sombre, ancres sous le sommaire collant */
 .charte [data-theme="sombre"] .bouton--trait { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45); }
 .charte [data-theme="sombre"] .bouton--trait:hover { background: #fff; color: var(--nuit); box-shadow: inset 0 0 0 1.5px #fff; }
-.charte .sous-nav ~ section { scroll-margin-top: calc(var(--nav) + 60px); }
+/* Le sommaire collé compte dans la zone d'arrivée : un lien sélectionné au clavier ne se range plus dessous. Les 60 px
+   passent de la marge des sections à celle de la page, les ancres arrivent au même endroit qu'avant. */
+html:has(.charte .sous-nav) { scroll-padding-top: calc(var(--nav) + 76px); }
+.charte .sous-nav ~ section { scroll-margin-top: var(--nav); }
 
 @media (max-width: 899px) {
   .charte .console { padding-bottom: 170px; }

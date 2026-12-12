@@ -37,6 +37,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + 16px); interpolate-size: allow-keywords; }
+/* Navigation au clavier : l'élément sélectionné s'arrête au-dessus des boutons flottants (même règle que charte.css). */
+html { scroll-padding-bottom: 88px; }
+@media (min-width: 768px) { html { scroll-padding-bottom: 100px; } }
 body { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem; line-height: 1.55; color: var(--texte); background: var(--blanc); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }

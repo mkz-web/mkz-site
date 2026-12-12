@@ -242,6 +242,25 @@ export default function ConsentBanner({ locale = "fr" }: { locale?: Locale }) {
     };
   }, [open]);
 
+  // Place prise en bas d'écran par le bandeau, panneau déplié ou non : charte.css s'en sert pour que
+  // l'élément sélectionné au clavier, pied de page compris, ne s'arrête jamais dessous.
+  useEffect(() => {
+    const bandeau = ref.current;
+    if (!open || !bandeau) return;
+    const racine = document.documentElement.style;
+    const mesurer = () =>
+      racine.setProperty("--bandeau", `${Math.ceil(window.innerHeight - bandeau.getBoundingClientRect().top)}px`);
+    mesurer();
+    const suivi = new ResizeObserver(mesurer);
+    suivi.observe(bandeau);
+    window.addEventListener("resize", mesurer);
+    return () => {
+      suivi.disconnect();
+      window.removeEventListener("resize", mesurer);
+      racine.removeProperty("--bandeau");
+    };
+  }, [open]);
+
   const decide = useCallback((value: boolean) => {
     writeConsent(value);
     setAudience(value);

@@ -67,6 +67,11 @@ html:has(.charte) {
 
 .charte *, .charte *::before, .charte *::after { box-sizing: border-box; }
 html:has(.charte) { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + 16px); interpolate-size: allow-keywords; }
+/* Navigation au clavier (12/12/2026) : le navigateur fait défiler jusqu'à l'élément sélectionné, mais le laissait sous
+   les boutons flottants ou sous le bandeau de cookies. Cette marge les met hors de la zone d'arrivée. --bandeau est
+   la place prise par le bandeau ouvert, posée par ConsentBanner ; plafond à 60 % de l'écran (téléphone couché). */
+html:has(.charte) { scroll-padding-bottom: min(max(88px, var(--bandeau, 0px) + 16px), 60svh); }
+@media (min-width: 768px) { html:has(.charte) { scroll-padding-bottom: min(max(100px, var(--bandeau, 0px) + 16px), 60svh); } }
 body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem; line-height: 1.55; color: var(--texte); background: var(--blanc); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 .charte img, .charte svg { display: block; max-width: 100%; }
 .charte img { height: auto; }
@@ -571,8 +576,8 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 /* Intégration (11/11/2026) : marge basse du pied au-dessus des boutons fixes de l'assistant et de WhatsApp (ils montent
    à 80 px du bord sous 768 px, à 92 px au-delà) ; en fin de page, « Politique de confidentialité » et « Gérer les
    cookies » restaient dessous (contrôle design, CMP-11). 8 px d'écart en plus. */
-.charte .pied { padding-bottom: 88px; }
-@media (min-width: 768px) { .charte .pied { padding-bottom: 100px; } }
+.charte .pied { padding-bottom: max(88px, var(--bandeau, 0px) + 16px); }
+@media (min-width: 768px) { .charte .pied { padding-bottom: max(100px, var(--bandeau, 0px) + 16px); } }
 .charte .pied a { text-decoration: none; transition: color .2s; }
 .charte .pied a:hover { color: #fff; }
 .charte .pied .bouton--plein:hover { background-image: none; background-color: #E6D9F5; color: var(--nuit); transform: none; box-shadow: none; }
