@@ -13,6 +13,7 @@ import JsonLd, {
 } from "@/lib/JsonLd";
 import { createMetadata } from "@/lib/metadata";
 import WebMcp from "@/components/WebMcp";
+import { JETONS_ESSAI } from "@/lib/essais-navigateurs";
 
 // Root layout de la locale française (route group « (fr) », URLs inchangées).
 // Le pendant anglais vit dans src/app/(en)/layout.tsx : deux root layouts, donc
@@ -35,6 +36,9 @@ export default function FrRootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <head>
+        {JETONS_ESSAI.map((jeton) => (
+          <meta key={jeton} httpEquiv="origin-trial" content={jeton} />
+        ))}
         <JsonLd data={organizationSchema} />
         <JsonLd data={localBusinessSchema} />
         <JsonLd data={websiteSchema} />

@@ -310,6 +310,30 @@ if (nestedSegmentDirs.length) {
   }
 }
 
+// 11. Jetons d'essai WebMCP (balises origin-trial des deux accueils) : lisibles et au bon domaine, sinon
+//     erreur. Un jeton périmé ou proche de l'échéance n'est qu'un avertissement : le site marche sans lui.
+//     L'en-tête Origin-Trial est refusé, voir src/lib/essais-navigateurs.ts.
+for (const page of ["index.html", "en/index.html"]) {
+  const html = readFileSync(join(outDir, page), "utf8");
+  const jetons = [...html.matchAll(/<meta http-equiv="origin-trial" content="([^"]+)"/gi)].map((m) => m[1]);
+  if (!jetons.length) errors.push(`${page} : aucun jeton d'essai WebMCP`);
+  for (const jeton of jetons) {
+    try {
+      // 1 octet de version, 64 de signature, 4 de longueur, puis la charge en JSON.
+      const d = JSON.parse(Buffer.from(jeton, "base64").subarray(69).toString("utf8"));
+      if (d.origin !== "https://mkz-consulting.fr:443") errors.push(`${page} : jeton d'essai pour un autre domaine (${d.origin})`);
+      const jours = Math.floor((d.expiry * 1000 - Date.now()) / 86400000);
+      const fin = new Date(d.expiry * 1000).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" });
+      if (jours < 0) warnings.push(`${page} : jeton d'essai PÉRIMÉ depuis le ${fin} (src/lib/essais-navigateurs.ts)`);
+      else if (jours < 21) warnings.push(`${page} : jeton d'essai valable jusqu'au ${fin}, encore ${jours} jour(s) (src/lib/essais-navigateurs.ts)`);
+    } catch {
+      errors.push(`${page} : jeton d'essai illisible`);
+    }
+  }
+}
+if (existsSync(join(outDir, "_headers")) && /^\s+Origin-Trial:/im.test(readFileSync(join(outDir, "_headers"), "utf8")))
+  errors.push("_headers : en-tête Origin-Trial interdit, il peut bloquer les scripts (src/lib/essais-navigateurs.ts)");
+
 const frPages = [...localeGraph.values()].filter((p) => p.lang === "fr").length;
 const enPages = [...localeGraph.values()].filter((p) => p.lang === "en").length;
 

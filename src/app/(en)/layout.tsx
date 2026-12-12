@@ -13,6 +13,7 @@ import JsonLd, {
 } from "@/lib/JsonLd";
 import { createMetadata } from "@/lib/metadata";
 import WebMcp from "@/components/WebMcp";
+import { JETONS_ESSAI } from "@/lib/essais-navigateurs";
 
 // Root layout de la locale anglaise. Second root layout autorisé par Next
 // (route groups), ce qui permet un vrai `lang="en"` : impossible depuis un
@@ -37,6 +38,9 @@ export default function EnRootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {JETONS_ESSAI.map((jeton) => (
+          <meta key={jeton} httpEquiv="origin-trial" content={jeton} />
+        ))}
         <JsonLd data={organizationSchema} />
         <JsonLd data={localBusinessSchema} />
         <JsonLd data={websiteSchemaEn} />
