@@ -310,6 +310,26 @@ if (nestedSegmentDirs.length) {
   }
 }
 
+// 11. Jetons d'essai (Origin-Trial de _headers) : lisibles et au bon domaine, sinon erreur. Un jeton
+//     périmé ou proche de l'échéance n'est qu'un avertissement : le site marche sans lui.
+const entetes = join(outDir, "_headers");
+if (existsSync(entetes)) {
+  const ligne = readFileSync(entetes, "utf8").split("\n").map((l) => l.trim()).find((l) => l.startsWith("Origin-Trial:"));
+  for (const jeton of ligne ? ligne.slice(13).split(",").map((j) => j.trim()) : []) {
+    try {
+      // 1 octet de version, 64 de signature, 4 de longueur, puis la charge en JSON.
+      const d = JSON.parse(Buffer.from(jeton, "base64").subarray(69).toString("utf8"));
+      if (d.origin !== "https://mkz-consulting.fr:443") errors.push(`jeton d'essai ${d.feature} : domaine inattendu ${d.origin}`);
+      const jours = Math.floor((d.expiry * 1000 - Date.now()) / 86400000);
+      const fin = new Date(d.expiry * 1000).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" });
+      if (jours < 0) warnings.push(`jeton d'essai ${d.feature} PÉRIMÉ depuis le ${fin} : le renouveler (voir public/_headers)`);
+      else if (jours < 21) warnings.push(`jeton d'essai ${d.feature} : expire le ${fin}, dans ${jours} jour(s) (voir public/_headers)`);
+    } catch {
+      errors.push("jeton d'essai illisible dans _headers (Origin-Trial)");
+    }
+  }
+}
+
 const frPages = [...localeGraph.values()].filter((p) => p.lang === "fr").length;
 const enPages = [...localeGraph.values()].filter((p) => p.lang === "en").length;
 
