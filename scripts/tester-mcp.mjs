@@ -30,6 +30,7 @@ const charger = (f) => import(pathToFileURL(path.join(RACINE, f)).href);
 const { onRequest } = await charger("functions/mcp/index.js");
 const { onRequest: carte } = await charger("functions/mcp/server-card.js");
 const catalogue = await charger("src/lib/mcp-catalogue.ts");
+const outils = await charger("src/lib/outils-agents.ts");
 
 let cas = 0, echecs = 0;
 const verifier = (nom, ok, detail) => {
@@ -51,6 +52,10 @@ globalThis.fetch = async (adresse) => {
   return new Response("absent", { status: 404, headers: { "content-type": "text/html" } });
 };
 const env = {
+  // Faux identifiants, posés exprès : en production les vrais sont présents. Si /mcp rebranchait la
+  // base facturée, l'appel partirait et se verrait dans les requêtes relevées.
+  DATAFORSEO_LOGIN: "banc",
+  DATAFORSEO_PASSWORD: "banc",
   ASSETS: {
     async fetch(adresse) {
       const p = new URL(adresse).pathname;
@@ -198,6 +203,9 @@ for (const v of catalogue.VERSIONS_ANCIENNES) {
   verifier("mesurer_site_seo : points et défauts rendus", scan.isError === false && /\d+ points sur \d+/.test(texteDe(scan)) && /À corriger en premier/.test(texteDe(scan)) && texteDe(scan).length <= 1500, scan);
   verifier("mesurer_site_seo : aucun appel payant, rien hors du site mesuré", demandes.length > 4 && demandes.every((u) => /^https?:\/\/(www\.)?exemple\.fr\//.test(u)), demandes);
   verifier(`mesurer_site_seo : ${demandes.length} requêtes, sous la limite de 50 par appel`, demandes.length < 50, demandes.length);
+  const phases = [];
+  await outils.mesurerSite({ lire: async () => "", scanner: async ({ phase }) => { phases.push(phase); return { origin: "https://exemple.fr", checks: [] }; } }, "fr", "exemple.fr");
+  verifier("mesurer_site_seo : seules les quatre phases gratuites sont demandées", JSON.stringify(phases) === JSON.stringify(["origin", "robots", "page", "notfound"]), phases);
   const en = texteDe(await outil("mesurer_site_seo", { adresse: "exemple.fr", langue: "en" }));
   verifier("mesurer_site_seo en anglais", /points out of/.test(en) && en.includes("/en/seo-audit/"), en);
 

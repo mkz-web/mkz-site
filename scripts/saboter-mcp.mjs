@@ -16,7 +16,8 @@ for (const f of ["functions", "src/lib", "out/tarifs", "out/llms.txt", "out/.wel
 
 const PROTOCOLE = "functions/mcp/_protocole.mjs", SERVEUR = "functions/mcp/index.js", CARTE = "functions/mcp/server-card.js", OUTILS = "src/lib/outils-agents.ts", CATALOGUE = "src/lib/mcp-catalogue.ts", ARD = "out/.well-known/ard.json";
 const SABOTAGES = [
-  ["le scan appelle la phase payante", OUTILS, '"robots", "page", "notfound"]', '"robots", "page", "autorite"]', "aucun appel payant"],
+  ["le scan appelle la phase payante", OUTILS, '"robots", "page", "notfound"]', '"robots", "page", "autorite"]', "quatre phases gratuites"],
+  ["le serveur rebranche la base facturée", SERVEUR, "await runPhase(phase, { origin });", 'await runPhase("autorite", { origin, ctx: { login: env.DATAFORSEO_LOGIN, password: env.DATAFORSEO_PASSWORD } });', "aucun appel payant"],
   ["les adresses privées ne sont plus refusées", "functions/api/_engine.mjs", 'if (privateHost) return { error: "prive" };', "", "sans rien appeler"],
   ["une adresse refusée passe pour un succès", OUTILS, "t.debit : t.indisponible, erreur: true };", "t.debit : t.indisponible };", "refuse « localhost »"],
   ["l'auto-scan appelle l'adresse http", SERVEUR, "=== nous }", "=== null }", "notre propre site"],
