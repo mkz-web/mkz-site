@@ -184,7 +184,7 @@ try {
   verifier("voir_tarifs : sortie dans le budget", tarifs.length <= BUDGET.sortie, tarifs.length);
   if (VERBEUX) console.log(tarifs);
 
-  for (const [sujet, attendu] of [["fiche google", "fiche-google"], ["combien coûte un site", "combien-coute-un-site-internet"], ["être cité par ChatGPT", "chatgpt"], ["backlinks", "/backlink/"]]) {
+  for (const [sujet, attendu] of [["fiche google", "fiche-google"], ["combien coûte un site", "combien-coute-un-site-internet"], ["être cité par ChatGPT", "chatgpt"], ["backlinks", "/backlink/"], ["IA", "/referencement-ia/"], ["mon site est lent", "optimiser-vitesse-wordpress"]]) {
     const r = await executer(n, "chercher_guide", { sujet });
     verifier(`chercher_guide « ${sujet} » : bon guide en tête`, r.split("\n")[1]?.includes(attendu) && r.length <= BUDGET.sortie, r);
     if (VERBEUX) console.log(r);

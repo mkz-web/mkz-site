@@ -142,25 +142,62 @@ interface Guide {
   titre: string;
   url: string;
   resume: string;
+  rubrique: string;
 }
 
 const SECTION_GUIDES: Record<Locale, string> = { fr: "## Conseils", en: "## Insights" };
+
+/** Mots qui ne disent rien du sujet. Les mots de moins de trois lettres sont écartés d'office, sauf MOTS_COURTS. */
 const MOTS_VIDES = new Set(
-  "les des une pour par sur dans avec que qui est son ses mon mes the and for how what why with your from that comment pourquoi quel quelle".split(" ")
+  (
+    "les des une pour par sur dans avec sans que qui est sont son ses mon mes ton tes nos vos notre votre leur leurs nous vous ils elle elles " +
+    "cette ces aux plus moins tout tous toute quand quoi comment pourquoi combien quel quelle quels quelles etre avoir fait faire faut doit " +
+    "peut entre comme meme soi the and for how what why when with your you our from that this are does not can get into its who " +
+    "reponse reponses trouver trouve changer answer answers find"
+  ).split(" ")
 );
+/** Mots présents dans presque tous les guides : ils départagent deux guides, ils n'en font pas entrer un. */
+const MOTS_COMMUNS = new Set(["site", "internet", "web", "website", "pas"]);
+const MOTS_COURTS = new Set(["ia", "ai"]);
+
+/** Qui demande « IA » demande aussi ChatGPT ou Gemini, à poids égal ; l'inverse ne vaut que pour moitié (PROCHES). */
+const ASSISTANTS = new Set(["chatgpt", "gemini", "perplexity", "claude"]);
+
+/** Le client dit « lent », le guide dit « vitesse » : les mots d'une même ligne se répondent, pour moitié. */
+const PROCHES = [
+  "ia ai geo aeo llm chatgpt gemini perplexity claude copilot mistral",
+  "vitesse lent lente lenteur rapide rapidite rame accelerer performance chargement",
+  "prix cout coute couter tarif budget devis",
+  "refonte refaire moderniser renover vieux vieilli redesign",
+  "backlink netlinking lien",
+  "avis temoignage etoile commentaire",
+  "fiche gmb maps etablissement",
+  "visible visibilite visibility apparaitre apparait indexer indexee indexation classer position rank ranking cite cites citer citation recommande cited quoted recommended",
+  "client chantier prospect",
+  "donner ajouter inviter deleguer partager",
+  "bloquer interdire autoriser",
+  "hebergement hebergeur ovh",
+  "traduire traduction translate translated translating translation",
+  "agency agence consultant freelance choose choisir hire",
+].map((l) => l.split(" "));
 
 export function lireGuides(llms: string, locale: Locale): Guide[] {
   const lignes = llms.split("\n");
   const debut = lignes.findIndex((l) => l.startsWith(SECTION_GUIDES[locale]));
   if (debut < 0) return [];
   const guides: Guide[] = [];
+  let rubrique = "";
   for (const l of lignes.slice(debut + 1)) {
     if (l.startsWith("## ")) break;
+    rubrique = l.match(/^### \[(.+?)\]/)?.[1] ?? rubrique;
     const m = l.match(/^- \[(.+?)\]\((https?:[^)\s]+)\):? ?(.*)$/);
-    if (m) guides.push({ titre: m[1], url: m[2], resume: m[3] });
+    if (m) guides.push({ titre: m[1], url: m[2], resume: m[3], rubrique });
   }
   return guides;
 }
+
+/** Pluriel ramené au singulier : « robots » et « robot » se répondent. */
+const racine = (m: string) => (m.length > 4 ? m.replace(/[sx]$/, "") : m);
 
 function mots(texte: string): string[] {
   return texte
@@ -168,20 +205,48 @@ function mots(texte: string): string[] {
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((m) => m.length > 2 && !MOTS_VIDES.has(m));
+    .filter((m) => MOTS_COURTS.has(m) || (m.length > 2 && !MOTS_VIDES.has(m)))
+    .map(racine);
 }
 
-/** Un mot du titre vaut trois fois un mot du résumé ; pluriels ramenés à leur racine. */
+/** Même famille : « optimiser » et « optimisation ». Six lettres communes au moins, sinon « compte » vaudrait « comptabilité ». */
+function memeFamille(a: string, b: string): boolean {
+  if (a === b) return true;
+  const court = Math.min(a.length, b.length);
+  let n = 0;
+  while (n < court && a[n] === b[n]) n++;
+  return n >= Math.max(6, court - 2);
+}
+
+/**
+ * Classe les guides : un mot du titre vaut trois fois un mot du résumé ou de la rubrique, et un mot rare
+ * pèse plus qu'un mot répandu (« Google »). Un guide loin derrière le premier est écarté :
+ * mieux vaut un seul bon lien que trois dont deux hors sujet.
+ */
 export function classerGuides(guides: Guide[], sujet: string): Guide[] {
-  const racine = (m: string) => (m.length > 4 ? m.replace(/[sx]$/, "") : m);
-  const demandes = [...new Set(mots(sujet).map(racine))];
-  return guides
-    .map((g) => {
-      const titre = new Set(mots(g.titre).map(racine));
-      const resume = new Set(mots(g.resume).map(racine));
-      return { g, note: demandes.reduce((n, d) => n + (titre.has(d) ? 3 : 0) + (resume.has(d) ? 1 : 0), 0) };
-    })
-    .filter((x) => x.note > 0)
+  const champs = guides.map((g) => ({ g, champs: [[3, mots(g.titre)], [1, mots(g.resume)], [1, mots(g.rubrique)]] as [number, string[]][] }));
+  const noter = (c: (typeof champs)[number], mot: string, proches: string[]) =>
+    c.champs.reduce((n, [poids, liste]) => {
+      if (liste.some((m) => memeFamille(m, mot) || (MOTS_COURTS.has(mot) && ASSISTANTS.has(m)))) return n + poids;
+      return liste.some((m) => proches.includes(m)) ? n + poids / 2 : n;
+    }, 0);
+  const notes = champs.map(() => 0);
+  const demandes = [...new Set(mots(sujet))].sort((a, b) => Number(MOTS_COMMUNS.has(a)) - Number(MOTS_COMMUNS.has(b)));
+  const precise = demandes.some((m) => !MOTS_COMMUNS.has(m));
+  for (const mot of demandes) {
+    const proches = (PROCHES.find((l) => l.some((p) => racine(p) === mot)) ?? []).map(racine).filter((p) => p !== mot);
+    const points = champs.map((c) => noter(c, mot, proches));
+    const vus = points.filter((p) => p > 0).length;
+    const commun = MOTS_COMMUNS.has(mot);
+    const rarete = Math.log(1 + guides.length / (vus || 1)) / (commun ? 2 : 1);
+    points.forEach((p, i) => {
+      if (!commun || !precise || notes[i] > 0) notes[i] += p * rarete;
+    });
+  }
+  const seuil = Math.max(...notes, 0) * 0.4;
+  return champs
+    .map((c, i) => ({ g: c.g, note: notes[i] }))
+    .filter((x) => x.note > 0 && x.note >= seuil)
     .sort((a, b) => b.note - a.note)
     .map((x) => x.g);
 }

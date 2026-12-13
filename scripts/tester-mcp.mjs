@@ -162,9 +162,29 @@ for (const v of catalogue.VERSIONS_ANCIENNES) {
   });
   verifier(`voir_tarifs : les ${offres.length} offres publiées, prix exacts`, offres.length > 5 && lignes.length === offres.length && !manque.length && tarifs.isError === false, texteDe(tarifs));
 
-  for (const [args, attendu] of [[{ sujet: "fiche google" }, "fiche-google"], [{ sujet: "être cité par ChatGPT" }, "chatgpt"], [{ sujet: "choose a French SEO agency", langue: "en" }, "how-to-choose-a-french-seo-agency"]]) {
-    const t = texteDe(await outil("chercher_guide", args));
-    verifier(`chercher_guide « ${args.sujet} » : bon guide en tête`, t.split("\n")[1]?.includes(attendu) && (args.langue !== "en" || !t.includes("/conseils/")), t);
+  // Questions telles qu'un client les pose. Un nouveau guide peut prendre légitimement la tête : changer alors l'attendu.
+  for (const [sujet, attendu, langue] of [
+    ["fiche google", "fiche-google"],
+    ["être cité par ChatGPT", "etre-cite-par-chatgpt"],
+    ["IA", "/referencement-ia/"],
+    ["référencement IA", "/referencement-ia/"],
+    ["comment être visible dans les réponses des IA", "etre-cite-par-chatgpt"],
+    ["mon site est lent", "optimiser-vitesse-wordpress"],
+    ["refaire mon site", "refonte-site-internet"],
+    ["mon site n'apparaît pas sur Google", "pourquoi-mon-site-n-apparait-pas"],
+    ["donner un accès OVH", "ajouter-prestataire-ovh"],
+    ["netlinking", "/backlink/"],
+    ["choose a French SEO agency", "how-to-choose-a-french-seo-agency", "en"],
+    ["AI", "/ai-search/", "en"],
+  ]) {
+    const t = texteDe(await outil("chercher_guide", { sujet, langue }));
+    verifier(`chercher_guide « ${sujet} » : bon guide en tête`, t.split("\n")[1]?.includes(attendu) && (langue !== "en" || !t.includes("/conseils/")), t);
+  }
+  const avis = texteDe(await outil("chercher_guide", { sujet: "supprimer un avis Google" }));
+  verifier("chercher_guide : pas de guide hors sujet pour compléter la liste", avis.includes("/avis-google/") && (avis.match(/https:/g) ?? []).length === 1, avis);
+  for (const sujet of ["recette de cassoulet", "mon site clignote"]) {
+    const t = texteDe(await outil("chercher_guide", { sujet }));
+    verifier(`chercher_guide « ${sujet} » : aucun guide, renvoi au sommaire`, t.startsWith("Aucun guide") && t.includes("/conseils/"), t);
   }
   const vide = await outil("chercher_guide", {});
   verifier("chercher_guide sans sujet : erreur d'outil qui dit quoi donner", vide.isError === true && /Sujet manquant/.test(texteDe(vide)), vide);
