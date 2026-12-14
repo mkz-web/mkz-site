@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Optimiser WordPress : accélérer votre site sans coder",
   "metaDescription": "Site WordPress lent ? Mesurez avec PageSpeed Insights, puis appliquez 7 gestes simples (images, cache, PHP) pour optimiser WordPress sans coder.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-14",
   "readingMinutes": 9,
   "excerpt": "Votre site WordPress rame et vous n'osez pas y toucher de peur de tout casser ? Bonne nouvelle : les gestes qui font vraiment la différence ne demandent **ni code ni compétence technique**. Suivez ce check-up en 30 minutes, conçu pour les artisans, commerçants et patrons de TPE.",
   "tldr": [
@@ -128,11 +128,11 @@ const article: Article = {
     },
     {
       "type": "screenshot",
-      "caption": "Un rapport PageSpeed Insights : la note globale, puis les scores Accessibilité, Bonnes pratiques et SEO. Le bandeau du haut bascule entre Mobile et Bureau.",
-      "alt": "Rapport PageSpeed Insights sur l'onglet Bureau affichant les notes Performances 100, Accessibilité 97, Bonnes pratiques 96 et SEO 100.",
-      "src": "/images/conseils/wp-pagespeed-rapport.webp",
+      "caption": "Un rapport PageSpeed Insights : les quatre notes sur 100, puis la Navigation agentique, qui dit si un agent IA peut utiliser le site. Le bandeau du haut bascule entre Mobile et Bureau.",
+      "alt": "Rapport PageSpeed Insights sur l'onglet Bureau pour mkz-consulting.fr : Performances, Accessibilité, Bonnes pratiques et SEO à 100, Navigation agentique 5 sur 5.",
+      "src": "/images/conseils/pagespeed-mkz-bureau-2026-12.webp",
       "width": 1400,
-      "height": 503
+      "height": 489
     },
     {
       "type": "h3",
@@ -272,7 +272,8 @@ const article: Article = {
       "alt": "Page Extensions de WordPress listant les extensions installées, chacune avec son lien Désactiver.",
       "src": "/images/conseils/wp-extensions-installees.webp",
       "width": 807,
-      "height": 543
+      "height": 543,
+      "maxWidth": 535
     },
     {
       "type": "h3",
@@ -306,7 +307,8 @@ const article: Article = {
       "alt": "Réglages avancés de l'extension WP Super Cache dans WordPress, avec la case Activer le cache cochée.",
       "src": "/images/conseils/wp-super-cache.webp",
       "width": 823,
-      "height": 442
+      "height": 442,
+      "maxWidth": 535
     },
     {
       "type": "h3",

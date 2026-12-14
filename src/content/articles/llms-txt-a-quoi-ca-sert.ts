@@ -10,14 +10,14 @@ const article: Article = {
   "metaTitle": "llms.txt : à quoi ça sert vraiment ? Le point honnête",
   "metaDescription": "llms.txt : ce que c'est, qui le lit réellement aujourd'hui, comment en créer un en 10 minutes, et pourquoi ce n'est pas le raccourci qu'on vous vend.",
   "datePublished": "2026-08-07",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-14",
   "readingMinutes": 9,
   "excerpt": "Sur ce sujet, le web se partage entre « fichier miracle » et « fichier inutile ». Les deux camps ont des arguments, et vous n'avez ni le temps ni l'envie d'arbitrer. Voici ce que le fichier fait réellement aujourd'hui, ce qu'il ne fait pas, et dans quel cas les dix minutes de mise en place se justifient.",
   "tldr": [
     "Le fichier **llms.txt** est une proposition de format, publiée en septembre 2024 sur llmstxt.org : un résumé de votre site en Markdown, placé à sa racine, destiné aux modèles d'IA.",
     "Ce n'est **pas** un robots.txt : il n'autorise ni n'interdit rien, il présente et il oriente.",
     "Ce n'est pas un standard officiel. La réponse générée par Google sur cette requête indique elle-même qu'il est « encore très peu, voire jamais, sollicité par les robots d'exploration actuels » (relevé le 07/08/2026).",
-    "Signal inverse à ne pas ignorer : Chrome ne se contente pas de documenter un audit llms.txt, il le **note**. Mesuré le 08/08/2026 : dans la catégorie « navigation agentique » de Lighthouse, ce fichier pèse **un tiers** du score réellement applicable.",
+    "Signal inverse à ne pas ignorer : Chrome ne se contente pas de documenter un audit llms.txt, il le **note**. Dans la catégorie « navigation agentique » de Lighthouse, ce fichier pèse **un tiers** du score d'un site ordinaire, et un cinquième de celui d'un site déjà équipé pour les agents IA, comme le nôtre.",
     "Verdict pour une TPE : dix minutes bien employées, mais **après** les chantiers qui rapportent réellement, jamais à leur place."
   ],
   "blocks": [
@@ -126,15 +126,19 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Le détail compte plus que l'existence de l'audit. Cette catégorie contient six contrôles, mais trois portent sur WebMCP, un standard encore en incubation : ils sortent en « non applicable », avec un poids de zéro, tant que le site ne déclare aucun outil. Restent trois contrôles qui pèsent réellement : l'arbre d'accessibilité, la stabilité visuelle de la page, et llms.txt. **Autrement dit, dans le seul score que Google publie aujourd'hui sur la préparation d'un site aux agents IA, ce fichier compte pour un tiers.**"
+      "text": "Le détail compte plus que l'existence de l'audit. Cette catégorie contient désormais sept contrôles, mais quatre ne concernent que les sites déjà équipés : trois portent sur WebMCP, un standard encore en incubation qui permet à une page de proposer des outils aux agents IA, et un sur ard.json, le fichier qui annonce ces services. Sur un site qui n'a ni l'un ni l'autre, ils sortent en « non applicable », avec un poids de zéro. Restent trois contrôles qui pèsent réellement : l'arbre d'accessibilité, la stabilité visuelle de la page, et llms.txt. **Autrement dit, dans le seul score que Google publie aujourd'hui sur la préparation d'un site aux agents IA, ce fichier compte pour un tiers.**"
     },
     {
       "type": "screenshot",
-      "src": "/images/conseils/pagespeed-mkz-mobile.webp",
+      "src": "/images/conseils/pagespeed-mkz-mobile-2026-12.webp",
       "width": 1400,
-      "height": 632,
-      "caption": "PageSpeed Insights sur l'accueil de mkz-consulting.fr, en mobile : la catégorie Navigation agentique affiche 3 sur 3 à côté des quatre notes habituelles.",
-      "alt": "Rapport PageSpeed Insights sur mobile pour mkz-consulting.fr : Performances, Accessibilité, Bonnes pratiques et SEO à 100, Navigation agentique 3 sur 3"
+      "height": 630,
+      "caption": "PageSpeed Insights sur l'accueil de mkz-consulting.fr, en mobile : la catégorie Navigation agentique affiche 5 sur 5 à côté des quatre notes habituelles.",
+      "alt": "Rapport PageSpeed Insights sur mobile pour mkz-consulting.fr : Performances, Accessibilité, Bonnes pratiques et SEO à 100, Navigation agentique 5 sur 5"
+    },
+    {
+      "type": "p",
+      "text": "Pourquoi 5 sur 5 sur cette capture, et pas 3 ? Parce que nous avons ajouté les deux équipements à notre site : deux contrôles de plus y sont notés, et llms.txt n'y pèse plus qu'un cinquième. Ne courez pas après ces deux points : un site sans ces équipements n'est pas pénalisé, il est noté sur 3."
     },
     {
       "type": "callout",

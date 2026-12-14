@@ -222,11 +222,11 @@ const article: Article = {
     },
     {
       "type": "screenshot",
-      "src": "/images/conseils/pagespeed-mkz-mobile.webp",
+      "src": "/images/conseils/pagespeed-mkz-mobile-2026-12.webp",
       "width": 1400,
-      "height": 632,
+      "height": 630,
       "caption": "PageSpeed Insights note gratuitement la vitesse de votre site sur mobile et sur ordinateur",
-      "alt": "Rapport PageSpeed Insights sur mobile pour mkz-consulting.fr : Performances, Accessibilité, Bonnes pratiques et SEO à 100, Navigation agentique 3 sur 3"
+      "alt": "Rapport PageSpeed Insights sur mobile pour mkz-consulting.fr : Performances, Accessibilité, Bonnes pratiques et SEO à 100, Navigation agentique 5 sur 5"
     },
     {
       "type": "h3",
