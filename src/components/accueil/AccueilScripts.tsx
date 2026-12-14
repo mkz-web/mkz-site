@@ -179,56 +179,72 @@ function animer(page: HTMLElement, nav: HTMLElement): () => void {
         const trait = page.querySelector<SVGPathElement>(".anim__trait");
         const longueur = trait ? trait.getTotalLength() : 0;
         const cartes = [".anim__fenetre", ".anim__enligne", ".anim__optim", ".anim__google", ".anim__courbe", ".anim__appel", ".anim__score"];
+        /* Aucun texte ne passe par une opacité intermédiaire : les cartes apparaissent et partent par la taille. Un fondu
+           rendait leurs étiquettes trop pâles une demi-seconde, et PageSpeed, s'il mesurait à cet instant, retirait
+           3 points d'accessibilité (contraste 1,83 pour 4,5 exigés, vu le 14/12/2026). La fenêtre garde son fondu :
+           son seul texte, l'adresse, n'est là que fenêtre opaque. */
         const hero = gsap.timeline({ repeat: -1, repeatDelay: 0.4, defaults: { ease: "power3.out" }, delay: 0.6 });
         hero
           .set(cartes, { autoAlpha: 0 })
           .set(".anim__fenetre", { x: 0, y: 30, scale: 0.96 })
-          .set(".anim__url-txt", { clipPath: "inset(0 100% 0 0)" })
+          .set(".anim__url-txt", { clipPath: "inset(0 100% 0 0)", autoAlpha: 0 })
           .set(".anim__menu > *", { autoAlpha: 0, y: 6 })
           .set(".anim__l", { scaleX: 0 })
           .set(".anim__bouton", { scale: 0 })
           .set(".anim__visuel", { autoAlpha: 0, scale: 0.85 })
           .set(".anim__cartes span", { autoAlpha: 0, y: 12 })
-          .set(".anim__enligne", { scale: 0.6, y: 10 })
-          .set(".anim__optim", { x: 30, scale: 0.95 })
+          .set(".anim__enligne", { scale: 0, y: 10 })
+          .set(".anim__optim", { x: 30, scale: 0 })
           .set(".anim__jauges b", { scaleX: 0 })
-          .set(".anim__google", { x: 40 })
+          .set(".anim__google", { x: 40, scale: 0 })
           .set(".anim__res--vous", { yPercent: 231.25 })
           .set([".anim__res--a", ".anim__res--b"], { yPercent: -115.6 })
-          .set(".anim__courbe", { y: 30 })
+          .set(".anim__courbe", { y: 30, scale: 0 })
           .set(".anim__trait", { strokeDasharray: longueur, strokeDashoffset: longueur })
           .set(".anim__aire", { autoAlpha: 0 })
-          .set(".anim__score", { y: 30 })
+          .set(".anim__score", { y: 30, scale: 0 })
           .set(".anim__anneau-plein", { strokeDashoffset: 150.8 })
-          .set(".anim__appel", { scale: 0.6 })
+          .set(".anim__appel", { scale: 0 })
           /* A · création du site */
           .to(".anim__fenetre", { autoAlpha: 1, y: 0, scale: 1, duration: 0.8 })
-          .to(".anim__url-txt", { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "steps(13)" }, "-=.2")
+          .set(".anim__url-txt", { autoAlpha: 1 }, "-=.2")
+          .to(".anim__url-txt", { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "steps(13)" }, "<")
           .to(".anim__menu > *", { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.4 }, "-=.4")
           .to(".anim__l", { scaleX: 1, stagger: 0.12, duration: 0.6, ease: "power2.out" }, "-=.1")
           .to(".anim__visuel", { autoAlpha: 1, scale: 1, duration: 0.7 }, "<")
           .to(".anim__bouton", { scale: 1, duration: 0.5, ease: "back.out(2)" }, "-=.3")
           .to(".anim__cartes span", { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.5 }, "-=.2")
-          .to(".anim__enligne", { autoAlpha: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, "-=.1")
+          .set(".anim__enligne", { autoAlpha: 1 }, "-=.1")
+          .to(".anim__enligne", { scale: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, "<")
           /* A bis · optimisation : les jauges se remplissent */
-          .to(".anim__optim", { autoAlpha: 1, x: 0, scale: 1, duration: 0.6 }, "+=.25")
+          .set(".anim__optim", { autoAlpha: 1 }, "+=.25")
+          .to(".anim__optim", { x: 0, scale: 1, duration: 0.6 }, "<")
           .to(".anim__jauges b", { scaleX: 1, stagger: 0.15, duration: 0.6, ease: "power2.out" }, "-=.2")
           .addLabel("seo", "+=.8")
           /* B · performance SEO : il grimpe en tête, les visites montent, le téléphone sonne */
           .to(".anim__fenetre", { scale: 0.9, x: "-4%", y: "-3%", duration: 0.8, ease: "power2.inOut" }, "seo")
-          .to([".anim__enligne", ".anim__optim"], { autoAlpha: 0, duration: 0.35 }, "seo")
-          .to(".anim__google", { autoAlpha: 1, x: 0, duration: 0.7 }, "seo+=.2")
+          .to([".anim__enligne", ".anim__optim"], { scale: 0, duration: 0.35, ease: "power2.in" }, "seo")
+          .set([".anim__enligne", ".anim__optim"], { autoAlpha: 0 }, "seo+=.35")
+          .set(".anim__google", { autoAlpha: 1 }, "seo+=.35")
+          .to(".anim__google", { x: 0, scale: 1, duration: 0.7 }, "seo+=.35")
           .to(".anim__res--vous", { yPercent: 0, duration: 0.9, ease: "power3.inOut" }, "seo+=1.1")
           .to([".anim__res--a", ".anim__res--b"], { yPercent: 0, duration: 0.9, ease: "power3.inOut" }, "<")
-          .to(".anim__courbe", { autoAlpha: 1, y: 0, duration: 0.6 }, "seo+=1.4")
+          .set(".anim__courbe", { autoAlpha: 1 }, "seo+=1.4")
+          .to(".anim__courbe", { y: 0, scale: 1, duration: 0.6 }, "seo+=1.4")
           .to(".anim__trait", { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, ">-.2")
           .to(".anim__aire", { autoAlpha: 1, duration: 0.6 }, "<+.5")
-          .to(".anim__score", { autoAlpha: 1, y: 0, duration: 0.6 }, "seo+=1.8")
+          .set(".anim__score", { autoAlpha: 1 }, "seo+=1.8")
+          .to(".anim__score", { y: 0, scale: 1, duration: 0.6 }, "seo+=1.8")
           .to(".anim__anneau-plein", { strokeDashoffset: 16.6, duration: 1.1, ease: "power2.out" }, "<+.1")
-          .to(".anim__appel", { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, "seo+=2.9")
+          .set(".anim__appel", { autoAlpha: 1 }, "seo+=2.9")
+          .to(".anim__appel", { scale: 1, duration: 0.5, ease: "back.out(2.2)" }, "seo+=2.9")
           .to(".anim__appel svg", { rotation: 14, yoyo: true, repeat: 7, duration: 0.07, ease: "none", transformOrigin: "50% 50%" }, ">")
           .to({}, { duration: 2 })
-          .to(cartes, { autoAlpha: 0, duration: 0.5, ease: "power1.in" });
+          .addLabel("fin")
+          .to([".anim__google", ".anim__courbe", ".anim__appel", ".anim__score"], { scale: 0, duration: 0.4, ease: "power2.in" }, "fin")
+          .to(".anim__url-txt", { clipPath: "inset(0 100% 0 0)", duration: 0.3, ease: "steps(13)" }, "fin")
+          .set(".anim__url-txt", { autoAlpha: 0 }, "fin+=.3")
+          .to(".anim__fenetre", { autoAlpha: 0, duration: 0.5, ease: "power1.in" }, "fin+=.3");
 
         /* On met l'animation en pause quand le hero n'est plus visible */
         ScrollTrigger.create({
