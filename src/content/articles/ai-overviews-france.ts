@@ -10,19 +10,19 @@ const article: Article = {
   "metaTitle": "AI Overviews en France : l'effet réel pour un artisan",
   "metaDescription": "AI Overviews est en France depuis le 22 juillet 2026. Ce que Google affiche sur « plombier Meaux », ce que nos chiffres montrent, et les trois gestes utiles.",
   "datePublished": "2026-09-14",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-14",
   "readingMinutes": 10,
-  "excerpt": "Google affiche des réponses écrites par son IA en France depuis le 22 juillet 2026. Avant de vous dire que tout change, j'ai regardé ce qu'il affiche vraiment sur les recherches d'un plombier de Meaux, lu les deux études sérieuses sur les clics, et relu nos propres chiffres. Voici ce que **AI Overviews en France** change pour vous, et ce qui ne change pas.",
+  "excerpt": "Google affiche des réponses écrites par son IA en France depuis le 22 juillet 2026. Avant de vous dire que tout change, j'ai regardé ce qu'il affiche vraiment sur les recherches d'un plombier de Meaux, refait le même relevé trois mois plus tard, lu les études sérieuses sur les clics, et relu nos propres chiffres. Voici ce que **AI Overviews en France** change pour vous, et ce qui ne change pas.",
   "tldr": [
     "Les Aperçus IA (AI Overviews) et le Mode IA sont disponibles en France depuis le 22 juillet 2026, sur mobile, ordinateur et dans l'application Google (Google France, blog officiel, 22 juillet 2026). Google écrit que « ces aperçus s'affichent seulement lorsque nos systèmes déterminent qu'une réponse optimisée par l'IA est utile pour répondre à votre requête ».",
-    "Relevé du 14 septembre 2026 sur mobile : aucun Aperçu IA sur « plombier Meaux » (les trois fiches d'établissement du pack local), un Aperçu IA en tête sur « comment choisir un plombier », aucun sur « prix remplacement chaudière gaz » (DataForSEO, résultats Google en direct).",
-    "Aux États-Unis, la présence d'un aperçu correspond à un taux de clic inférieur de 58 % en première position (Ahrefs, 300 000 mots-clés, données de décembre 2025), et un lien de l'aperçu lui-même est cliqué dans 1 % des visites (Pew Research Center, 68 879 recherches, mars 2025).",
+    "Trois recherches relevées sur mobile à trois mois d'écart (DataForSEO, résultats Google en direct) : le 14 septembre 2026, un seul Aperçu IA sur trois, sur « comment choisir un plombier » ; le 14 décembre 2026, un Aperçu IA en tête des trois, « plombier Meaux » et « prix remplacement chaudière gaz » compris.",
+    "En France, les recherches qui affichent un aperçu ont perdu **24,4 %** de leur taux de clics en trois mois (Ahrefs, 31 612 mots-clés, 26 novembre 2026). Aux États-Unis, un lien de l'aperçu lui-même est cliqué dans 1 % des visites (Pew Research Center, 68 879 recherches, mars 2025).",
     "Le mois du lancement, les Français ont d'abord tapé le nom de la fonction, « ai overview » (12 100 recherches en juillet 2026, 3 600 en août), puis comment l'enlever, « désactiver aperçu ia google » (4 400 en juillet) (DataForSEO, données Google Ads, relevé du 14 septembre 2026)."
   ],
   "blocks": [
     {
       "type": "p",
-      "text": "Depuis le 22 juillet 2026, Google affiche en France des **Aperçus IA** (AI Overviews), un résumé écrit par son IA au-dessus des résultats, et un **Mode IA** qui répond comme un assistant (Google France, blog officiel, 22 juillet 2026). Pour un artisan, ce que j'ai relevé le lundi 14 septembre 2026 tient en deux lignes : sur « plombier Meaux », pas d'Aperçu IA, les trois fiches d'établissement du pack local ; sur « comment choisir un plombier », un Aperçu IA en tête de page. Ce jour-là, le client qui tapait « plombier Meaux » voyait vos fiches ; celui qui tapait « comment choisir un plombier » voyait d'abord l'IA."
+      "text": "Depuis le 22 juillet 2026, Google affiche en France des **Aperçus IA** (AI Overviews), un résumé écrit par son IA au-dessus des résultats, et un **Mode IA** qui répond comme un assistant (Google France, blog officiel, 22 juillet 2026). Pour un artisan, la situation a changé en trois mois. Le 14 septembre, le client qui tapait « plombier Meaux » voyait d'abord les fiches des artisans. Le 14 décembre, il voit d'abord l'IA, et les fiches viennent dessous."
     },
     {
       "type": "p",
@@ -54,7 +54,7 @@ const article: Article = {
     {
       "type": "h2",
       "id": "ce-que-les-francais-ont-cherche",
-      "text": "Ce que les Français ont cherché le mois du lancement"
+      "text": "Ce que les Français ont cherché au lancement"
     },
     {
       "type": "p",
@@ -127,47 +127,55 @@ const article: Article = {
     {
       "type": "h2",
       "id": "plombier-meaux-releve-14-septembre",
-      "text": "Ce que Google affiche vraiment sur les requêtes d'un plombier de Meaux (relevé du 14 septembre 2026)"
+      "text": "Ce que Google affiche à un client qui cherche un plombier à Meaux"
     },
     {
       "type": "p",
-      "text": "J'ai relevé trois recherches, sur mobile, par une requête Google en direct sans compte connecté (DataForSEO, France, lundi 14 septembre 2026 ; « plombier Meaux » localisée à Meaux). Un relevé, un jour, une ville : c'est une photo, pas une loi. Google écrit lui-même que l'aperçu ne s'affiche que quand ses systèmes le jugent utile."
+      "text": "J'ai relevé trois recherches, sur mobile, par une requête Google en direct sans compte connecté (DataForSEO, France, « plombier Meaux » localisée à Meaux), le 14 septembre 2026, puis de la même façon le 14 décembre. Deux relevés, une ville : c'est une photo prise deux fois, pas une loi. Google écrit lui-même que l'aperçu ne s'affiche que quand ses systèmes le jugent utile."
     },
     {
       "type": "table",
-      "caption": "Trois recherches, trois pages de résultats (mobile, 14 septembre 2026)",
+      "caption": "Trois recherches, à trois mois d'écart (mobile, 14 septembre et 14 décembre 2026)",
       "headers": [
         "Recherche",
-        "Aperçu IA en tête ?",
-        "Ce qui occupe le haut de la page"
+        "Aperçu IA en septembre",
+        "Aperçu IA en décembre",
+        "Ce qui vient dessous en décembre"
       ],
       "rows": [
         [
           "« plombier meaux »",
           "Non",
-          "Les trois fiches d'établissement du pack local (la première : 4,8 sur 147 avis), une annonce payante à partir de 39 €, puis les sites d'artisans, Travaux.com, AlloVoisins, PagesJaunes ; les « autres questions posées » ont, elles, des réponses IA"
+          "Oui, en tête",
+          "Les fiches d'établissement (la première : 4,8 sur 147 avis), puis surtout des annuaires : Yelp, Trouver un artisan, Mappy, PagesJaunes"
         ],
         [
           "« comment choisir un plombier »",
-          "Oui, en première position",
-          "Sous l'aperçu : La Maison Saint-Gobain, MesDépanneurs, Batinea, puis le site d'un artisan (4,8 sur 51 avis), Qualitel, Houzz"
+          "Oui, en tête",
+          "Oui, en tête",
+          "Des blogs de maison et de bricolage, une discussion Reddit, une page Facebook"
         ],
         [
           "« prix remplacement chaudière gaz »",
           "Non",
-          "Engie, Effy, Travaux.com, Saunier Duval, des produits Leroy Merlin ; les « autres questions posées » ont, elles, des réponses IA"
+          "Oui, en tête, avec un prix : entre 3 500 € et 8 000 €",
+          "Des images, les questions associées, puis des sites de comparaison de travaux"
         ]
       ]
     },
     {
       "type": "p",
-      "text": "Lecture, une phrase par ligne. « Je veux un plombier maintenant » : pas d'aperçu en tête, votre **fiche d'établissement** et vos avis restent au premier écran. « Comment choisir » : l'IA répond d'abord, et sous elle, un artisan avec 51 avis tient la quatrième place devant Qualitel. « Combien ça coûte » : pas d'aperçu en tête ce jour-là, mais les « autres questions posées » affichent, elles, des réponses IA. Sur ces trois recherches, ce lundi-là : la recherche transactionnelle n'avait pas d'aperçu, une des deux recherches d'information en avait un."
+      "text": "En septembre, la recherche de celui qui veut un plombier tout de suite échappait à l'IA. En décembre, elle ne lui échappe plus : sur « plombier Meaux », l'aperçu nomme onze entreprises, avec leur adresse, leurs horaires ou leur téléphone. Les fiches d'établissement, premières en septembre, viennent maintenant sous cette liste."
+    },
+    {
+      "type": "p",
+      "text": "Regardez pourtant d'où vient la liste. Les trois premiers artisans nommés y figurent avec leur note et leur nombre d'avis Google, et deux d'entre eux occupent aussi les deux premières places des fiches, juste en dessous. Pour le reste, l'aperçu s'appuie sur des annuaires comme Mappy, Trouver un artisan ou Villepratique. C'est comme un office de tourisme : il recommande ceux dont il a la brochure. Votre **fiche d'établissement**, vos avis et des coordonnées justes dans les annuaires sont cette brochure."
     },
     {
       "type": "callout",
       "variant": "attention",
       "title": "Ce relevé se périme",
-      "text": "Google décide recherche par recherche. Je rejoue ces trois recherches le 14 octobre 2026 et je mets à jour cette page avec la différence, quelle qu'elle soit."
+      "text": "Google décide recherche par recherche, et trois mois ont suffi pour changer la réponse sur deux recherches sur trois. Refaites l'essai avec les vôtres : tapez-les dans une fenêtre de navigation privée, sur un téléphone, et notez ce qui s'affiche en premier."
     },
     {
       "type": "screenshot",
@@ -180,7 +188,11 @@ const article: Article = {
     {
       "type": "h2",
       "id": "ce-que-ca-coute-en-clics",
-      "text": "Ce que ça coûte en clics, mesuré ailleurs avant nous"
+      "text": "Ce que ça coûte en clics, en France et ailleurs"
+    },
+    {
+      "type": "p",
+      "text": "La France a désormais sa mesure. Ahrefs a comparé 31 612 mots-clés français entre juin et octobre 2026, avec et sans aperçu : quand un aperçu s'affiche, le taux de clics recule de **24,4 %**, une fois retirée l'évolution des recherches qui n'en ont pas. La première place n'est pas protégée : son taux de clics passe de 11,06 % en juin à 8,69 % en septembre. Les recherches de quelqu'un qui veut acheter perdent un peu moins, environ 20 % (Ahrefs, 26 novembre 2026)."
     },
     {
       "type": "p",
@@ -188,7 +200,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Deux choses à lire dedans, et pas une de plus. Un : les chiffres d'Ahrefs portent sur des recherches d'information, ceux de Pew sur toutes les recherches de 900 adultes américains ; sur « plombier Meaux », il n'y avait pas d'aperçu le 14 septembre, ces chiffres ne s'y appliquaient pas ce jour-là. Deux : être cité dans l'aperçu ne ramène presque personne (1 %). Ce qui vaut quelque chose, ce n'est pas le clic de l'aperçu, c'est d'être la source que Google recopie devant votre client. C'est de la réputation, pas du trafic."
+      "text": "Deux choses à lire dedans, et pas une de plus. Un : les chiffres américains d'Ahrefs portent sur des recherches d'information, ceux de Pew sur toutes les recherches de 900 adultes ; pour votre entreprise, c'est la mesure française qui sert de repère, environ un clic sur quatre en moins quand un aperçu s'affiche. Deux : être cité dans l'aperçu ne ramène presque personne (1 %). Ce qui vaut quelque chose, ce n'est pas le clic de l'aperçu, c'est d'être la source que Google recopie devant votre client. C'est de la réputation, pas du trafic."
     },
     {
       "type": "h2",
@@ -240,13 +252,17 @@ const article: Article = {
       "text": "Ce que nous savons : après le 22 juillet, notre site a été montré six fois plus souvent dès la première semaine, quatorze fois et demie plus souvent en août, pour le même nombre de clics ; en septembre, moins d'impressions et des clics qui repartent. Ce que nous ne savons pas : quelle part de ces impressions vient des aperçus. Le rapport classique de la Search Console ne le distingue pas, et le nouveau rapport « IA générative », ouvert à tous les sites le 31 août 2026 (Google, 3 juin 2026, mis à jour le 31 août), ne compte que 451 impressions pour nous du 13 juin au 12 septembre. Nous avons aussi publié notre version anglaise le 30 juillet et cinq articles le 7 août : la date colle, la preuve manque. Je ne conclurai donc pas à votre place. Je dirai seulement ce que Pew a mesuré aux États-Unis : quand un résumé s'affiche, on clique deux fois moins souvent un résultat classique. Nos courbes, elles, restent une coïncidence de dates."
     },
     {
+      "type": "p",
+      "text": "Trois mois plus tard, le rapport « IA générative » a de quoi parler : du 12 septembre au 11 décembre, environ 2 130 impressions dans les réponses IA et 32 clics, soit un taux de clics de 1,5 %. C'est presque cinq fois plus d'impressions que sur les trois mois précédents, une comparaison flatteuse puisque les aperçus n'ont démarré que fin juillet. Peu de visites, donc, mais notre site passe plus souvent sous les yeux de ceux qui cherchent."
+    },
+    {
       "type": "h2",
       "id": "les-trois-gestes",
       "text": "Les trois gestes qui comptent, et le quatrième qu'on vous vendra"
     },
     {
       "type": "p",
-      "text": "**1. Votre fiche Google et vos avis, d'abord.** Sur la recherche qui fait sonner le téléphone, le 14 septembre, l'aperçu n'était pas là et les fiches, si. La fiche de tête sur « plombier Meaux » a 147 avis. Le [tutoriel fiche Google](/conseils/tutoriels/creer-fiche-google-business-profile/) et le [guide des avis Google](/conseils/seo/avis-google/) sont gratuits : faites-les avant tout le reste."
+      "text": "**1. Votre fiche Google et vos avis, d'abord.** Sur la recherche qui fait sonner le téléphone, l'aperçu est arrivé, et il reprend la note et les avis des fiches. La première fiche sur « plombier Meaux » a 147 avis, et l'IA la nomme aussi. Le [tutoriel fiche Google](/conseils/tutoriels/creer-fiche-google-business-profile/) et le [guide des avis Google](/conseils/seo/avis-google/) sont gratuits : faites-les avant tout le reste."
     },
     {
       "type": "p",
@@ -265,7 +281,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "**4. Ce qu'on vous vendra** : un abonnement « optimisation IA » et des balises miracles. Il n'y a pas de miracle : mesurer si l'on est cité, oui ; payer pour une balise, non. Les trois gestes ci-dessus ne demandent ni abonnement ni outil : une fiche à soigner, des pages qui répondent net, un rapport à ouvrir. Le reste, c'est du référencement ordinaire, bien fait, sur le temps long. Point."
+      "text": "**4. Ce qu'on vous vendra** : un abonnement « optimisation IA » et des balises miracles. Il n'y a pas de miracle : mesurer si l'on est cité, oui ; payer pour une balise, non. Les trois gestes ci-dessus ne demandent ni abonnement ni outil : une fiche à soigner, des pages qui répondent net, un rapport à ouvrir. Le reste, c'est du référencement ordinaire, bien fait, sur le temps long."
     },
     {
       "type": "callout",
@@ -273,19 +289,19 @@ const article: Article = {
       "title": "À retenir",
       "items": [
         "Aperçus IA et Mode IA sont en France depuis le 22 juillet 2026, sans possibilité de les désactiver ; l'onglet « mode Web » garde le moteur classique.",
-        "Le 14 septembre 2026, sur « plombier Meaux » : pas d'aperçu, les trois fiches du pack local. Sur « comment choisir un plombier » : un aperçu en tête.",
-        "Aux États-Unis, un aperçu correspond à un taux de clic inférieur de 58 % en première position (Ahrefs, décembre 2025) ; un lien de l'aperçu est cliqué dans 1 % des visites (Pew, 2025).",
+        "Sur trois recherches suivies à Meaux et en France, une seule affichait un aperçu le 14 septembre 2026 ; les trois en affichent un le 14 décembre, « plombier Meaux » compris.",
+        "En France, un aperçu fait perdre environ un quart du taux de clics (Ahrefs, novembre 2026) ; aux États-Unis, un lien de l'aperçu est cliqué dans 1 % des visites (Pew, 2025).",
         "Fiche et avis, réponses nettes et sourcées, rapport IA de la Search Console : trois gestes, zéro abonnement."
       ]
     },
     {
       "type": "h2",
       "id": "ce-qu-on-ne-sait-pas-encore",
-      "text": "Ce qu'on ne sait pas encore, et la date du prochain relevé"
+      "text": "Ce qu'on ne sait pas encore"
     },
     {
       "type": "p",
-      "text": "Trois limites, écrites noir sur blanc. Les chiffres de clics sont américains, ceux d'Ahrefs sur des recherches d'information ; je n'ai trouvé aucune mesure équivalente publiée sur la France deux mois après le lancement. Nos impressions ne sont pas attribuables aux aperçus par la Search Console. Et un relevé de trois recherches un lundi de septembre ne dit rien du mois d'octobre. Rendez-vous le 14 octobre 2026 : je rejoue les trois recherches, je relis notre rapport IA, et j'écris ici ce qui a bougé. Si vous voulez le même relevé sur les recherches de vos clients, c'est trente minutes, et c'est gratuit."
+      "text": "Trois limites, écrites noir sur blanc. La mesure française porte sur un taux de clics moyen : elle ne dit pas ce que perd un plombier de Meaux en particulier. La Search Console compte nos apparitions dans les réponses IA, pas les recherches qui les ont déclenchées. Et trois recherches relevées deux fois ne font pas une statistique : elles montrent un mouvement, pas sa taille. Si vous voulez le même relevé sur les recherches de vos clients, c'est trente minutes, et c'est gratuit."
     },
     {
       "type": "cta",

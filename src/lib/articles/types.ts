@@ -21,7 +21,7 @@ export type Block =
   | { type: "h2"; id: string; text: string }
   | { type: "h3"; id?: string; text: string }
   | { type: "ul"; items: Inline[] }
-  | { type: "ol"; items: Inline[] }
+  | { type: "ol"; items: Inline[]; start?: number } // start : numéro de la première étape, quand une liste continue la précédente
   | {
       type: "table";
       caption?: string;

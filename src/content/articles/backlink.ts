@@ -10,9 +10,9 @@ const article: Article = {
   "metaTitle": "Backlink : définition et liens qui comptent pour Google",
   "metaDescription": "Un backlink est un lien d'un autre site vers le vôtre. Ce que Google en fait, les liens que ses règles interdisent, et comment voir les vôtres gratuitement.",
   "datePublished": "2026-12-08",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-14",
   "readingMinutes": 4,
-  "excerpt": "Un lien d'un autre site vers le vôtre (un backlink) aide Google à juger vos pages, mais ses règles interdisent les liens fabriqués pour le manipuler. Voici lesquels comptent, et comment voir les vôtres.",
+  "excerpt": "Un lien d'un autre site vers le vôtre (un backlink) aide Google à juger vos pages, mais ses règles interdisent les liens fabriqués pour le manipuler. Avant de payer pour des liens ou d'en échanger, voyez lesquels comptent, lesquels Google classe comme spam, et comment retrouver gratuitement les sites qui parlent déjà de vous.",
   "tldr": [
     "Un **backlink** (lien entrant) est un lien placé sur un autre site qui renvoie vers le vôtre ; Google s'en sert comme d'un signal.",
     "Acheter des liens pour monter dans Google, ou en échanger à l'excès, est contraire à ses règles ; un lien payé signalé comme tel est permis.",
@@ -39,7 +39,7 @@ const article: Article = {
     {
       "type": "h2",
       "id": "lesquels-comptent",
-      "text": "Les backlinks qui comptent, et ceux que Google interdit"
+      "text": "Backlinks utiles et backlinks interdits"
     },
     {
       "type": "p",
@@ -86,7 +86,7 @@ const article: Article = {
     {
       "type": "h2",
       "id": "voir-ses-backlinks",
-      "text": "Voir vos backlinks gratuitement dans la Search Console"
+      "text": "Voir vos backlinks dans la Search Console"
     },
     {
       "type": "p",
@@ -100,6 +100,15 @@ const article: Article = {
         "Lisez **Principaux textes d'ancrage** : les mots cliquables le plus souvent utilisés vers vous.",
         "Ouvrez un site inconnu de la liste : une page sans auteur, sans date et sans rapport avec votre métier n'a guère de lecteurs."
       ]
+    },
+    {
+      "type": "screenshot",
+      "src": "/images/conseils/gsc-rapport-liens-mkz.webp",
+      "width": 595,
+      "height": 939,
+      "caption": "Les liens externes vers mon site dans la Search Console. J'ai masqué les noms des sites d'origine.",
+      "alt": "Rapport Liens de la Search Console pour mkz-consulting.fr : 184 liens externes, les principales pages de destination, puis les principaux sites d'origine aux noms masqués",
+      "maxWidth": 370
     },
     {
       "type": "p",

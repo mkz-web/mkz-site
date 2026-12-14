@@ -179,7 +179,7 @@ export function articleToPlainText(a: Article, siteUrl: string): string {
         lines.push("");
         break;
       case "ol":
-        block.items.forEach((item, i) => lines.push(`${i + 1}. ${stripInline(item)}`));
+        block.items.forEach((item, i) => lines.push(`${i + (block.start ?? 1)}. ${stripInline(item)}`));
         lines.push("");
         break;
       case "table": {

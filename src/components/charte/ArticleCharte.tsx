@@ -38,7 +38,7 @@ export function Bloc({ b, locale }: { b: Block; locale: Locale }) {
     case "ul":
       return <ul>{b.items.map((x, i) => <li key={i}>{enLigne(x)}</li>)}</ul>;
     case "ol":
-      return <ol>{b.items.map((x, i) => <li key={i}>{enLigne(x)}</li>)}</ol>;
+      return <ol start={b.start}>{b.items.map((x, i) => <li key={i}>{enLigne(x)}</li>)}</ol>;
     case "table":
       return (
         <div className="tableau">

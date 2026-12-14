@@ -10,9 +10,9 @@ const article: Article = {
   "metaTitle": "Audit SEO : guide simple + checklist gratuite (2026)",
   "metaDescription": "Comprenez l'audit SEO sans jargon : checklist gratuite en 10 points pour tester votre site en 30 minutes, prix réels d'un audit pro et pièges à éviter.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-14",
   "readingMinutes": 10,
-  "excerpt": "Le téléphone ne sonne plus et votre site reste invisible sur Google ? Avant de payer qui que ce soit, passez-le au contrôle technique vous-même. Nous vous expliquons l'**audit SEO** sans jargon : checklist gratuite en 30 minutes, vrais prix d'un audit pro et pièges à éviter.",
+  "excerpt": "Le téléphone ne sonne plus et votre site reste invisible sur Google ? Avant de payer qui que ce soit, passez-le au contrôle technique vous-même. Voici l'**audit SEO** expliqué sans jargon : checklist gratuite en 30 minutes, vrais prix d'un audit pro et pièges à éviter.",
   "tldr": [
     "Un audit SEO est le contrôle technique de votre site : il diagnostique la technique, le contenu, la popularité et, pour un artisan, la fiche Google.",
     "Vous pouvez faire un premier auto-audit en 30 minutes, avec 10 points de contrôle et des outils 100 % gratuits (checklist dans ce guide).",
@@ -27,7 +27,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Dans ce guide, nous vous expliquons sans jargon ce qu'un audit examine vraiment et ce qu'il peut rapporter à un artisan ou un commerçant. Vous y trouverez la méthode pour faire votre **auto-audit en 30 minutes** avec des outils gratuits, et les vrais prix d'un audit professionnel, chiffres à l'appui. Avec, en bonus, les signaux pour repérer les vendeurs de peur."
+      "text": "Ce guide explique sans jargon ce qu'un audit examine vraiment et ce qu'il peut rapporter à un artisan ou un commerçant. Vous y trouverez la méthode pour faire votre **auto-audit en 30 minutes** avec des outils gratuits, et les vrais prix d'un audit professionnel, chiffres à l'appui. Avec, en bonus, les signaux pour repérer les vendeurs de peur."
     },
     {
       "type": "h2",
@@ -46,7 +46,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Concrètement, un audit examine trois grandes familles de critères. La **technique** : votre site se charge-t-il vite, s'affiche-t-il bien sur mobile, Google peut-il le lire ? Le **contenu** : vos pages répondent-elles aux questions que vos clients tapent dans Google ? La **popularité** : d'autres sites parlent-ils de vous ? Pour un commerce local, on y ajoute un quatrième volet : votre fiche Google et vos avis clients. Nous détaillons les quatre juste après."
+      "text": "Concrètement, un audit examine trois grandes familles de critères. La **technique** : votre site se charge-t-il vite, s'affiche-t-il bien sur mobile, Google peut-il le lire ? Le **contenu** : vos pages répondent-elles aux questions que vos clients tapent dans Google ? La **popularité** : d'autres sites parlent-ils de vous ? Pour un commerce local, on y ajoute un quatrième volet : votre fiche Google et vos avis clients. Les quatre sont détaillés juste après."
     },
     {
       "type": "p",
@@ -73,7 +73,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Le même baromètre montre que rien n'est acquis. En 2025, 44 % des TPE-PME déclarent qu'au moins 5 % de leurs clients proviennent d'internet, contre 52 % en 2024 (Baromètre France Num 2025). La visibilité ne tombe plus du ciel : elle se travaille, comme nous l'expliquons dans notre guide du [SEO pour artisans](/conseils/seo/seo-artisan/)."
+      "text": "Le même baromètre montre que rien n'est acquis. En 2025, 44 % des TPE-PME déclarent qu'au moins 5 % de leurs clients proviennent d'internet, contre 52 % en 2024 (Baromètre France Num 2025). La visibilité ne tombe plus du ciel : elle se travaille, comme l'explique le guide du [SEO pour artisans](/conseils/seo/seo-artisan/)."
     },
     {
       "type": "h3",
@@ -112,7 +112,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Un audit SEO sérieux s'organise autour de trois piliers. La plupart des guides s'arrêtent là ; pour un artisan ou un commerçant, nous en ajoutons systématiquement un quatrième, souvent le plus rentable."
+      "text": "Un audit SEO sérieux s'organise autour de trois piliers. La plupart des guides s'arrêtent là ; pour un artisan ou un commerçant, j'en ajoute toujours un quatrième, souvent le plus rentable."
     },
     {
       "type": "h3",
@@ -136,7 +136,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Google fait confiance aux sites recommandés par d'autres : annuaires sérieux, presse locale, fournisseurs, fédérations professionnelles. Ces [liens entrants](/conseils/seo/backlink/), le **netlinking**, sont des bons points de réputation. L'audit vérifie combien vous en avez, et surtout leur qualité."
+      "text": "Google fait confiance aux sites recommandés par d'autres : annuaires sérieux, presse locale, fournisseurs, fédérations professionnelles. Ces [liens entrants](/conseils/seo/backlink/) sont des bons points de réputation, et le travail pour en obtenir s'appelle le **netlinking**. L'audit vérifie combien de liens vous avez, et surtout leur qualité."
     },
     {
       "type": "h3",
@@ -195,7 +195,7 @@ const article: Article = {
       "items": [
         "**Le test `site:`**. Tapez `site:votredomaine.fr` dans Google. Cette commande affiche les pages de votre site que Google connaît. Aucun résultat ? Votre site n'est pas indexé : c'est LA panne prioritaire.",
         "**La recherche « métier + ville »** : en navigation privée (pour neutraliser les résultats personnalisés), tapez votre métier suivi de votre ville. Où sortez-vous : dans la carte, en première page, nulle part ? Notez aussi qui est devant vous.",
-        "**Votre fiche Google** : cherchez le nom de votre entreprise. La fiche existe-t-elle, est-elle revendiquée par vous, les horaires et le téléphone sont-ils justes, les photos datent-elles de moins de six mois ? Notre tutoriel pour [créer et optimiser votre fiche Google Business Profile](/conseils/tutoriels/creer-fiche-google-business-profile/) vous guide pas à pas."
+        "**Votre fiche Google** : cherchez le nom de votre entreprise. La fiche existe-t-elle, est-elle revendiquée par vous, les horaires et le téléphone sont-ils justes, les photos datent-elles de moins de six mois ? Le tutoriel pour [créer et optimiser votre fiche Google Business Profile](/conseils/tutoriels/creer-fiche-google-business-profile/) vous guide pas à pas."
       ]
     },
     {
@@ -212,11 +212,12 @@ const article: Article = {
     },
     {
       "type": "ol",
+      "start": 4,
       "items": [
         "**Le test mobile**. Ouvrez votre site sur votre téléphone : textes lisibles sans zoomer, boutons assez gros pour le pouce, numéro de téléphone cliquable en un geste.",
-        "**La vitesse** : passez votre page d'accueil dans [PageSpeed Insights](https://pagespeed.web.dev), l'outil gratuit de Google. Visez le vert ; si tout est rouge sur mobile, la lenteur fait fuir vos visiteurs. Sous WordPress, notre tutoriel pour [optimiser la vitesse de votre site](/conseils/tutoriels/optimiser-vitesse-wordpress/) liste les corrections de base.",
+        "**La vitesse** : passez votre page d'accueil dans [PageSpeed Insights](https://pagespeed.web.dev), l'outil gratuit de Google. Visez le vert ; si tout est rouge sur mobile, la lenteur fait fuir vos visiteurs. Sous WordPress, le tutoriel pour [optimiser la vitesse de votre site](/conseils/tutoriels/optimiser-vitesse-wordpress/) liste les corrections de base.",
         "**Le cadenas HTTPS** : votre adresse doit commencer par https:// avec un cadenas dans le navigateur. Sans lui, Google et vos visiteurs voient un avertissement « non sécurisé ».",
-        "**Google Search Console** : l'outil gratuit où Google vous signale lui-même les pages en erreur et les requêtes qui vous amènent des clics. Pas encore installée ? Suivez notre tutoriel pour [connecter votre site à la Search Console](/conseils/tutoriels/connecter-site-google-search-console/) : c'est le carnet d'entretien de votre site."
+        "**Google Search Console** : l'outil gratuit où Google vous signale lui-même les pages en erreur et les requêtes qui vous amènent des clics. Pas encore installée ? Suivez le tutoriel pour [connecter votre site à la Search Console](/conseils/tutoriels/connecter-site-google-search-console/) : c'est le carnet d'entretien de votre site."
       ]
     },
     {
@@ -233,6 +234,7 @@ const article: Article = {
     },
     {
       "type": "ol",
+      "start": 8,
       "items": [
         "**Les titres de vos pages** : survolez l'onglet du navigateur sur chaque page. « Accueil » ou « Page d'exemple » ne disent rien à Google. « Électricien certifié à Dammartin-en-Goële - Dupont Élec » dit tout.",
         "**Une page par service** : vos prestations principales ont-elles chacune leur page, avec un texte original (pas copié sur un confrère) et des photos de vos propres chantiers ? Une seule page « Nos services » fourre-tout ne se positionne sur rien.",
@@ -331,7 +333,7 @@ const article: Article = {
     {
       "type": "cta",
       "title": "Un doute sur un point de la checklist ?",
-      "text": "Envoyez-nous le résultat de votre auto-audit : nous vous disons gratuitement ce qui mérite vraiment correction. Sans jargon, sans engagement.",
+      "text": "Envoyez-moi le résultat de votre auto-audit : je vous dis gratuitement ce qui mérite vraiment correction. Sans jargon, sans engagement.",
       "button": "Poser ma question",
       "href": "/contact/"
     },
@@ -365,7 +367,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "C'est précisément pour corriger ces défauts que nous avons construit notre propre [audit SEO gratuit en ligne](/audit-seo/) : 20 mesures réelles faites sur votre site au moment où vous cliquez (HTTPS, robots des IA, données structurées, vraie page 404...), un score affiché sans laisser votre e-mail, et chaque point expliqué en français. Débroussaillez en une minute, puis déroulez la checklist en 10 points ci-dessus : les deux se complètent."
+      "text": "C'est précisément pour corriger ces défauts que j'ai construit mon propre [audit SEO gratuit en ligne](/audit-seo/) : 20 mesures réelles faites sur votre site au moment où vous cliquez (HTTPS, robots des IA, données structurées, vraie page 404...), un score affiché sans laisser votre e-mail, et chaque point expliqué en français. Débroussaillez en une minute, puis déroulez la checklist en 10 points ci-dessus : les deux se complètent."
     },
     {
       "type": "h2",
@@ -418,7 +420,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "C'est cette dernière formule que nous pratiquons : le diagnostic initial est offert lors d'un rendez-vous de 30 minutes. Il sert ensuite de base à notre [accompagnement SEO en Seine-et-Marne](/referencement-seo/) si, et seulement si, il révèle un vrai potentiel pour votre activité."
+      "text": "C'est cette dernière formule que je pratique : l'audit SEO complet coûte 490 € HT, déduits de votre première facture si vous démarrez un [accompagnement SEO](/referencement-seo/) dans les 30 jours (le détail est sur la page [tarifs](/tarifs/)). Avant lui, un premier rendez-vous de 30 minutes est gratuit : il sert à savoir si un audit vaut la dépense pour votre activité."
     },
     {
       "type": "h3",
@@ -505,7 +507,7 @@ const article: Article = {
     {
       "type": "cta",
       "title": "Faites auditer votre site gratuitement (30 min, sans jargon)",
-      "text": "Réservez un créneau de 30 minutes : nous passons votre site et votre fiche Google au contrôle technique, en direct avec vous, et vous repartez avec vos 3 priorités. Gratuit, sans engagement, et vous comprenez chaque mot.",
+      "text": "Réservez un créneau de 30 minutes : je passe votre site et votre fiche Google au contrôle technique, en direct avec vous, et vous repartez avec vos 3 priorités. Gratuit, sans engagement, et vous comprenez chaque mot.",
       "button": "Réserver mon audit gratuit",
       "href": "https://calendly.com/mkz-consulting/30min"
     }
@@ -529,7 +531,7 @@ const article: Article = {
     },
     {
       "q": "Quels sont les différents types d'audit d'un site web ?",
-      "a": "On distingue quatre types d'audit : technique (vitesse, affichage mobile, sécurité, présence dans Google), de contenu (textes, titres, structure des pages) et de popularité (les liens entrants, aussi appelés netlinking). S'y ajoute l'audit concurrentiel : qui est devant vous sur Google, et pourquoi. Pour un commerce de proximité, on ajoute l'audit de la présence locale : fiche Google Business Profile, avis clients et cohérence des coordonnées."
+      "a": "On distingue quatre types d'audit : technique (vitesse, affichage mobile, sécurité, présence dans Google), de contenu (textes, titres, structure des pages) et de popularité (les liens d'autres sites vers le vôtre). S'y ajoute l'audit concurrentiel : qui est devant vous sur Google, et pourquoi. Pour un commerce de proximité, on ajoute l'audit de la présence locale : fiche Google Business Profile, avis clients et cohérence des coordonnées."
     },
     {
       "q": "Faut-il déjà un site internet pour faire un audit SEO ?",

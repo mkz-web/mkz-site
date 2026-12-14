@@ -536,7 +536,7 @@ function renderBlock(block: Block, key: number, locale: Locale): React.ReactNode
     case "ul":
       return <ul key={key}>{block.items.map((it, i) => <li key={i}>{renderInline(it)}</li>)}</ul>;
     case "ol":
-      return <ol key={key}>{block.items.map((it, i) => <li key={i}>{renderInline(it)}</li>)}</ol>;
+      return <ol key={key} start={block.start}>{block.items.map((it, i) => <li key={i}>{renderInline(it)}</li>)}</ol>;
     case "table":
       return (
         <TableWrap key={key}>
