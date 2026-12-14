@@ -240,7 +240,7 @@ const offerCatalogSchema = {
         "@type": "Offer",
         name: "Accompagnement Google et IA : Croissance",
         description:
-          "L'Essentiel, plus un deuxième contenu par mois, 1 à 2 liens ou mentions sur des sites reconnus, le suivi de la visibilité locale et 1 h de conseil. Sans engagement.",
+          "L'Essentiel, plus un deuxième contenu par mois, des démarches chaque mois pour vous faire citer par des sites reconnus (sans achat de liens), le suivi de la visibilité locale et 1 h de conseil. Sans engagement.",
         url: `${URL}#accompagnement`,
         priceSpecification: {
           "@type": "UnitPriceSpecification",

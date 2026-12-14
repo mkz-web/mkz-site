@@ -777,7 +777,8 @@ export default function TarifsContent({ faq }: { faq: TarifsFaqItem[] }) {
           <IncludedTitle>À la carte</IncludedTitle>
           <IncludedGrid>
             <li><strong>Article SEO à l&rsquo;unité</strong>&nbsp;: 1&nbsp;200 mots et plus, mots-clés mesurés, maillage interne, balisage complet&nbsp;: <strong>199&nbsp;€</strong>.</li>
-            <li><strong>Netlinking en toute transparence</strong>&nbsp;: chaque lien choisi à la main, son prix d&rsquo;achat refacturé à l&rsquo;euro près, plus <strong>70&nbsp;€ de sélection et de pose par lien</strong>. Budget conseillé&nbsp;: 150 à 500&nbsp;€/mois selon votre concurrence.</li>
+            <li><strong>Être cité par d&rsquo;autres sites</strong>&nbsp;: nous cherchons ceux qui ont une raison de parler de vous (presse locale, fédération de métier, fournisseurs, partenaires), nous les contactons et nous écrivons le texte. <strong>Sur devis.</strong></li>
+            <li><strong>Article sponsorisé</strong>&nbsp;: pour vous faire connaître des lecteurs d&rsquo;un site choisi avec vous. Son prix d&rsquo;achat est refacturé à l&rsquo;euro près, plus <strong>70&nbsp;€ de sélection et de pose</strong>. Le lien est signalé comme payé, comme Google le demande&nbsp;: il peut vous amener des visiteurs, il ne sert pas à monter dans le classement.</li>
           </IncludedGrid>
         </IncludedBand>
         <GroupCta>
@@ -889,7 +890,7 @@ export default function TarifsContent({ faq }: { faq: TarifsFaqItem[] }) {
             <TierList>
               <li>Tout l&rsquo;Essentiel</li>
               <li>Un deuxième contenu par mois</li>
-              <li>1 à 2 liens ou mentions par mois sur des sites reconnus</li>
+              <li>Chaque mois, des démarches pour vous faire citer par des sites reconnus, sans achat de liens</li>
               <li>Suivi de votre visibilité locale</li>
               <li>1&nbsp;h de conseil en visio</li>
             </TierList>

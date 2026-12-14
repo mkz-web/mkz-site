@@ -129,7 +129,9 @@ Référencement SEO :
 - Audit SEO complet : 490 € (sites jusqu'à 30 pages), déduit de la première facture si un accompagnement démarre sous 30 jours.
 - Audit SEO + audit référencement IA ensemble : 1 090 € (1 280 € séparément).
 - Pack visibilité locale (fiche Google Business, annuaires, avis) : 390 €, option suivi mensuel 99 €/mois.
-- Article SEO à l'unité : 199 €. Netlinking : prix d'achat réel refacturé + 70 € de sélection et pose par lien.
+- Article SEO à l'unité : 199 €.
+- Être cité par d'autres sites (presse locale, fédération de métier, fournisseurs, partenaires) : recherche, prise de contact et rédaction, sur devis.
+- Article sponsorisé : prix d'achat refacturé à l'euro près + 70 € de sélection et de pose. Le lien est signalé comme payé, comme Google le demande ; il ne sert pas à monter dans le classement.
 
 Référencement IA (GEO) :
 
@@ -145,7 +147,7 @@ Une seule grille depuis le 21 octobre 2026 : le travail est le même pour Google
 
 - Suivi : 290 €/mois. Positions et clics Google relevés dans la Search Console, vingt questions de clients posées à ChatGPT, Perplexity, Gemini et aux aperçus IA de Google, trois fois chacune, tableau de bord, 30 minutes d'échange.
 - Essentiel : 590 €/mois. Le Suivi, plus un contenu par mois écrit pour Google et pour les IA, et les optimisations et corrections techniques continues.
-- Croissance : 890 €/mois. L'Essentiel, plus un deuxième contenu par mois, 1 à 2 liens ou mentions sur des sites reconnus, le suivi de la visibilité locale et 1 h de conseil.
+- Croissance : 890 €/mois. L'Essentiel, plus un deuxième contenu par mois, des démarches chaque mois pour vous faire citer par des sites reconnus (sans achat de liens), le suivi de la visibilité locale et 1 h de conseil.
 
 Pack Décollage (site vitrine Pro + visibilité locale) : 1 690 € au lieu de 1 880 €.
 

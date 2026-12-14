@@ -237,7 +237,8 @@ function corps() {
   c.push(h2('À la carte'));
   [
     '**Article SEO à l’unité** : 1 200 mots et plus, mots-clés mesurés, maillage interne, balisage complet : **199 €**.',
-    '**Netlinking en toute transparence** : chaque lien est choisi à la main, son prix d’achat vous est refacturé à l’euro près, plus **70 € de sélection et de pose par lien**. Budget conseillé : 150 à 500 € par mois selon la concurrence de votre secteur.'
+    '**Être cité par d’autres sites** : nous cherchons ceux qui ont une raison de parler de vous (presse locale, fédération de métier, fournisseurs, partenaires), nous les contactons et nous écrivons le texte. **Sur devis.**',
+    '**Article sponsorisé** : pour vous faire connaître des lecteurs d’un site choisi avec vous. Son prix d’achat est refacturé à l’euro près, plus **70 € de sélection et de pose**. Le lien est signalé comme payé, comme Google le demande : il peut vous amener des visiteurs, il ne sert pas à monter dans le classement.'
   ].forEach(function (t) { c.push(bullet(t)); });
 
   /* ----- 3. GEO ----- */
@@ -267,7 +268,7 @@ function corps() {
       'Tout le Suivi, plus un contenu par mois écrit pour Google et pour les IA, et les optimisations et corrections techniques continues.',
       '590 €/mois'],
     ['Croissance',
-      'Tout l’Essentiel, plus un deuxième contenu par mois, 1 à 2 liens ou mentions par mois sur des sites reconnus, le suivi de votre visibilité locale et 1 h de conseil en visio.',
+      'Tout l’Essentiel, plus un deuxième contenu par mois, des démarches chaque mois pour vous faire citer par des sites reconnus (sans achat de liens), le suivi de votre visibilité locale et 1 h de conseil en visio.',
       '890 €/mois']
   ]));
   c.push(note('Sans engagement de durée, préavis de 30 jours. Le Suivi convient à une entreprise qui a déjà son équipe ou son prestataire et veut une mesure indépendante. Sur Google, comptez 6 mois pour des résultats solides : nous le disons avant de facturer, pas après. Côté IA, aucune garantie d’être cité : les moteurs changent de réponse d’un appel à l’autre, et personne ne contrôle leurs choix. Ce qui est garanti, c’est une mesure honnête, refaite à l’identique chaque mois.'));
