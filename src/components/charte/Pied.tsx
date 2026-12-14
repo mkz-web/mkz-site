@@ -39,6 +39,7 @@ export default function Pied({ chemin = "/", locale = "fr" }: { chemin?: string;
             <li><Link href="/conseils/seo/">SEO &amp; visibilité</Link></li>
             <li><Link href="/conseils/referencement-ia/">Référencement IA</Link></li>
             <li><Link href="/conseils/">Tous les conseils</Link></li>
+            <li><a href="/feed.xml">Flux RSS</a></li>
           </ul></nav>
           <div><h3>Contact</h3><ul>
             <li><a href="tel:0769093909">07 69 09 39 09</a></li>

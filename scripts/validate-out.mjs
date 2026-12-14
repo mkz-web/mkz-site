@@ -29,7 +29,7 @@
 //    routeur client les demande sous un nom à points : chaque lien préchargé sortait en 404
 //    (15 à 17 requêtes par page). `npm run build` enchaîne scripts/aplatir-segments-export.mjs ;
 //    ce contrôle attrape un `next build` lancé seul.
-// 11 et 12 : jetons d'essai WebMCP et ard.json, décrits à leur place en fin de fichier.
+// 11, 12 et 13 : jetons d'essai WebMCP, ard.json et flux RSS, décrits à leur place en fin de fichier.
 // 10. ai.txt (ajouté le 04/10/2026) : /ai.txt (format aitxt.ing + lignes Spawning) et
 //     /.well-known/ai.txt (brouillon IETF) existent dans out/ et disent la même chose que la
 //     ligne Content-Signal du robots.txt de out/. Mesuré sur la sortie : la route vérifie déjà
@@ -356,6 +356,59 @@ if (existsSync(join(outDir, "_headers")) && /^\s+Origin-Trial:/im.test(readFileS
     } catch {
       errors.push("ard.json : JSON illisible");
     }
+  }
+}
+
+// 13. Flux RSS (ajouté le 14/12/2026) : un par langue, qui porte exactement les articles du sitemap,
+//     dans l'ordre des dates, avec des dates RFC 822 lisibles et aucun caractère mal échappé. Chaque
+//     page du site qui a un canonical annonce le flux de sa langue, et lui seul.
+{
+  const plan = [...readFileSync(join(outDir, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const fluxDe = {
+    fr: { fichier: "feed.xml", hub: "https://mkz-consulting.fr/conseils/", article: /^https:\/\/mkz-consulting\.fr\/conseils\/[^/]+\/[^/]+\/$/ },
+    en: { fichier: "en/feed.xml", hub: "https://mkz-consulting.fr/en/insights/", article: /^https:\/\/mkz-consulting\.fr\/en\/insights\/[^/]+\/[^/]+\/$/ },
+  };
+  const balise = (bloc, nom) => [...bloc.matchAll(new RegExp("<" + nom + "(?: [^>]*)?>([^<]*)</" + nom + ">", "g"))].map((m) => m[1]);
+  for (const { fichier, hub, article } of Object.values(fluxDe)) {
+    const f = join(outDir, fichier);
+    if (!existsSync(f)) { errors.push(`${fichier} absent`); continue; }
+    const flux = readFileSync(f, "utf8");
+    if (!flux.startsWith('<?xml version="1.0" encoding="UTF-8"?>')) errors.push(`${fichier} : déclaration XML absente en tête`);
+    if (/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/i.test(flux)) errors.push(`${fichier} : esperluette non échappée`);
+    if (flux.includes(EM_DASH) || flux.includes(EN_DASH)) errors.push(`${fichier} : tiret cadratin ou demi-cadratin`);
+    if (!flux.includes(`<atom:link href="https://mkz-consulting.fr/${fichier}" rel="self"`)) errors.push(`${fichier} : adresse propre du flux absente ou fausse`);
+    if (balise(flux.split("<item>")[0], "link")[0] !== hub || !plan.includes(hub)) errors.push(`${fichier} : page d'accueil du flux fausse ou absente du sitemap`);
+    const items = [...flux.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+    const liens = [];
+    let precedente = Infinity;
+    for (const item of items) {
+      const [lien] = balise(item, "link");
+      liens.push(lien);
+      for (const nom of ["title", "link", "guid", "pubDate", "dc:creator", "category", "description"]) {
+        const v = balise(item, nom);
+        if (v.length !== 1 || !v[0].trim()) errors.push(`${fichier} : <${nom}> absent, vide ou mal échappé (${lien})`);
+      }
+      if (balise(item, "guid")[0] !== lien) errors.push(`${fichier} : guid différent du lien (${lien})`);
+      const brut = balise(item, "pubDate")[0] ?? "";
+      const date = Date.parse(brut);
+      if (!/^\w{3}, \d{2} \w{3} \d{4} 00:00:00 \+0[12]00$/.test(brut) || Number.isNaN(date)) errors.push(`${fichier} : date illisible « ${brut} »`);
+      if (date > precedente) errors.push(`${fichier} : articles hors de l'ordre des dates (${lien})`);
+      precedente = date;
+    }
+    const attendus = plan.filter((u) => article.test(u));
+    if (!attendus.length) errors.push(`${fichier} : aucun article trouvé au sitemap, contrôle sans objet`);
+    for (const u of attendus) if (!liens.includes(u)) errors.push(`${fichier} : article du sitemap absent du flux (${u})`);
+    for (const u of liens) if (!attendus.includes(u)) errors.push(`${fichier} : lien absent du sitemap (${u})`);
+    if (new Set(liens).size !== liens.length) errors.push(`${fichier} : article en double`);
+  }
+  for (const p of htmlFiles(outDir)) {
+    const html = readFileSync(p, "utf8");
+    const page = relative(outDir, p);
+    // Hors Next (simulateur) et pages 404 : pas d'annonce attendue.
+    if (page.startsWith("empreinte-ia") || /404|not-found/.test(page) || !/<link rel="canonical"/.test(html)) continue;
+    const attendu = `https://mkz-consulting.fr/${fluxDe[/<html lang="en"/.test(html) ? "en" : "fr"].fichier}`;
+    const annonces = [...html.matchAll(/<link rel="alternate" type="application\/rss\+xml"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    if (annonces.length !== 1 || annonces[0] !== attendu) errors.push(`${page} : annonce du flux attendue ${attendu}, lue ${annonces.join(", ") || "aucune"}`);
   }
 }
 

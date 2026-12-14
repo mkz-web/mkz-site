@@ -91,7 +91,7 @@ jobs:
           site=https://mkz-consulting.fr
           echec=0
           # La première requête peut encore servir l'ancienne version quelques secondes : 2 minutes au plus par fichier.
-          for f in robots.txt sitemap.xml llms.txt llms-full.txt ai.txt .well-known/ai.txt; do
+          for f in robots.txt sitemap.xml feed.xml en/feed.xml llms.txt llms-full.txt ai.txt .well-known/ai.txt; do
             ok=0
             for essai in 1 2 3 4 5 6 7 8 9 10 11 12; do
               if curl -fsS --max-time 20 "$site/$f" -o "$RUNNER_TEMP/en-ligne" && cmp -s "$RUNNER_TEMP/en-ligne" "out/$f"; then

@@ -103,6 +103,12 @@ export function switcherTargetFor(
  * x-default pointe vers la version française (langue par défaut du site),
  * sauf pour une page qui n'existe qu'en anglais : elle se désigne elle-même.
  */
+// Flux RSS des articles, un par langue (src/lib/flux.ts). Chaque page annonce celui de sa langue.
+export const FLUX: Record<Locale, { chemin: string; titre: string }> = {
+  fr: { chemin: "/feed.xml", titre: "MKZ, conseils et tutoriels" },
+  en: { chemin: "/en/feed.xml", titre: "MKZ, insights" },
+};
+
 export function alternatesFor(path: string, locale: Locale) {
   const counterpart = counterpartOf(path, locale);
   const languages: Record<string, string> = {
@@ -117,7 +123,12 @@ export function alternatesFor(path: string, locale: Locale) {
     languages["x-default"] = `${SITE}${path}`;
   }
 
-  return { canonical: `${SITE}${path}`, languages };
+  const flux = FLUX[locale];
+  return {
+    canonical: `${SITE}${path}`,
+    languages,
+    types: { "application/rss+xml": [{ url: `${SITE}${flux.chemin}`, title: flux.titre }] },
+  };
 }
 
 // ── Dictionnaire d'interface ─────────────────────────────────────────────────
@@ -846,6 +857,7 @@ export const ui: Record<Locale, UiStrings> = {
             { label: "French SEO guides", href: "/en/insights/french-seo/" },
             { label: "AI search guides", href: "/en/insights/ai-search/" },
             { label: "All insights", href: "/en/insights/" },
+            { label: "RSS feed", href: "/en/feed.xml" },
           ],
         },
         {
