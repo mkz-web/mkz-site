@@ -34,7 +34,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Google l'écrit dans ses [bonnes pratiques pour les liens](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) : il se sert des liens pour juger si une page répond bien à une recherche, et pour découvrir des pages qu'il ne connaissait pas. Les mots cliquables du lien, le texte d'ancrage, le renseignent aussi sur la page visée."
+      "text": "Google l'écrit dans ses [bonnes pratiques pour les liens](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) : il se sert des liens pour juger si une page répond bien à une recherche, et pour [découvrir des pages qu'il ne connaissait pas](/conseils/seo/maillage-interne/). Les mots cliquables du lien, le texte d'ancrage, le renseignent aussi sur la page visée."
     },
     {
       "type": "h2",

@@ -46,7 +46,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Concrètement, un audit examine trois grandes familles de critères. La **technique** : votre site se charge-t-il vite, s'affiche-t-il bien sur mobile, Google peut-il le lire ? Le **contenu** : vos pages répondent-elles aux questions que vos clients tapent dans Google ? La **popularité** : d'autres sites parlent-ils de vous ? Pour un commerce local, on y ajoute un quatrième volet : votre fiche Google et vos avis clients. Les quatre sont détaillés juste après."
+      "text": "Concrètement, un audit examine trois grandes familles de critères. La **technique** : votre site se charge-t-il vite, s'affiche-t-il bien sur mobile, [Google peut-il le lire](/conseils/seo/maillage-interne/) ? Le **contenu** : vos pages répondent-elles aux questions que vos clients tapent dans Google ? La **popularité** : d'autres sites parlent-ils de vous ? Pour un commerce local, on y ajoute un quatrième volet : votre fiche Google et vos avis clients. Les quatre sont détaillés juste après."
     },
     {
       "type": "p",
