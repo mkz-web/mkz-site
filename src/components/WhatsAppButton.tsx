@@ -22,6 +22,13 @@ const FloatingLink = styled.a`
   width: 56px;
   height: 56px;
   border-radius: 50%;
+
+  &:focus-visible {
+    outline: 3px solid #5b3f86;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+
   /* Nouvelle charte (22/10/2026) : la bulle prend la couleur et l'effet des boutons pleins de la
      maquette (bleu nuit, dégradé violet-rose au survol), l'icône WhatsApp reste reconnaissable. */
   background-color: var(--nuit, #202748);

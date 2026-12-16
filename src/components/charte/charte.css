@@ -79,7 +79,14 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte a { color: inherit; }
 .charte p { margin: 0 0 1em; }
 .charte h1, .charte h2, .charte h3 { margin: 0; }
-.charte :focus-visible { outline: 3px solid var(--halo-bleu); outline-offset: 3px; border-radius: 6px; }
+/* Contour du clavier en deux tons, lisible sur tous les fonds : violet liseré de blanc sur clair, blanc liseré de nuit dans les
+   sections sombres. Sélecteur doublé : il passe après les ombres propres aux composants. Cartes jointives et bandeau d'avis : contour à l'intérieur. */
+.charte { --contour: #5B3F86; --contour-lisere: #fff; }
+.charte [data-theme="sombre"] { --contour: #fff; --contour-lisere: var(--nuit); }
+.charte .relance--carte, .charte .retenir--fort .retenir__action { --contour: #5B3F86; --contour-lisere: #fff; }
+.charte :focus-visible { border-radius: 6px; }
+.charte :focus-visible:focus-visible { outline: 3px solid var(--contour); outline-offset: 3px; box-shadow: 0 0 0 3px var(--contour-lisere); }
+.charte .partage__col:focus-visible:focus-visible, .charte .avis:focus-visible:focus-visible { outline-offset: -8px; box-shadow: none; border-radius: 0; }
 .charte .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .charte .evitement { position: absolute; left: 16px; top: -64px; z-index: 100; padding: 10px 16px; border-radius: 14px; background: var(--nuit); color: #fff; }
 .charte .evitement:focus { top: 12px; }

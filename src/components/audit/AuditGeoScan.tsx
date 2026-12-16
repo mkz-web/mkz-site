@@ -396,7 +396,7 @@ const Ligne = styled.div`
   }
 
   input:focus-visible {
-    outline: 3px solid rgba(112, 83, 152, 0.55);
+    outline: 3px solid #5b3f86;
     outline-offset: 2px;
   }
 `;

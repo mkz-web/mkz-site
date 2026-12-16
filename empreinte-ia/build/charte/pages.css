@@ -325,7 +325,7 @@
 .champ label { font-size: .875rem; font-weight: 600; color: var(--nuit); }
 .champ input, .champ textarea { width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid #E3E0EC; background: #FBFAFE; font: 400 1rem var(--f-texte); color: var(--nuit); transition: border-color .2s, box-shadow .2s, background-color .2s; }
 .champ textarea { min-height: 140px; resize: vertical; }
-.champ input:focus, .champ textarea:focus { outline: none; border-color: var(--violet); background: #fff; box-shadow: 0 0 0 4px rgba(112, 83, 152, .14); }
+.champ input:focus, .champ textarea:focus { outline: none; border-color: var(--violet); background: #fff; box-shadow: 0 0 0 1px var(--violet), 0 0 0 5px rgba(112, 83, 152, .14); }
 .formulaire .bouton { margin-top: 20px; width: 100%; }
 .formulaire__retour { margin: 12px 0 0; font-size: .875rem; color: var(--violet); text-align: center; }
 .formulaire__retour:empty { display: none; }
@@ -633,7 +633,7 @@
 .audit-form form { display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: #fff; box-shadow: 0 24px 50px -30px rgba(42, 64, 137, .6), inset 0 0 0 1px rgba(112, 83, 152, .18); }
 .audit-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .audit-form input { flex: 1; min-width: 0; height: 54px; padding: 0 22px; border: 0; border-radius: 999px; background: #F6F5FB; font: 500 1.0625rem var(--f-texte); color: var(--nuit); }
-.audit-form input:focus { outline: none; box-shadow: 0 0 0 3px rgba(112, 83, 152, .25); }
+.audit-form input:focus { outline: none; box-shadow: 0 0 0 3px var(--violet); }
 .audit-form .bouton { height: 54px; white-space: nowrap; }
 .audit-form__retour { margin: 12px 0 0 18px; font-size: .875rem; color: var(--violet); }
 .audit-form__retour:empty { display: none; }
@@ -664,7 +664,7 @@
 .simulateur .cartouche-corps > #indicateurs { grid-column: 2; grid-row: 1 / span 6; }
 .empreinte .champ-libelle, .empreinte legend { display: block; margin-bottom: 8px; padding: 0; font: 600 .875rem var(--f-texte); color: var(--violet); }
 .empreinte textarea { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid #E3E0EC; background: #FBFAFE; font: 400 1rem/1.5 var(--f-texte); color: var(--nuit); resize: vertical; }
-.empreinte textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(112, 83, 152, .14); }
+.empreinte textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet), 0 0 0 5px rgba(112, 83, 152, .14); }
 .empreinte .compteur { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; font-size: .8125rem; color: var(--texte-doux); }
 .empreinte .compteur b { color: var(--nuit); }
 .empreinte fieldset { margin: 22px 0 0; padding: 0; border: 0; }
@@ -673,7 +673,7 @@
 .empreinte fieldset input[type="radio"] + label { padding: 8px 14px; border-radius: 99px; background: #F3F1FA; font-size: .875rem; font-weight: 600; color: var(--nuit); cursor: pointer; transition: background-color .2s, color .2s; }
 .empreinte fieldset input[type="radio"] + label:hover { background: #E8E3F4; }
 .empreinte fieldset input[type="radio"]:checked + label { background: linear-gradient(110deg, var(--violet), var(--rose-profond)); color: #fff; }
-.empreinte fieldset input[type="radio"]:focus-visible + label { outline: 3px solid var(--halo-bleu); outline-offset: 2px; }
+.empreinte fieldset input[type="radio"]:focus-visible + label { outline: 3px solid #5B3F86; outline-offset: 2px; }
 .empreinte .reglage-note, .empreinte fieldset > p { margin: 8px 0 0; font-size: .8125rem; color: var(--texte-doux); }
 .empreinte .indicateurs, .empreinte .agent-resultats { display: grid; gap: 14px; }
 .empreinte .indicateur { padding: 18px 20px; border-radius: 18px; background: linear-gradient(150deg, #F6F7FF, #FCF3F8); }

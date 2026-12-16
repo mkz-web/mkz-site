@@ -46,7 +46,13 @@ img { height: auto; }
 a { color: inherit; }
 p { margin: 0 0 1em; }
 h1, h2, h3 { margin: 0; }
-:focus-visible { outline: 3px solid var(--halo-bleu); outline-offset: 3px; border-radius: 6px; }
+/* Contour du clavier en deux tons, lisible sur tous les fonds : violet liseré de blanc sur clair, blanc liseré de nuit dans les
+   sections sombres. Sélecteur doublé : il passe après les ombres propres aux composants. Cartes jointives et bandeau d'avis : contour à l'intérieur. */
+:root { --contour: #5B3F86; --contour-lisere: #fff; }
+[data-theme="sombre"] { --contour: #fff; --contour-lisere: var(--nuit); }
+.relance--carte, .retenir--fort .retenir__action { --contour: #5B3F86; --contour-lisere: #fff; }
+:focus-visible { border-radius: 6px; }
+:focus-visible:focus-visible { outline: 3px solid var(--contour); outline-offset: 3px; box-shadow: 0 0 0 3px var(--contour-lisere); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .evitement { position: absolute; left: 16px; top: -64px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--nuit); color: #fff; }
 .evitement:focus { top: 12px; }

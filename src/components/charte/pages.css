@@ -232,6 +232,7 @@
 .charte .sous-nav ul::-webkit-scrollbar { display: none; }
 .charte .sous-nav a { display: block; padding: 8px 14px; border-radius: 99px; font-size: .875rem; font-weight: 600; color: var(--nuit); text-decoration: none; white-space: nowrap; transition: background-color .2s, color .2s; }
 .charte .sous-nav a:hover { background: var(--nuit); color: #fff; }
+.charte .sous-nav a:focus-visible:focus-visible { outline-offset: -3px; border-radius: 99px; box-shadow: none; }
 
 .charte .garanties { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 .charte .garantie { padding: 6px clamp(16px, 2vw, 30px); border-left: 1px solid rgba(255, 255, 255, .14); }
@@ -335,7 +336,7 @@
 .charte .champ label { font-size: .875rem; font-weight: 600; color: var(--nuit); }
 .charte .champ input, .charte .champ textarea { width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid #E3E0EC; background: #FBFAFE; font: 400 1rem var(--f-texte); color: var(--nuit); transition: border-color .2s, box-shadow .2s, background-color .2s; }
 .charte .champ textarea { min-height: 140px; resize: vertical; }
-.charte .champ input:focus, .charte .champ textarea:focus { outline: none; border-color: var(--violet); background: #fff; box-shadow: 0 0 0 4px rgba(112, 83, 152, .14); }
+.charte .champ input:focus, .charte .champ textarea:focus { outline: none; border-color: var(--violet); background: #fff; box-shadow: 0 0 0 1px var(--violet), 0 0 0 5px rgba(112, 83, 152, .14); }
 .charte .formulaire .bouton { margin-top: 20px; width: 100%; }
 .charte .formulaire__info { margin: 14px 0 0; font-size: 1rem; line-height: 1.5; color: var(--texte-doux); }
 .charte .formulaire__info a { color: var(--violet); text-decoration: underline; text-underline-offset: 2px; }
@@ -654,7 +655,7 @@ html:has(.charte .sous-nav) { scroll-padding-top: calc(var(--nav) + 76px); }
 .charte .audit-form form { display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: #fff; box-shadow: 0 24px 50px -30px rgba(42, 64, 137, .6), inset 0 0 0 1px rgba(112, 83, 152, .18); }
 .charte .audit-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .charte .audit-form input { flex: 1; min-width: 0; height: 54px; padding: 0 22px; border: 0; border-radius: 999px; background: #F6F5FB; font: 500 1.0625rem var(--f-texte); color: var(--nuit); }
-.charte .audit-form input:focus { outline: none; box-shadow: 0 0 0 3px rgba(112, 83, 152, .25); }
+.charte .audit-form input:focus { outline: none; box-shadow: 0 0 0 3px var(--violet); }
 .charte .audit-form .bouton { height: 54px; white-space: nowrap; }
 .charte .audit-form__retour { margin: 12px 0 0 18px; font-size: .875rem; color: var(--violet); }
 .charte .audit-form__retour:empty { display: none; }
@@ -685,7 +686,7 @@ html:has(.charte .sous-nav) { scroll-padding-top: calc(var(--nav) + 76px); }
 .charte .simulateur .cartouche-corps > #indicateurs { grid-column: 2; grid-row: 1 / span 6; }
 .charte .empreinte .champ-libelle, .charte .empreinte legend { display: block; margin-bottom: 8px; padding: 0; font: 600 .875rem var(--f-texte); color: var(--violet); }
 .charte .empreinte textarea { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid #E3E0EC; background: #FBFAFE; font: 400 1rem/1.5 var(--f-texte); color: var(--nuit); resize: vertical; }
-.charte .empreinte textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(112, 83, 152, .14); }
+.charte .empreinte textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet), 0 0 0 5px rgba(112, 83, 152, .14); }
 .charte .empreinte .compteur { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; font-size: .8125rem; color: var(--texte-doux); }
 .charte .empreinte .compteur b { color: var(--nuit); }
 .charte .empreinte fieldset { margin: 22px 0 0; padding: 0; border: 0; }
@@ -694,7 +695,7 @@ html:has(.charte .sous-nav) { scroll-padding-top: calc(var(--nav) + 76px); }
 .charte .empreinte fieldset input[type="radio"] + label { padding: 8px 14px; border-radius: 99px; background: #F3F1FA; font-size: .875rem; font-weight: 600; color: var(--nuit); cursor: pointer; transition: background-color .2s, color .2s; }
 .charte .empreinte fieldset input[type="radio"] + label:hover { background: #E8E3F4; }
 .charte .empreinte fieldset input[type="radio"]:checked + label { background: linear-gradient(110deg, var(--violet), var(--rose-profond)); color: #fff; }
-.charte .empreinte fieldset input[type="radio"]:focus-visible + label { outline: 3px solid var(--halo-bleu); outline-offset: 2px; }
+.charte .empreinte fieldset input[type="radio"]:focus-visible + label { outline: 3px solid #5B3F86; outline-offset: 2px; }
 .charte .empreinte .reglage-note, .charte .empreinte fieldset > p { margin: 8px 0 0; font-size: .8125rem; color: var(--texte-doux); }
 .charte .empreinte .indicateurs, .charte .empreinte .agent-resultats { display: grid; gap: 14px; }
 .charte .empreinte .indicateur { padding: 18px 20px; border-radius: 18px; background: linear-gradient(150deg, #F6F7FF, #FCF3F8); }
@@ -923,7 +924,7 @@ html:has(.charte .sous-nav) { scroll-padding-top: calc(var(--nav) + 76px); }
 .charte .audit-geo-form label { font-size: .875rem; font-weight: 600; color: var(--nuit); }
 .charte .audit-geo-form input { width: 100%; min-width: 0; height: 52px; padding: 0 18px; border: 0; border-radius: 14px; background: #F6F5FB; font: 500 1.0625rem var(--f-texte); color: var(--nuit); }
 .charte .audit-geo-form input::placeholder { color: #6B6F84; opacity: 1; }
-.charte .audit-geo-form input:focus-visible { outline: 3px solid rgba(112, 83, 152, .55); outline-offset: 1px; }
+.charte .audit-geo-form input:focus-visible { outline: 3px solid #5B3F86; outline-offset: 1px; }
 .charte .audit-geo-form .bouton { grid-column: 1 / -1; justify-content: center; }
 .charte .audit-geo-form form > .audit-geo-form__note { grid-column: 1 / -1; font-size: 1rem; color: var(--texte-doux); text-align: center; }
 @media (max-width: 560px) {

@@ -203,7 +203,8 @@ const article: Article = {
       "alt": "Écran Emplacement et zones desservies indiquant aucun établissement physique, suivi de la liste des villes couvertes",
       "src": "/images/conseils/gbp-zones-desservies.webp",
       "width": 748,
-      "height": 534
+      "height": 534,
+      "maxWidth": 490
     },
     {
       "type": "h3",
