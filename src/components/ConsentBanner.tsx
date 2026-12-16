@@ -32,7 +32,9 @@ import { CONSENT_OPEN_EVENT, readConsent, writeConsent } from "@/lib/consent";
 // 548 px sur 812, soit 67 % de l'écran, mesuré le 21/08/2026), carte en bas à
 // gauche à partir de 768 px. Sur une page à sommaire latéral (articles, pages légales), à partir de
 // 1 001 px, la carte passe sous la colonne de texte et s'allonge : le sommaire reste lisible et
-// cliquable. Invariant à mesurer après tout changement :
+// cliquable. Sur une page à sommaire horizontal (tarifs), dès 768 px, la carte devient une barre basse
+// (textes à gauche et boutons à droite dès 1 001 px) : les prix du premier écran restent lisibles.
+// Invariant à mesurer après tout changement :
 // hauteur du bandeau ≤ 40 % d'un viewport de 812 px à 375 px de large.
 
 // Habillage de la nouvelle charte (22/10/2026) : polices, couleurs et boutons de la maquette codée
@@ -56,6 +58,12 @@ const ECART = "clamp(32px, 5vw, 80px)";
 const avecSommaire = (regles: string) => `
   @media (min-width: 1001px) {
     html:has(.art-cote) & { ${regles} }
+  }
+`;
+
+const enBarre = (regles: string, largeur = 768) => `
+  @media (min-width: ${largeur}px) {
+    html:has(.sous-nav) & { ${regles} }
   }
 `;
 
@@ -92,6 +100,15 @@ const Dialog = styled.section`
     right: max(16px, 50% - 435px - ${ECART} / 2);
     max-width: none;
   `)}
+
+  ${enBarre(`
+    left: max(24px, 50% - 600px);
+    right: max(24px, 50% - 600px);
+    bottom: 8px;
+    max-width: none;
+    padding: 14px 24px;
+  `)}
+  ${enBarre("display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 36px;", 1001)}
 `;
 
 // Premier arrêt de la touche Tab : le bandeau prend le focus à l'ouverture, on peut donc passer au
@@ -108,6 +125,10 @@ const Passer = styled.a`
   text-decoration: none;
 
   &:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
     clip-path: inset(50%);
     pointer-events: none;
   }
@@ -125,6 +146,8 @@ const Title = styled.p`
   letter-spacing: -.01em;
   color: ${C.nuit};
   margin: 0 0 6px;
+
+  ${enBarre("grid-column: 1; margin-bottom: 2px;", 1001)}
 `;
 
 const Text = styled.p`
@@ -136,6 +159,8 @@ const Text = styled.p`
     font-size: 14.5px;
     line-height: inherit;
   }
+  ${enBarre("line-height: 1.4;")}
+  ${enBarre("grid-column: 1; margin: 0;", 1001)}
   color: ${C.doux};
 
   a {
@@ -153,6 +178,8 @@ const Panel = styled.div`
   padding: 12px 14px;
   border-radius: 18px;
   background: ${C.lavande};
+
+  ${enBarre("grid-column: 1 / -1; margin: 12px 0;", 1001)}
 `;
 
 const Row = styled.label`
@@ -194,6 +221,8 @@ const Actions = styled.div`
   gap: 10px;
 
   ${avecSommaire("grid-auto-flow: column; grid-auto-columns: auto; column-gap: 14px;")}
+  ${enBarre("grid-auto-flow: column; column-gap: 14px;")}
+  ${enBarre("grid-column: 2; grid-row: 1 / span 2; align-self: center; grid-auto-flow: row; gap: 4px 10px;", 1001)}
 `;
 
 const Btn = styled.button<{ primary?: boolean }>`
@@ -204,6 +233,7 @@ const Btn = styled.button<{ primary?: boolean }>`
   border: 0;
   cursor: pointer;
   transition: background-color .2s ease, color .2s ease, box-shadow .25s ease;
+  ${enBarre("padding-inline: 20px; white-space: nowrap;")}
   ${({ primary }) =>
     primary
       ? `background: ${C.nuit}; color: #fff;
@@ -215,6 +245,8 @@ const Btn = styled.button<{ primary?: boolean }>`
 const Customise = styled.button`
   grid-column: 1 / -1;
   ${avecSommaire("grid-column: auto;")}
+  ${enBarre("grid-column: auto;")}
+  ${enBarre("grid-column: 1 / -1;", 1001)}
   min-height: 44px;
   padding: 8px;
   background: none;
