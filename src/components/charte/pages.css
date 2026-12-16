@@ -514,6 +514,11 @@ html:has(.charte .sous-nav) { scroll-padding-top: calc(var(--nav) + 76px); }
 .charte .art-ia div { display: flex; flex-wrap: wrap; gap: 6px; }
 .charte .art-ia__lien { padding: 5px 11px; border-radius: 99px; box-shadow: inset 0 0 0 1px #E3E0EC; font-size: .8125rem; font-weight: 600; color: var(--nuit); text-decoration: none; transition: background-color .2s, box-shadow .2s; }
 .charte .art-ia__lien:hover { background: var(--lavande-clair); box-shadow: inset 0 0 0 1px rgba(112, 83, 152, .3); }
+/* Téléphone et tablette : puces touchables au doigt (44 px) */
+@media (max-width: 899px) {
+  .charte .art-ia div { gap: 8px; }
+  .charte .art-ia__lien { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 16px; }
+}
 
 .charte .lecture { min-width: 0; font-size: 1.0625rem; line-height: 1.75; color: #33384F; }
 .charte .lecture > p { margin: 0 0 1.15em; }

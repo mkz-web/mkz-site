@@ -3,9 +3,10 @@
 import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import { SITE, ui, type Locale } from "@/lib/i18n";
+import { ASSISTANTS_IA } from "@/lib/assistants-ia";
 
 /**
- * Barre « Résumer avec l'IA » : quatre liens profonds qui ouvrent l'assistant
+ * Barre « Résumer avec l'IA » : des liens profonds qui ouvrent l'assistant
  * du visiteur avec une invite pré-remplie contenant l'URL canonique de la page.
  *
  * Double rôle : service au lecteur pressé, et GEO. Chaque clic fait lire l'URL
@@ -22,64 +23,6 @@ import { SITE, ui, type Locale } from "@/lib/i18n";
  * d'article ni par articleToPlainText(), donc elle n'entre ni dans llms.txt ni
  * dans llms-full.txt. Liens utilitaires, donc nofollow.
  */
-
-interface Assistant {
-  name: string;
-  /** Reçoit l'invite DÉJÀ encodée (encodeURIComponent). */
-  href: (encodedPrompt: string) => string;
-  /**
-   * `rel` du lien. Par défaut « noopener nofollow », valeur sous laquelle
-   * Claude et Perplexity ont été mesurés verts : ne pas la changer
-   * pour eux sans les remesurer. ChatGPT, lui, EXIGE `noreferrer` (voir son
-   * commentaire ci-dessous).
-   */
-  rel?: string;
-}
-
-const REL_DEFAUT = "noopener nofollow";
-
-// Ordre : Claude, ChatGPT, Perplexity.
-//
-// État au 07/08/2026 : les patterns vont au bout, invite intacte à l'arrivée
-// (URL canonique, apostrophe, accents, deux-points). Remesuré le 01/11/2026
-// au clic depuis une page servie (Coolok) : ChatGPT envoie même sans compte,
-// Claude pré-remplit, Perplexity exécute et cite la page.
-//
-// Mistral retiré le 01/11/2026 sur décision de Mickaël : chat.mistral.ai
-// renvoie désormais vers sa page de connexion dès qu'une invite arrive par
-// l'URL (mesuré dans deux navigateurs ; sans `q`, l'accueil reste ouvert),
-// et rien ne garantit que l'invite revienne après connexion.
-//
-// Le Mode IA de Google (`google.com/search?udm=50&q=`) a été retiré le
-// 07/08/2026 sur décision de Mickaël. Il était pourtant mesuré vert : si on
-// veut le remettre, le pattern est là, et surtout PAS `gemini.google.com/app`,
-// qui est mort (composer vide).
-const ASSISTANTS: Assistant[] = [
-  // ✅ VÉRIFIÉ par Mickaël depuis sa session : le composer est pré-rempli.
-  // Sans session, /new?q= redirige vers /login et `q` disparaît de l'URL
-  // visible : c'est le comportement normal, PAS un bouton mort.
-  { name: "Claude", href: (q) => `https://claude.ai/new?q=${q}` },
-  // ✅ MESURÉ (Chrome connecté, clic sur la vraie puce en prod) : invite
-  // envoyée mot pour mot, ChatGPT ouvre l'URL de lui-même et répond
-  // « J'ai lu l'article demandé ». DEUX conditions, toutes deux nécessaires,
-  // isolées une à une après un « KO chez moi » de Mickaël le 07/08/2026 :
-  //   1. `?q=` SEUL. Pas de `hints=search`, que recommandait le skill :
-  //      ChatGPT le consomme, réécrit l'URL pour l'en retirer, et emporte `q`
-  //      au passage.
-  //   2. `noreferrer`. Avec un referrer tiers, ChatGPT REFUSE de soumettre :
-  //      la page d'accueil s'ouvre, composer vide (reproduit 18 s puis 12 s,
-  //      0 tour de conversation). Referrer vide, la même URL part aussitôt.
-  //      C'est visiblement une garde anti-abus : sans elle, n'importe quel
-  //      site posterait des invites dans le compte de son visiteur.
-  // Symptôme à reconnaître : la page d'accueil au lieu du composer rempli.
-  {
-    name: "ChatGPT",
-    href: (q) => `https://chatgpt.com/?q=${q}`,
-    rel: "noopener noreferrer nofollow",
-  },
-  // ✅ MESURÉ : réécrit vers /search/<uuid>, requête exécutée, SANS COMPTE.
-  { name: "Perplexity", href: (q) => `https://www.perplexity.ai/search?q=${q}` },
-];
 
 // Libellé sur sa propre ligne : dans la colonne d'article (680 px), les puces
 // tiennent alors sur UNE rangée, là où un libellé en ligne les cassait
@@ -140,15 +83,16 @@ export default function AiSummaryBar({
     <Bar role="group" aria-label={t.groupAria}>
       <Label>{t.label}</Label>
       <ChipRow>
-        {ASSISTANTS.map((a) => (
+        {ASSISTANTS_IA.map((a) => (
           <Chip
-            key={a.name}
+            key={a.nom}
             href={a.href(encoded)}
             target="_blank"
-            rel={a.rel ?? REL_DEFAUT}
-            aria-label={t.chipAria(a.name)}
+            rel={a.rel}
+            data-resume-ia={a.cle}
+            aria-label={t.chipAria(a.nom)}
           >
-            {a.name}
+            {a.nom}
           </Chip>
         ))}
       </ChipRow>

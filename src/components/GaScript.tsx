@@ -107,6 +107,10 @@ const gaLoader = `(function () {
     if (!t || typeof t.closest !== "function") return;
     var a = t.closest("a[href]");
     if (!a) return;
+    // Barre « Résumer avec l'IA » : un événement par assistant (resume_ia_claude, resume_ia_chatgpt...),
+    // lisible dans GA4 sans dimension à déclarer. Clés : src/lib/assistants-ia.ts.
+    var ia = a.getAttribute("data-resume-ia");
+    if (ia) { track("resume_ia_" + ia, { page: location.pathname }); return; }
     var href = a.getAttribute("href") || "";
     if (href.indexOf("tel:") === 0) { track("clic_tel", { page: location.pathname }); return; }
     var host;

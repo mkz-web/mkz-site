@@ -14,6 +14,7 @@
 import Link from "next/link";
 import type { Article, Block, CategorySlug } from "@/lib/articles/types";
 import { SITE, ui, type Locale } from "@/lib/i18n";
+import { ASSISTANTS_IA } from "@/lib/assistants-ia";
 import ChartePage from "./ChartePage";
 import { enLigne, rubrique } from "./contenu";
 import { horsNext } from "@/lib/charte";
@@ -95,15 +96,6 @@ export function Bloc({ b, locale }: { b: Block; locale: Locale }) {
   }
 }
 
-// Assistants de la barre « Résumer avec l'IA » : mêmes adresses et mêmes rel que AiSummaryBar
-// (ChatGPT exige noreferrer, sinon il refuse de soumettre l'invite). Mistral retiré le 01/11/2026 : il exige
-// désormais une connexion dès qu'une invite arrive par l'URL (voir AiSummaryBar).
-const ASSISTANTS = [
-  { nom: "Claude", href: (q: string) => `https://claude.ai/new?q=${q}`, rel: "noopener nofollow" },
-  { nom: "ChatGPT", href: (q: string) => `https://chatgpt.com/?q=${q}`, rel: "noopener noreferrer nofollow" },
-  { nom: "Perplexity", href: (q: string) => `https://www.perplexity.ai/search?q=${q}`, rel: "noopener nofollow" },
-];
-
 export type ArticleSuite = { title: string; url: string; categorie: CategorySlug; categoryName: string };
 
 export default function ArticleCharte({
@@ -173,8 +165,8 @@ export default function ArticleCharte({
             <div className="art-ia" role="group" aria-label={t.aiBar.groupAria}>
               <p>{t.aiBar.label}</p>
               <div>
-                {ASSISTANTS.map((a) => (
-                  <a key={a.nom} className="art-ia__lien" href={a.href(invite)} target="_blank" rel={a.rel} aria-label={t.aiBar.chipAria(a.nom)}>{a.nom}</a>
+                {ASSISTANTS_IA.map((a) => (
+                  <a key={a.nom} className="art-ia__lien" href={a.href(invite)} target="_blank" rel={a.rel} data-resume-ia={a.cle} aria-label={t.aiBar.chipAria(a.nom)}>{a.nom}</a>
                 ))}
               </div>
             </div>
