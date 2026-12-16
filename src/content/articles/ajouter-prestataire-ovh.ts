@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Ajouter un utilisateur OVH : donner accès à un prestataire",
   "metaDescription": "Ajouter un utilisateur OVH pour votre prestataire, sans lui confier votre mot de passe : le tutoriel écran par écran, et comment couper l'accès à la fin.",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-16",
   "readingMinutes": 12,
   "excerpt": "Votre prestataire vous demande vos accès OVH ? Votre mot de passe peut rester chez vous : OVH sait créer un **accès à son nom**, que vous coupez quand vous voulez. Voici l'intérêt de déléguer, le bon niveau d'accès, puis le tutoriel écran par écran, boutons à cliquer surlignés.",
   "tldr": [
@@ -260,7 +260,7 @@ const article: Article = {
       "type": "callout",
       "variant": "attention",
       "title": "Couper l'accès OVH ne coupe pas le reste",
-      "text": "Le FTP (l'accès qui sert à déposer les fichiers du site), la base de données (là où le site range ses contenus) et l'administration de votre site ont leurs propres mots de passe. Changez ceux que le prestataire connaît, et retirez son compte de votre site s'il en a un."
+      "text": "Le FTP (l'accès qui sert à déposer les fichiers du site), la base de données (là où le site range ses contenus) et l'administration de votre site ont leurs propres mots de passe. Changez ceux que le prestataire connaît, et retirez son compte de votre site s'il en a un. Votre site est sur Webflow ? Voyez comment [inviter puis retirer un freelance](/conseils/tutoriels/deleguer-webflow-freelance/)."
     },
     {
       "type": "h2",

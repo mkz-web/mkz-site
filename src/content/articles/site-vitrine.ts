@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Création site vitrine : prix, étapes et pièges (2026)",
   "metaDescription": "Combien coûte vraiment un site vitrine ? Prix 2026, étapes, propriété du site : le guide honnête pour artisans et TPE, avec des chiffres sourcés.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-16",
   "readingMinutes": 10,
   "excerpt": "Vous êtes artisan, commerçant ou à la tête d'une TPE, et on vous répète qu'il vous faut un **site vitrine**, sans jamais vous dire combien ça coûte vraiment, ni à qui il appartiendra. Voici le guide honnête : prix réels 2026, étapes concrètes et pièges à déjouer avant de signer.",
   "tldr": [
@@ -344,7 +344,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Les outils tout-en-un hébergent votre site chez eux, dans leur format à eux. 01net (mars 2026) le dit sans détour à propos de Wix : vous ne pourrez jamais transférer votre site vers un autre hébergeur. Si l'abonnement augmente, une seule option : tout reconstruire ailleurs, de zéro. C'est le **lock-in** : la porte d'entrée est grande ouverte, la sortie est murée."
+      "text": "Les outils tout-en-un hébergent votre site chez eux, dans leur format à eux. 01net (mars 2026) le dit sans détour à propos de Wix : vous ne pourrez jamais transférer votre site vers un autre hébergeur. Si l'abonnement augmente, une seule option : tout reconstruire ailleurs, de zéro. C'est le **lock-in** : la porte d'entrée est grande ouverte, la sortie est murée. Webflow a une autre règle à connaître : le site appartient à l'espace où il se trouve, le vôtre ou celui du prestataire. Voyez comment [déléguer un site Webflow à un freelance](/conseils/tutoriels/deleguer-webflow-freelance/) sans perdre la main."
     },
     {
       "type": "p",
