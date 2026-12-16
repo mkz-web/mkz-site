@@ -318,8 +318,8 @@ export default function AccueilContent() {
           <header className="entete">
             <p className="avis__etoiles" aria-hidden="true">★★★★★</p>
             <p className="surtitre">Avis Google</p>
-            <h2 className="titre-2"><em className="degrade-chaud">{libellesAvis.fr.titreNote}</em> {libellesAvis.fr.titreSuite}</h2>
-            <p className="chapeau">Relevés sur la fiche Google de MKZ le {libellesAvis.fr.date}, sans une virgule changée. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Les lire sur Google</a>.</span></p>
+            <h2 className="titre-2">Ce que <em className="degrade-chaud">mes clients</em> disent de moi.</h2>
+            <p className="chapeau">{libellesAvis.fr.resume} <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Les lire sur Google</a>.</span></p>
           </header>
         </div>
         <div className="avis" role="region" tabIndex={0} aria-label="Avis Google, défilement horizontal">

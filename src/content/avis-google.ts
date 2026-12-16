@@ -34,7 +34,6 @@ const NOMBRES = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept"
 const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen"];
 /** Au-delà de ce nombre de caractères, un avis raconte quelque chose : il passe devant. */
 const AVIS_DETAILLE = 120;
-const INSECABLE = String.fromCharCode(160);
 
 export const ficheGoogle = {
   nom: "MKZ",
@@ -61,22 +60,22 @@ const n = ficheGoogle.nombreAvis;
 const tousAffiches = avisGoogle.length === n;
 const noteFr = ficheGoogle.note.toFixed(1).replace(".", ",");
 const noteEn = ficheGoogle.note.toFixed(1);
-const [annee, mois, jour] = ficheGoogle.releveLe.split("-").map(Number);
+/** Vrai tant que chaque avis de la fiche est à cinq étoiles et affiché sur le site. */
+const toutesCinqEtoiles = tousAffiches && avisGoogle.every((a) => a.note === 5);
+const capitale = (mot: string) => mot.charAt(0).toUpperCase() + mot.slice(1);
 
 /** Tout ce qui s'affiche autour du nombre d'avis, dans les deux langues. */
 export const libellesAvis = {
   fr: {
     badge: `${noteFr} sur Google · ${n} avis`,
-    titreNote: `${noteFr} sur 5${INSECABLE}:`,
-    titreSuite: tousAffiches
-      ? `les ${NOMBRES[n] ?? n} avis, tels qu’ils sont écrits.`
-      : `${n} avis, dont ${avisGoogle.length} à lire ici, tels qu’ils sont écrits.`,
-    date: `${jour === 1 ? "1er" : jour}${INSECABLE}${MOIS[mois - 1]} ${annee}`,
+    resume: toutesCinqEtoiles
+      ? `${capitale(NOMBRES[n] ?? String(n))} avis, et cinq étoiles à chaque fois.`
+      : `${capitale(NOMBRES[n] ?? String(n))} avis, ${noteFr} sur 5 en moyenne.${tousAffiches ? "" : ` En voici ${avisGoogle.length}.`}`,
   },
   en: {
     badge: `${noteEn} on Google · ${n} reviews`,
-    titreNote: `${noteEn} out of 5:`,
-    titreSuite: tousAffiches ? `the ${NUMBERS[n] ?? n} reviews, as written.` : `${n} reviews, ${avisGoogle.length} of them here, as written.`,
-    date: `${jour}${INSECABLE}${MONTHS[mois - 1]} ${annee}`,
+    resume: toutesCinqEtoiles
+      ? `${capitale(NUMBERS[n] ?? String(n))} reviews, five stars every time.`
+      : `${capitale(NUMBERS[n] ?? String(n))} reviews, ${noteEn} out of 5 on average.${tousAffiches ? "" : ` Here are ${avisGoogle.length} of them.`}`,
   },
 };

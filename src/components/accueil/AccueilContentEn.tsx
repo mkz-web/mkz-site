@@ -285,8 +285,8 @@ export default function AccueilContentEn() {
           <header className="entete">
             <p className="avis__etoiles" aria-hidden="true">★★★★★</p>
             <p className="surtitre">Google reviews</p>
-            <h2 className="titre-2"><em className="degrade-chaud">{libellesAvis.en.titreNote}</em> {libellesAvis.en.titreSuite}</h2>
-            <p className="chapeau">Read on MKZ’s Google listing on {libellesAvis.en.date}. Reviews are in French; the English is my translation, the original follows each one. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Read them on Google</a>.</span></p>
+            <h2 className="titre-2">What <em className="degrade-chaud">my clients</em> say about me.</h2>
+            <p className="chapeau">{libellesAvis.en.resume} They wrote in French: you get my translation first, then their own words. <span className="insecable"><a className="lien" href={ficheGoogle.url} target="_blank" rel="noopener">Read them on Google</a>.</span></p>
           </header>
         </div>
         <div className="avis" role="region" tabIndex={0} aria-label="Google reviews, horizontal scroll">

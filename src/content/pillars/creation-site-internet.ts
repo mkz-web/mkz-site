@@ -219,7 +219,7 @@ const pillar: PillarPage = {
     },
     {
       "type": "p",
-      "text": "Les avis sur MKZ sont ceux de Google, cinq sur cinq, affichés tels qu'ils sont écrits sur la [page d'accueil](/). Les prix sont publics, sur la [page tarifs](/tarifs/) : un site vitrine de 5 à 8 pages, textes inclus, coûte 1 490 € HT. Et pour savoir où en est votre site aujourd'hui, l'[audit gratuit en ligne](/audit-seo/) le mesure en une minute. Le reste, on le regarde ensemble pendant les 30 minutes."
+      "text": "Sur Google, nos clients nous notent cinq sur cinq : leurs avis sont sur la [page d'accueil](/). Les prix sont publics, sur la [page tarifs](/tarifs/) : un site vitrine de 5 à 8 pages, textes inclus, coûte 1 490 € HT. Et pour savoir où en est votre site aujourd'hui, l'[audit gratuit en ligne](/audit-seo/) le mesure en une minute. Le reste, on le regarde ensemble pendant les 30 minutes."
     },
     {
       "type": "cta",

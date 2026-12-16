@@ -233,7 +233,7 @@ export default function PilierCreation() {
               <li><div className="frise__corps"><strong>Mise en ligne</strong> : un site rapide, contrôlé aux Core Web Vitals avant d’être publié. Nous le connectons à votre fiche d’établissement et à Google Search Console (l’outil gratuit qui mesure votre visibilité sur Google).</div></li>
               <li><div className="frise__corps"><strong>Suivi et résultats</strong> : reporting mensuel clair (visites, appels, demandes de devis). Vous voyez tout.</div></li>
             </ol>
-            <p className="frise__pied" data-revele="">Les avis sur MKZ sont ceux de Google, cinq sur cinq, affichés tels qu’ils sont écrits sur la <Link href="/">page d’accueil</Link>. Les prix sont publics, sur la <Link href="/tarifs/">page tarifs</Link> : un site vitrine de 5 à 8 pages, textes inclus, coûte 1 490 € HT. Et pour savoir où en est votre site aujourd’hui, l’<Link href="/audit-seo/">audit gratuit en ligne</Link> le mesure en une minute. Le reste, on le regarde ensemble pendant les 30 minutes.</p>
+            <p className="frise__pied" data-revele="">Sur Google, nos clients nous notent cinq sur cinq : leurs avis sont sur la <Link href="/">page d’accueil</Link>. Les prix sont publics, sur la <Link href="/tarifs/">page tarifs</Link> : un site vitrine de 5 à 8 pages, textes inclus, coûte 1 490 € HT. Et pour savoir où en est votre site aujourd’hui, l’<Link href="/audit-seo/">audit gratuit en ligne</Link> le mesure en une minute. Le reste, on le regarde ensemble pendant les 30 minutes.</p>
           </div>
         </div>
       </section>
