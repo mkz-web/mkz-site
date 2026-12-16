@@ -35,6 +35,7 @@ export default function ConfidentialiteCharte() {
             <li><a href="#partage-des-donnees">Partage des données</a></li>
             <li><a href="#transferts-hors-ue">Transferts de données hors Union européenne</a></li>
             <li><a href="#assistant">Assistant du site</a></li>
+            <li><a href="#prospection">Prospection auprès des professionnels</a></li>
             <li><a href="#vos-droits">Vos droits</a></li>
             <li><a href="#cookies">Cookies</a></li>
             <li><a href="#securite">Sécurité</a></li>
@@ -51,7 +52,7 @@ export default function ConfidentialiteCharte() {
           </div>
 
           <h2 id="donnees-collectees">Données collectées</h2>
-          <p>Nous collectons uniquement les données que vous nous transmettez volontairement via :</p>
+          <p>Nous collectons les données que vous nous transmettez volontairement via :</p>
           <ul>
             <li><strong>Le formulaire de contact :</strong> nom, adresse email, sujet et message</li>
             <li><strong>La prise de rendez-vous :</strong> nom et adresse email (via Calendly)</li>
@@ -60,6 +61,7 @@ export default function ConfidentialiteCharte() {
             <li><strong>L’outil d’audit GEO gratuit :</strong> l’adresse du site, le nom de l’entreprise, son métier et sa zone, que vous saisissez. Ces informations entrent dans les questions posées à un modèle d’OpenAI par notre prestataire de mesure (DataForSEO), et les réponses sont gardées 24 heures pour ne pas reposer la même question. Votre adresse email n’est collectée que si vous demandez la lecture de vos réponses et cochez la case de consentement</li>
             <li><strong>L’assistant du site :</strong> les questions posées dans la fenêtre « Une question ? » et, si vous demandez à être rappelé, votre prénom, votre adresse email, votre téléphone si vous le donnez et le fil de la conversation (voir la section <a href="#assistant">Assistant du site</a>)</li>
           </ul>
+          <p>Si vous êtes une entreprise, nous pouvons aussi relever vos coordonnées professionnelles publiques pour vous écrire (voir la section <a href="#prospection">Prospection auprès des professionnels</a>).</p>
           <p>Avec votre consentement, recueilli via le bandeau cookies, nous mesurons l’usage du site (pages visitées, clics, défilement) au moyen des outils Google Analytics 4 et Microsoft Clarity, afin d’améliorer le site. MKZ ne s’en sert pas pour faire de la publicité, mais Microsoft utilise aussi les données de Clarity pour ses propres besoins, publicité comprise (voir la section <a href="#partage-des-donnees">Partage des données</a>). Tant que vous n’avez pas accepté, ces outils ne sont pas chargés et aucune donnée de mesure n’est collectée (voir la section Cookies ci-dessous).</p>
 
           <h2 id="finalites-du-traitement">Finalités du traitement</h2>
@@ -70,15 +72,16 @@ export default function ConfidentialiteCharte() {
             <li>Vous envoyer le rapport d’audit que vous avez demandé via l’outil gratuit, et vous recontacter à son sujet</li>
             <li>Répondre aux questions posées à l’assistant du site, à partir des pages publiées, et vous rappeler si vous le demandez</li>
             <li>Assurer le suivi de la relation commerciale</li>
+            <li>Proposer nos services à des entreprises</li>
             <li>Mesurer l’usage du site afin de l’améliorer, si vous l’avez accepté dans le bandeau cookies</li>
             <li>Vous envoyer des informations liées à votre projet (uniquement si vous en avez fait la demande)</li>
           </ul>
 
           <h2 id="base-legale">Base légale</h2>
-          <p>Le traitement de vos données repose sur votre <strong>consentement</strong> (formulaire de contact, prise de rendez-vous, mesure d’audience via le bandeau cookies) et sur l’<strong>intérêt légitime</strong> de MKZ à répondre aux demandes commerciales.</p>
+          <p>Le traitement de vos données repose sur votre <strong>consentement</strong> (formulaire de contact, prise de rendez-vous, mesure d’audience via le bandeau cookies) et sur l’<strong>intérêt légitime</strong> de MKZ à répondre aux demandes commerciales et à faire connaître ses services aux entreprises.</p>
 
           <h2 id="duree-de-conservation">Durée de conservation</h2>
-          <p>Vos données sont conservées pendant une durée maximale de <strong>3 ans</strong> à compter de votre dernier contact avec MKZ. Au-delà, elles sont supprimées définitivement.</p>
+          <p>Vos données sont conservées pendant une durée maximale de <strong>3 ans</strong> à compter de votre dernier contact avec MKZ ou, pour la prospection, de leur collecte si vous ne nous avez pas répondu. Au-delà, elles sont supprimées définitivement.</p>
 
           <h2 id="partage-des-donnees">Partage des données</h2>
           <p>MKZ ne vend pas et ne loue pas vos données personnelles.</p>
@@ -110,6 +113,10 @@ export default function ConfidentialiteCharte() {
 
           <p>Les réponses de l’assistant sont rédigées par une intelligence artificielle et marquées comme telles. Claude, le modèle d’Anthropic, y inscrit un filigrane invisible qui suit le texte quand vous le copiez et ne contient aucune information sur vous (<a href="https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content" target="_blank" rel="noopener noreferrer">fonctionnement du marquage, en anglais</a>). La page les étiquette aussi pour les logiciels qui la lisent. Sur une réponse très courte, le filigrane peut ne pas être détectable. Pour toute question sur l’origine d’un texte attribué à l’assistant, écrivez à <a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a>.</p>
           <p>Si votre navigateur intègre un agent IA compatible (proposition de standard WebMCP), le site lui propose quelques outils : lire nos tarifs, chercher un guide, mesurer un site public, poser une question à l’assistant, remplir un formulaire. Aucun de ces outils n’envoie de message : l’envoi d’un formulaire attend votre clic. Une question posée à l’assistant par votre agent est traitée comme une question posée dans la fenêtre. L’éditeur de votre navigateur ou de votre agent applique, de son côté, sa propre politique de confidentialité.</p>
+
+          <h2 id="prospection">Prospection auprès des professionnels</h2>
+          <p>MKZ peut écrire à des entreprises pour leur proposer ses services. Nous utilisons alors le nom, l’adresse mail et le téléphone professionnels, relevés sur les sites internet et les fiches publiques des entreprises. Cet usage repose sur l’intérêt légitime de MKZ à faire connaître ses services. Ces données sont gardées trois ans au plus après leur collecte ou votre dernier message.</p>
+          <p>Vous pouvez refuser à tout moment, sans donner de raison, en répondant « non » au message reçu ou en écrivant à <a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a>. Votre adresse rejoint alors une liste de refus, gardée au moins trois ans, qui sert uniquement à ne plus vous écrire.</p>
 
           <h2 id="vos-droits">Vos droits</h2>
           <p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants :</p>

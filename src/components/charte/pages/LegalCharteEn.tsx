@@ -134,8 +134,9 @@ export function PrivacyCharteEn() {
           titre: "Data we collect",
           contenu: (
             <>
-              <p>Only what you send us yourself: your name, your email address, the subject and the content of your message through the contact form, plus your name and email address if you book a slot. The free SEO audit tool only asks for a public website address; your email is collected there solely if you request the full report and tick the consent box, together with the address of the site scanned. No account, no profiling, no data bought from third parties.</p>
+              <p>What you send us yourself: your name, your email address, the subject and the content of your message through the contact form, plus your name and email address if you book a slot. The free SEO audit tool only asks for a public website address; your email is collected there solely if you request the full report and tick the consent box, together with the address of the site scanned. No account, no profiling, no data bought from third parties.</p>
               <p>The site assistant (the &ldquo;A question?&rdquo; button, &ldquo;Une question ?&rdquo; on the French pages) receives the questions you type and, if you ask to be called back, your first name, your email address, your phone number if you give it and the conversation thread (see Site assistant below).</p>
+              <p>If you are a business, we may also note your public business contact details in order to write to you (<a href="#business-outreach">business outreach</a>).</p>
               <p>With your consent, given through the cookie banner, we also measure how the site is used (pages viewed, clicks, scrolling) with Google Analytics 4 and Microsoft Clarity, in order to improve it. Microsoft also uses Clarity data for its own purposes, advertising included (<a href="#who-else-sees-it">what Microsoft does with it</a>). Until you accept, these tools are not loaded and no usage data is collected (see the Cookies section below).</p>
             </>
           ),
@@ -143,17 +144,17 @@ export function PrivacyCharteEn() {
         {
           id: "why-we-process-it",
           titre: "Why we process it",
-          contenu: <p>To answer your enquiry, to send you the audit report you asked for and follow up about it, to answer the questions you put to the site assistant from the published pages, where relevant to prepare a proposal and, if you accept it in the cookie banner, to measure how the site is used. MKZ uses your data for nothing else: we do not advertise with it and we do not sell it.</p>,
+          contenu: <p>To answer your enquiry, to send you the audit report you asked for and follow up about it, to answer the questions you put to the site assistant from the published pages, where relevant to prepare a proposal, to offer our services to businesses and, if you accept it in the cookie banner, to measure how the site is used. MKZ uses your data for nothing else: we do not use it for online advertising and we do not sell it.</p>,
         },
         {
           id: "legal-basis",
           titre: "Legal basis",
-          contenu: <p>Your consent, given when you submit the contact form or when you accept audience measurement in the cookie banner (GDPR Article 6.1.a), and our legitimate interest in answering a business enquiry (Article 6.1.f).</p>,
+          contenu: <p>Your consent, given when you submit the contact form or when you accept audience measurement in the cookie banner (GDPR Article 6.1.a), and our legitimate interest in answering a business enquiry and in making our services known to businesses (Article 6.1.f).</p>,
         },
         {
           id: "how-long-we-keep-it",
           titre: "How long we keep it",
-          contenu: <p>Three years from our last contact, after which the data is deleted. If you ask us to delete it sooner, we do so on request.</p>,
+          contenu: <p>Three years from our last contact or, for business outreach, from the date we noted your details if you have not replied, after which the data is deleted. If you ask us to delete it sooner, we do so on request.</p>,
         },
         {
           id: "who-else-sees-it",
@@ -196,6 +197,16 @@ export function PrivacyCharteEn() {
               <p>The assistant&rsquo;s answers are written by an artificial intelligence and marked as such. Claude, Anthropic&rsquo;s model, weaves an invisible watermark into the text: it stays when you copy the text elsewhere and contains no information about you (
                 <a href="https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content" {...ext}>how the marking works</a>). The page also labels these answers for the software that reads it. On a very short answer, the watermark may not be detectable. For any question about the origin of a text attributed to the assistant, write to <a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a>.</p>
               <p>If your browser includes a compatible AI agent (proposed WebMCP standard), the site offers it a few tools: search our guides, check a public website, ask the assistant a question, fill in a form. None of these tools sends a message: submitting a form waits for your click. A question your agent asks the assistant is processed like a question typed in the window. The publisher of your browser or agent applies its own privacy policy on its side.</p>
+            </>
+          ),
+        },
+        {
+          id: "business-outreach",
+          titre: "Business outreach",
+          contenu: (
+            <>
+              <p>MKZ may write to businesses to offer its services. We then use the name, business email address and business phone number found on company websites and public listings. This relies on MKZ&rsquo;s legitimate interest in making its services known. These details are kept for three years at most after we noted them or after your last message.</p>
+              <p>You can refuse at any time, without giving a reason, by replying &ldquo;no&rdquo; to the message or by writing to <a href="mailto:contact@mkz-consulting.fr">contact@mkz-consulting.fr</a>. Your address then joins a refusal list, kept for at least three years, used only to avoid writing to you again.</p>
             </>
           ),
         },
