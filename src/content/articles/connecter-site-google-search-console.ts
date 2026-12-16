@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Google Search Console : connecter son site pas à pas",
   "metaDescription": "Ajoutez votre site à Google Search Console en 15 minutes : propriété, vérification, sitemap, indexation. Tutoriel illustré, zéro jargon, 100 % gratuit.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-16",
   "readingMinutes": 9,
   "excerpt": "Vous avez un site, mais aucune idée de ce que Google en fait ? **Google Search Console** vous montre gratuitement les recherches qui amènent vos clients. Ce tutoriel pas-à-pas, écrit pour les artisans, commerçants et TPE, vous connecte en 15 minutes, sans jargon et sans rien casser.",
   "tldr": [
@@ -456,7 +456,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Chez MKZ, nous configurons la Search Console pour chacun de nos clients, et nous vous apprenons à la lire. C'est votre site, ce sont vos données : vous devez pouvoir vérifier vous-même ce que votre [référencement](/referencement-seo/) produit. Une question sur votre cas ? [Écrivez-nous](/contact/) : on répond en français, sans jargon."
+      "text": "Chez MKZ, nous configurons la Search Console pour chacun de nos clients, et nous vous apprenons à la lire. C'est votre site, ce sont vos données : vous devez pouvoir vérifier vous-même ce que votre [référencement](/referencement-seo/) produit. Un prestataire s'en occupe ? Voyez comment [lui donner accès à votre Search Console](/conseils/tutoriels/donner-acces-search-console/) en restant propriétaire. Une question sur votre cas ? [Écrivez-nous](/contact/) : on répond en français, sans jargon."
     },
     {
       "type": "cta",

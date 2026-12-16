@@ -233,7 +233,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Regardez ensuite, dans **Apps & Integrations**, les applications qu'il a pu brancher. Puis faites le tour des autres accès de la mission : le [compte de l'hébergeur ou du nom de domaine](/conseils/tutoriels/ajouter-prestataire-ovh/), la [Search Console](/conseils/tutoriels/connecter-site-google-search-console/), la [fiche Google](/conseils/tutoriels/donner-acces-fiche-google/)."
+      "text": "Regardez ensuite, dans **Apps & Integrations**, les applications qu'il a pu brancher. Puis faites le tour des autres accès de la mission : le [compte de l'hébergeur ou du nom de domaine](/conseils/tutoriels/ajouter-prestataire-ovh/), la [Search Console](/conseils/tutoriels/donner-acces-search-console/), la [fiche Google](/conseils/tutoriels/donner-acces-fiche-google/)."
     },
     {
       "type": "h2",

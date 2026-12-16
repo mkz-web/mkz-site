@@ -10,7 +10,7 @@ const article: Article = {
   "metaTitle": "Ajouter un administrateur à sa fiche Google : le tutoriel",
   "metaDescription": "Donnez accès à votre fiche Google à un prestataire sans votre mot de passe : quel rôle choisir, le tutoriel écran par écran, et comment reprendre la main.",
   "datePublished": "2026-12-10",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-16",
   "readingMinutes": 7,
   "excerpt": "Votre prestataire vous demande l'accès à votre fiche Google ? Gardez votre mot de passe : Google sait l'**inviter comme administrateur**, avec son propre compte. Le bon rôle, le tutoriel écran par écran, et comment reprendre la main.",
   "tldr": [
@@ -225,7 +225,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Faites le même tour sur les autres accès de la mission de [référencement local](/conseils/seo/referencement-local/) : la [Search Console](/conseils/tutoriels/connecter-site-google-search-console/), l'administration du site, l'[hébergement](/conseils/tutoriels/ajouter-prestataire-ovh/)."
+      "text": "Faites le même tour sur les autres accès de la mission de [référencement local](/conseils/seo/referencement-local/) : la [Search Console](/conseils/tutoriels/donner-acces-search-console/), l'administration du site, l'[hébergement](/conseils/tutoriels/ajouter-prestataire-ovh/)."
     },
     {
       "type": "h2",
