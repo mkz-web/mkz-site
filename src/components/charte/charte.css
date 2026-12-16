@@ -13,7 +13,7 @@
    (probablement à l'hydratation de Next), là où swap donne 0 dans les mêmes conditions et sur
    le même serveur. Seule la page statique /empreinte-ia/ (hors Next) passe en optional, dans
    empreinte-ia/build/build.mjs. Risque restant, connu : polices retenues 1,5 s, swap décale
-   l'accueil de 0,31 ; le préchargement (Prechargements.tsx) gagne la course dans les mesures. */
+   l'accueil de 0,31. Réglé le 16/12/2026 par les polices de secours ci-dessous. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -30,6 +30,23 @@
   src: url("/fonts/montserrat-latin-var.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* Polices de secours calées (16/12/2026). Quand la police du site arrive après le premier affichage, le texte s'écrit
+   d'abord dans une police du système : celles-ci ont la même largeur que la vraie, graisse par graisse, donc rien ne
+   bouge au remplacement. Largeurs mesurées sur le texte de sept pages ; Arial sur ordinateur et iPhone, Roboto sur
+   Android. Changer de police ou de graisse oblige à remesurer. Largeurs de colonne en em, jamais en ch : ch suit la
+   police affichée, la colonne changerait de largeur avec elle. */
+@font-face { font-family: "Inter Secours"; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); size-adjust: 106.75%; ascent-override: 90.75%; descent-override: 22.59%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Secours"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 101.5%; ascent-override: 95.44%; descent-override: 23.76%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat Secours"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); size-adjust: 113%; ascent-override: 85.66%; descent-override: 22.21%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat Secours"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 107.3%; ascent-override: 90.21%; descent-override: 23.39%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat Secours"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 110%; ascent-override: 88.00%; descent-override: 22.82%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat Secours"; font-weight: 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 111.8%; ascent-override: 86.58%; descent-override: 22.45%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Secours Android"; font-weight: 400 500; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 107.4%; ascent-override: 90.20%; descent-override: 22.46%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Secours Android"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 106.8%; ascent-override: 90.71%; descent-override: 22.58%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat Secours Android"; font-weight: 500; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 113.8%; ascent-override: 85.06%; descent-override: 22.06%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat Secours Android"; font-weight: 600; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 114.2%; ascent-override: 84.76%; descent-override: 21.98%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat Secours Android"; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 116.5%; ascent-override: 83.09%; descent-override: 21.55%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 html:has(.charte) {
   --noir: #000000;
@@ -52,8 +69,8 @@ html:has(.charte) {
   --texte-sombre-doux: rgba(255, 255, 255, .8);
   --lien-sombre: #C9D3FF;
 
-  --f-titre: "Montserrat", "Helvetica Neue", Arial, sans-serif;
-  --f-texte: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-titre: "Montserrat", "Montserrat Secours", "Montserrat Secours Android", "Helvetica Neue", Arial, sans-serif;
+  --f-texte: "Inter", "Inter Secours", "Inter Secours Android", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --r-grand: 28px;
   --r-moyen: 22px;
@@ -382,7 +399,7 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte .chiffre:hover > .chiffre__ico { transform: translateY(-4px) rotate(-8deg); }
 .charte .chiffre dd { grid-area: num; margin: 16px 0 6px; font: 700 clamp(1.75rem, 1.4rem + .9vw, 2.3rem)/1 var(--f-titre); letter-spacing: -.03em; color: var(--nuit); white-space: nowrap; transition: color .25s; }
 .charte .chiffre:hover dd { color: var(--violet); }
-.charte .chiffre dt { grid-area: txt; max-width: 24ch; font-size: .875rem; line-height: 1.45; color: var(--texte-doux); }
+.charte .chiffre dt { grid-area: txt; max-width: 15.141em; font-size: .875rem; line-height: 1.45; color: var(--texte-doux); }
 .charte .chiffre__ico .chiffre__anneau { width: 24px; height: 24px; transform: rotate(-90deg); }
 .charte .chiffre__anneau circle { fill: none; stroke: rgba(112, 83, 152, .16); stroke-width: 4.5; }
 .charte .chiffre__anneau .chiffre__anneau-plein { stroke: url(#g-anneau); stroke-linecap: round; stroke-dasharray: calc(119.38 * var(--p)) 119.38; }
@@ -593,7 +610,7 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte .pied a:hover { color: #fff; }
 .charte .pied .bouton--plein:hover { background-image: none; background-color: #E6D9F5; color: var(--nuit); transform: none; box-shadow: none; }
 .charte .pied__haut { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
-.charte .pied__phrase { max-width: 18ch; margin: 0; font: 700 clamp(1.5rem, 1.15rem + 1.2vw, 2.2rem)/1.1 var(--f-titre); letter-spacing: -.025em; color: #fff; }
+.charte .pied__phrase { max-width: 12.2186em; margin: 0; font: 700 clamp(1.5rem, 1.15rem + 1.2vw, 2.2rem)/1.1 var(--f-titre); letter-spacing: -.025em; color: #fff; }
 .charte .pied__appel { text-align: right; }
 .charte .pied__appel p { margin: 10px 0 0; }
 .charte .pied__appel strong a { color: #fff; }
