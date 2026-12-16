@@ -126,9 +126,9 @@ const article: Article = {
       "type": "screenshot",
       "caption": "L'accueil de la Search Console et son bouton « Ajouter un site Web »",
       "alt": "Page d'accueil de search.google.com/search-console affichant le bouton Ajouter un site Web",
-      "src": "/images/conseils/gsc-accueil-ajouter-un-site.webp",
-      "width": 997,
-      "height": 445
+      "src": "/images/conseils/gsc-accueil-ajouter-un-site-2026-12.webp",
+      "width": 1440,
+      "height": 583
     },
     {
       "type": "h3",
@@ -241,11 +241,11 @@ const article: Article = {
     },
     {
       "type": "screenshot",
-      "caption": "L'écran des méthodes de vérification, avec la balise HTML dépliée",
-      "alt": "Fenêtre de vérification de la propriété dans Google Search Console montrant la méthode balise HTML avec son code à copier",
-      "src": "/images/conseils/gsc-balise-html.webp",
-      "width": 700,
-      "height": 557
+      "caption": "La méthode « Balise HTML » dépliée : la ligne à copier, puis le bouton Valider (votre code s'affiche à la place de VOTRE_CODE)",
+      "alt": "Encadré Balise HTML de Google Search Console, avec la ligne de code à copier et le bouton Valider",
+      "src": "/images/conseils/gsc-balise-html-2026-12.webp",
+      "width": 1402,
+      "height": 840
     },
     {
       "type": "h3",
@@ -319,9 +319,9 @@ const article: Article = {
       "type": "screenshot",
       "caption": "Le sitemap envoyé, avec le statut « Opération effectuée »",
       "alt": "Rapport Sitemaps de Google Search Console listant sitemap.xml avec le statut vert Opération effectuée",
-      "src": "/images/conseils/gsc-sitemap-envoye.webp",
-      "width": 817,
-      "height": 325
+      "src": "/images/conseils/gsc-sitemap-envoye-2026-12.webp",
+      "width": 1440,
+      "height": 567
     },
     {
       "type": "callout",
@@ -420,7 +420,8 @@ const article: Article = {
       "alt": "Rapport Performances de Google Search Console affichant les tuiles clics, impressions, CTR moyen et position moyenne au-dessus des courbes",
       "src": "/images/conseils/gsc-rapport-performances.webp",
       "width": 1219,
-      "height": 719
+      "height": 719,
+      "maxWidth": 610
     },
     {
       "type": "callout",
