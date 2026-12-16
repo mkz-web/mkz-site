@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Banc des outils WebMCP, dans un vrai Chrome, sur le site construit (out/).
+// Banc des outils WebMCP, dans un vrai Chrome, sur le site construit (out/) AVEC l'assistant (MKZ_ASSISTANT=1).
 // Lancement : node scripts/tester-webmcp.mjs [--out <dossier>] [--verbeux]
 // Runtime : Node >= 22 (WebSocket et fetch natifs) et Chrome >= 156 installé. Dépendances : aucune.
 // Outil de développement, hors du workflow de mise en production (il lui faut Chrome).
@@ -54,7 +54,7 @@ const serveur = http.createServer((q, r) => {
       recu.chat.push({ langue: url.searchParams.get("langue") || "fr", corps });
       if (!(Number(corps.duree) >= 3000)) return json({ ok: false }, 422);
       if (simuler.chat === "debit") return json({ ok: false, indisponible: true }, 429);
-      return json({ ok: true, reponse: simuler.chat === "long" ? LONG : "Réponse simulée.", sources: [{ titre: "Tarifs", url: "/tarifs" }], marquage: { genereParIa: true } });
+      return json({ ok: true, reponse: simuler.chat === "long" ? LONG : "Réponse simulée à : " + corps.messages.at(-1).content, sources: [{ titre: "Tarifs", url: "/tarifs" }], marquage: { genereParIa: true } });
     });
     return;
   }
@@ -142,7 +142,7 @@ try {
     "/contact/": [...FR, "mesurer_site_seo", "preparer_message_contact"],
     "/tarifs/": [...FR, "mesurer_site_seo"],
     "/conseils/seo/backlink/": [...FR, "mesurer_site_seo"],
-    "/empreinte-ia/": ["estimer_empreinte_ia"],
+    "/empreinte-ia/": ["demander_assistant", "estimer_empreinte_ia"],
     "/en/": [...EN, "prepare_seo_audit"],
     "/en/seo-audit/": [...EN, "prepare_seo_audit"],
     "/en/tools/": [...EN, "prepare_seo_audit"],
@@ -165,7 +165,8 @@ try {
     ].filter(Boolean);
     verifier(`${o.nom} : nom, description et paramètres dans les budgets`, trop.length === 0, trop.join(", "));
     if (VERBEUX) console.log(JSON.stringify(o));
-    if (!/^prepar/.test(o.nom)) verifier(`${o.nom} : déclaré en lecture seule`, o.annotations?.readOnlyHint === true, JSON.stringify(o.annotations));
+    // L'assistant est un formulaire annoté : l'API déclarative n'a pas de marque « lecture seule ».
+    if (!/^prepar|assistant$/.test(o.nom)) verifier(`${o.nom} : déclaré en lecture seule`, o.annotations?.readOnlyHint === true, JSON.stringify(o.annotations));
   }
   for (const nom of ["mesurer_site_seo", "check_site_seo"]) verifier(`${nom} : contenu d'un tiers signalé`, vus.get(nom)?.annotations?.untrustedContentHint === true);
 
@@ -213,13 +214,32 @@ try {
 
   await n.aller("/tarifs/");
   const reponse = await executer(n, "demander_assistant", { question: "Que faites-vous ?" });
-  verifier("demander_assistant, posé dès l'arrivée : accepté, présenté comme une réponse d'IA, avec sa source", /rédigée par une IA/.test(reponse) && /Réponse simulée/.test(reponse) && reponse.includes("https://mkz-consulting.fr/tarifs/"), reponse);
+  verifier("demander_assistant, posé dès l'arrivée : accepté, présenté comme une réponse d'IA, avec sa source", /rédigée par une IA/.test(reponse) && /Réponse simulée/.test(reponse) && reponse.includes(BASE + "/tarifs/"), reponse);
+  const fenetre = () => n.evaluer(`const p = document.getElementById("assistant-panneau"); const c = document.getElementById("assistant-question"); await new Promise((ok) => setTimeout(ok, 100)); return { ouverte: !p.hidden, visiteur: [...p.querySelectorAll(".assistant-msg-visiteur")].map((m) => m.textContent.trim()), dernier: [...p.querySelectorAll(".assistant-msg")].pop().textContent, etiquetee: !!p.querySelector('[data-ai-generated="true"]'), champ: c.value, focus: document.activeElement === c }`);
+  const vue = await fenetre();
+  verifier("demander_assistant : la personne voit la question et la réponse, étiquetée comme écrite par une IA", vue.ouverte && vue.visiteur.join() === "Que faites-vous ?" && /Réponse simulée/.test(vue.dernier) && vue.etiquetee, JSON.stringify(vue));
+  verifier("demander_assistant : champ vidé après la réponse, curseur non pris", vue.champ === "" && !vue.focus, JSON.stringify(vue));
+  recu.chat.length = 0;
+  const deux = await n.evaluer(`${OUTILS} const o = liste.find((t) => t.name === "demander_assistant"); const partie = new Promise((ok) => document.querySelector(".assistant-saisie").addEventListener("submit", ok, { once: true })); c.executeTool(o, { question: "Première" }).catch(() => {}); await partie; return await Promise.race([c.executeTool(o, { question: "Seconde" }), new Promise((ok) => setTimeout(ok, 9000, "SANS RÉPONSE"))])`);
+  // Un formulaire n'a qu'un appel à la fois : Chrome abandonne le premier sans le dire, la page doit servir le second.
+  verifier("demander_assistant, deux appels à la fois : posées l'une après l'autre, la dernière reçoit sa réponse", recu.chat.length === 2 && recu.chat[1].corps.messages.at(-1).content === "Seconde" && /Réponse simulée à : Seconde/.test(deux), recu.chat.length + deux);
+  verifier("demander_assistant, question vide : dit quoi donner, rien envoyé", /Question manquante/.test(await executer(n, "demander_assistant", { question: "  " })) && recu.chat.length === 2);
   simuler.chat = "long";
   const longue = await executer(n, "demander_assistant", { question: "Détaillez" });
   verifier("demander_assistant, longue réponse : bornée, sources gardées", longue.length <= BUDGET.sortie && longue.includes("/tarifs/"), longue.length);
   simuler.chat = "debit";
-  verifier("demander_assistant, plafond atteint : message utile", /Trop de demandes/.test(await executer(n, "demander_assistant", { question: "Encore ?" })));
+  const plafond = await executer(n, "demander_assistant", { question: "Encore ?" });
+  verifier("demander_assistant, plafond atteint : message utile, sans se dire écrit par une IA", /disponible/.test(plafond) && /07 69 09 39 09/.test(plafond) && !/rédigée par une IA/.test(plafond), plafond);
   simuler.chat = "ok";
+  // Le même champ pour un visiteur, au clavier : envoi par Entrée, page inchangée, champ vidé, curseur gardé.
+  await n.aller("/tarifs/");
+  recu.chat.length = 0;
+  await n.evaluer(`document.querySelector(".assistant-lanceur").click(); document.getElementById("assistant-question").focus(); return 1`);
+  await n.cdp("Input.insertText", { text: "Question au clavier" });
+  for (const type of ["keyDown", "keyUp"]) await n.cdp("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: type === "keyDown" ? "\r" : undefined });
+  await attendre(4000);
+  const clavier = await fenetre();
+  verifier("visiteur au clavier : question posée une fois, réponse affichée, champ vidé et curseur gardé", recu.chat.length === 1 && clavier.visiteur.join() === "Question au clavier" && /Réponse simulée/.test(clavier.dernier) && clavier.champ === "" && clavier.focus && (await n.evaluer("return location.pathname + location.search")) === "/tarifs/", JSON.stringify(clavier));
 
   await n.aller("/en/contact/");
   recu.chat.length = 0;

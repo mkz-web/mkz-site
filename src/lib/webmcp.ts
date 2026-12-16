@@ -1,20 +1,18 @@
 // WebMCP, API impérative : les outils que le site propose aux agents IA du navigateur. Module
 // chargé à la demande par src/components/WebMcp.tsx, seulement si le navigateur connaît WebMCP.
 //
-// Quatre outils en français, trois en anglais (les pages anglaises ne publient pas de grille).
+// Trois outils en français, deux en anglais (les pages anglaises ne publient pas de grille).
 // Tous en lecture seule : aucun n'envoie de message, aucun ne change le site.
 // Ce que font les outils vit dans src/lib/outils-agents.ts, partagé avec le serveur MCP
-// (functions/mcp/) ; seul l'assistant est propre au navigateur (il coûte un appel de modèle).
+// (functions/mcp/). L'assistant, propre au navigateur, est un formulaire annoté : sa déclaration
+// vit dans assistant/*.config.json (« outil ») et son code dans assistant/assistant-fenetre.js.
 // Budgets conseillés par Chrome : nom 30 caractères, description 500, paramètre 150, sortie 1 500.
 // Contrôle : scripts/tester-webmcp.mjs.
 
 import type { ModelContext, OutilWebMcp } from "@/types/webmcp";
 import { gaEvent } from "@/lib/ga";
 import type { Locale } from "@/lib/i18n";
-import { SITE, SORTIE_MAX, TEXTES, borner, chercherGuide, lireTexte, mesurerSite, voirTarifs, type AccesSite, type Reponse } from "@/lib/outils-agents";
-
-// La route de l'assistant refuse une question posée moins de 3 s après l'arrivée sur la page.
-const DELAI_ASSISTANT_MS = 3200;
+import { chercherGuide, mesurerSite, voirTarifs, type AccesSite, type Reponse } from "@/lib/outils-agents";
 
 const acces = (signal?: AbortSignal): AccesSite => ({
   async lire(chemin) {
@@ -38,45 +36,6 @@ const acces = (signal?: AbortSignal): AccesSite => ({
 });
 
 const enTexte = async (reponse: Promise<Reponse>) => (await reponse).texte;
-
-// ── Assistant ───────────────────────────────────────────────────────────────
-
-async function demanderAssistant(locale: Locale, entree: Record<string, unknown>, signal?: AbortSignal): Promise<string> {
-  const t = TEXTES[locale];
-  const question = lireTexte(entree.question, 600);
-  if (!question) return t.questionVide;
-  try {
-    const reste = DELAI_ASSISTANT_MS - performance.now();
-    if (reste > 0) await new Promise((ok) => setTimeout(ok, reste));
-    signal?.throwIfAborted();
-    const r = await fetch(locale === "en" ? "/api/chat?langue=en" : "/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        messages: [{ role: "user", content: question }],
-        page: window.location.pathname,
-        duree: String(Math.round(performance.now())),
-      }),
-      signal,
-    });
-    if (r.status === 429) return t.debit;
-    const j = (await r.json()) as {
-      ok?: boolean;
-      filtre?: string;
-      reponse?: string;
-      sources?: { titre: string; url: string }[];
-    };
-    if (!r.ok || !j.ok || !j.reponse) return t.indisponible;
-    const sources = (j.sources ?? []).slice(0, 3).map((s) => `- ${s.titre} : ${SITE}${s.url.replace(/\/?$/, "/")}`);
-    const pied = sources.length ? "\n" + [t.sources, ...sources].join("\n") : "";
-    // Une réponse de repli (« filtre ») est un texte fixe du site, pas un texte de l'IA.
-    const tete = j.filtre ? "" : t.ia + "\n";
-    return tete + borner(j.reponse, SORTIE_MAX - tete.length - pied.length) + pied;
-  } catch (e) {
-    if (signal?.aborted) throw e;
-    return t.indisponible;
-  }
-}
 
 /** Écartés quand la page porte le formulaire du scan (voir src/components/WebMcp.tsx). */
 export const OUTILS_SCAN = ["mesurer_site_seo", "check_site_seo"];
@@ -104,13 +63,6 @@ export function outils(locale: Locale): OutilWebMcp[] {
         annotations: { ...LECTURE, untrustedContentHint: true },
         execute: (e, o) => enTexte(mesurerSite(acces(o?.signal), "en", e.address)),
       },
-      {
-        name: "ask_assistant",
-        description: "Asks the site's AI assistant a general question about MKZ, its services and its method. The answer is written from the published pages, with its sources.",
-        inputSchema: { type: "object", properties: { question: texte("General question in one or two sentences, free of personal data") }, required: ["question"] },
-        annotations: LECTURE,
-        execute: (e, o) => demanderAssistant("en", e, o?.signal),
-      },
     ];
   }
   return [
@@ -134,13 +86,6 @@ export function outils(locale: Locale): OutilWebMcp[] {
       inputSchema: { type: "object", properties: { adresse: texte("Adresse du site public, par exemple exemple.fr") }, required: ["adresse"] },
       annotations: { ...LECTURE, untrustedContentHint: true },
       execute: (e, o) => enTexte(mesurerSite(acces(o?.signal), "fr", e.adresse)),
-    },
-    {
-      name: "demander_assistant",
-      description: "Pose une question générale sur MKZ, ses prestations et sa méthode à l'assistant IA du site. La réponse est rédigée à partir des pages publiées, avec ses sources.",
-      inputSchema: { type: "object", properties: { question: texte("Question générale en une ou deux phrases, sans donnée personnelle") }, required: ["question"] },
-      annotations: LECTURE,
-      execute: (e, o) => demanderAssistant("fr", e, o?.signal),
     },
   ];
 }

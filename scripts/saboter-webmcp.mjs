@@ -22,6 +22,7 @@ const js = (ancre, neuf) => () => {
   touches.forEach((f) => fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(ancre, neuf)));
   return touches;
 };
+const fenetre = (ancre, neuf) => html("assistant/fenetre.js", ancre, neuf);
 const html = (page, ancre, neuf) => () => {
   const f = path.join(COPIE, page);
   const t = fs.readFileSync(f, "utf8");
@@ -40,8 +41,15 @@ const SABOTAGES = [
   ["la grille de prix n'est plus lue", js(/\.hasOfferCatalog/, ".hasOfferCatalogue"), "offres publiées"],
   ["la sortie n'est plus bornée", js(/Tarifs publics de MKZ(?=[\s\S]*)/, "Tarifs publics de MKZ " + "x".repeat(1200)), "dans le budget"],
   ["le scan a deux portes sur la page du formulaire", js(/\["mesurer_site_seo","check_site_seo"\]/, '["aucun"]'), "outils attendus"],
-  ["la question part avant le délai de la route", js(/3200-performance\.now\(\)/, "0"), "posé dès l'arrivée"],
-  ["l'assistant anglais lit l'index français", js(/\/api\/chat\?langue=en/, "/api/chat"), "index anglais"],
+  ["la question part avant le délai de la route", fenetre(/cfg\.delai - \(Date\.now\(\) - t0\)/, "0"), "posé dès l'arrivée"],
+  ["la réponse de l'assistant n'est pas rendue à l'agent", fenetre(/pourAgent = texteAgent\(res\.j\);/, ""), "posé dès l'arrivée"],
+  ["la fenêtre reste fermée quand l'agent pose une question", fenetre(/if \(panneau\.hidden\) ouvrir\(true\);/, ""), "la personne voit la question"],
+  ["la question de l'agent reste dans le champ", fenetre(/if \(champ\.value === posee\)/, "if (false)"), "champ vidé après la réponse"],
+  ["deux questions à la fois : la seconde est perdue", fenetre(/\(enCours \? derniere : Promise\.resolve\(\)\)/, "Promise.resolve()"), "deux appels à la fois"],
+  ["la seconde question reçoit la réponse de la première", fenetre(/suivie === pourAgents \? texte : reponsePourAgent\(\)/, "texte"), "deux appels à la fois"],
+  ["la réponse longue n'est plus bornée", fenetre(/if \(corps\.length > max\)/, "if (false)"), "longue réponse"],
+  ["un refus se présente comme une réponse d'IA", fenetre(/pourAgent = echec\.textContent;/, "pourAgent = T.agentIa + echec.textContent;"), "plafond atteint"],
+  ["l'assistant anglais lit l'index français", html("en/contact/index.html", /\/api\/chat\?langue=en/, "/api/chat"), "index anglais"],
   ["le simulateur n'a plus son outil", html("empreinte-ia/index.html", /estimer_empreinte_ia/, "outil_inconnu"), "/empreinte-ia/ : outils attendus"],
   ["le module est chargé sans WebMCP", html("index.html", /<\/body>/, () => `<script src="${moduleOutils()}"></script></body>`), "module des outils non chargé"],
 ];

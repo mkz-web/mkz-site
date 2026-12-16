@@ -37,6 +37,9 @@
       envoiEnCours: "Envoi en cours…", envoiImpossible: "envoi impossible",
       merci: function (p) { return "Merci, votre demande est envoyée. " + (p || "Nous") + " vous recontacte."; },
       echec: function (m) { return "L'envoi a échoué (" + m + "). Réessayez, ou utilisez le contact direct."; },
+      agentIa: "Réponse rédigée par une IA à partir des pages du site" + NB + ":",
+      agentVide: "Question manquante" + NB + ": écrivez la question à poser, en une ou deux phrases.",
+      agentOccupe: "Une réponse est déjà en cours d'écriture" + NB + ": attendez-la, puis reposez la question.",
       rappelSujet: "Demande de rappel depuis l'assistant du site",
       consentement: "J'accepte d'être recontacté au sujet de ma demande."
     },
@@ -62,6 +65,9 @@
       envoiEnCours: "Sending…", envoiImpossible: "sending failed",
       merci: function (p) { return "Thank you, your request has been sent. " + (p || "We") + " will get back to you."; },
       echec: function (m) { return "Sending failed (" + m + "). Please try again, or use the direct contact."; },
+      agentIa: "Answer written by an AI from the pages of this site:",
+      agentVide: "Missing question: write the question to ask, in one or two sentences.",
+      agentOccupe: "An answer is already being written: wait for it, then ask again.",
       rappelSujet: "Call-back request from the site assistant",
       consentement: "I agree to be contacted about my request."
     }
@@ -94,6 +100,10 @@
     // seul, la bulle WhatsApp du site étant juste à côté ; WhatsApp et téléphone restent proposés quand une réponse
     // n'arrive pas (contactsDirects).
     actions: lire("actions", "rappel,whatsapp,telephone").split(",").map(function (s) { return s.trim(); }),
+    // Outil WebMCP (API déclarative) : le champ de question est aussi un outil pour les agents IA du navigateur.
+    outilNom: lire("outil-nom", ""),
+    outilDescription: lire("outil-description", ""),
+    outilQuestion: lire("outil-question", ""),
     mentionLienMots: lire("mention-lien-mots", ""),
     mentionLienHref: lire("mention-lien-href", ""),
     suggestions: []
@@ -102,6 +112,7 @@
 
   var historique = []; // { role: "user" | "assistant", content }
   var enCours = false;
+  var derniere = Promise.resolve(); // la réponse en cours, qu'un agent attend avant de poser sa question
   var reponses = 0;
   var rappelPropose = false;
 
@@ -150,7 +161,12 @@
   if (!cfg.suggestions.length) suggestions.hidden = true;
   var champ = el("textarea", { id: "assistant-question", "class": "assistant-champ", rows: "1", maxlength: String(cfg.questionMax), placeholder: T.placeholder, autocomplete: "off" });
   var bouton = el("button", { type: "submit", "class": "assistant-envoyer", "aria-label": T.envoyerQuestion, html: ICONES.envoyer });
-  var saisie = el("form", { "class": "assistant-saisie" }, [el("label", { "for": "assistant-question", "class": "assistant-sr", texte: T.votreQuestion }), champ, bouton]);
+  // Outil WebMCP : l'agent pose sa question dans cette fenêtre, la personne voit la question et la réponse. Envoi sans
+  // clic (toolautosubmit) parce que c'est une lecture : rien n'est commandé ni transmis à quelqu'un. method="dialog" : un
+  // script en panne n'enverrait jamais la question dans l'adresse. Attributs sans effet ailleurs que chez les agents.
+  var outil = cfg.outilNom && cfg.outilDescription ? { toolname: cfg.outilNom, tooldescription: cfg.outilDescription, toolautosubmit: true, method: "dialog" } : null;
+  if (outil) { champ.setAttribute("name", "question"); champ.setAttribute("toolparamdescription", cfg.outilQuestion); }
+  var saisie = el("form", Object.assign({ "class": "assistant-saisie" }, outil), [el("label", { "for": "assistant-question", "class": "assistant-sr", texte: T.votreQuestion }), champ, bouton]);
   var boutonRappel = cfg.rappelApi && cfg.actions.indexOf("rappel") > -1 ? el("button", { type: "button", "class": "assistant-action", texte: T.rappele(cfg.prenom) }) : null;
   var lienWa = cfg.whatsapp && cfg.actions.indexOf("whatsapp") > -1 ? el("a", { "class": "assistant-action", href: cfg.whatsapp, target: "_blank", rel: "noopener", texte: "WhatsApp" }) : null;
   var lienTel = cfg.telephone && cfg.telephoneBrut && cfg.actions.indexOf("telephone") > -1 ? el("a", { "class": "assistant-action", href: "tel:" + cfg.telephoneBrut, texte: cfg.telephone }) : null;
@@ -175,13 +191,14 @@
   if (cfg.suggestions.length) fil.appendChild(suggestions);
 
   // ---------- Ouverture et fermeture
-  function ouvrir() {
+  function ouvrir(parAgent) {
     panneau.hidden = false;
     lanceur.setAttribute("aria-expanded", "true");
     document.documentElement.classList.add("assistant-ouvert");
     // Avant la première question, le fil s'ouvre en haut : l'accueil se lit depuis sa première ligne.
     if (fil.querySelector(".assistant-msg-visiteur")) defilerEnBas();
     else fil.scrollTop = 0;
+    if (parAgent) return;
     champ.focus({ preventScroll: true });
     signaler("assistant_ouverture");
   }
@@ -256,19 +273,22 @@
   }
 
   // ---------- Questions
-  function envoyer(question) {
+  // Rend une promesse tenue avec la réponse en texte, pour l'agent qui a posé la question ; les autres appels l'ignorent.
+  function envoyer(question, parAgent) {
     question = String(question || "").trim().slice(0, cfg.questionMax);
-    if (!question || enCours) return;
+    if (!question) return Promise.resolve(T.agentVide);
+    if (enCours) return Promise.resolve(T.agentOccupe);
+    var pourAgent = "";
     message("visiteur", [el("p", { texte: question })]);
     historique.push({ role: "user", content: question });
     suggestions.hidden = true;
-    champ.value = "";
-    ajusterChamp();
+    // Vider le champ pendant l'appel d'un agent l'annulerait (AbortError) : pour lui, c'est fait après la réponse.
+    if (!parAgent) { champ.value = ""; ajusterChamp(); }
     enCours = true;
     bouton.disabled = true;
     var attente = message("assistant", [el("p", { texte: T.recherche }), el("span", { "class": "assistant-points", "aria-hidden": "true" })], "assistant-attente");
-    signaler("assistant_question");
-    new Promise(function (ok) { setTimeout(ok, Math.max(0, cfg.delai - (Date.now() - t0))); })
+    if (!parAgent) signaler("assistant_question");
+    derniere = new Promise(function (ok) { setTimeout(ok, Math.max(0, cfg.delai - (Date.now() - t0))); })
       .then(function () {
         return fetch(cfg.api, {
           method: "POST",
@@ -287,24 +307,45 @@
             recue.setAttribute("data-ai-generated", "true");
             recue.setAttribute("data-digital-source-type", res.j.marquage.typeSource || "");
           }
+          pourAgent = texteAgent(res.j);
           reponses++;
           if (reponses === 2) proposerRappel();
           return;
         }
         historique.pop();
-        if (res.j && res.j.indisponible) message("assistant", [contactsDirects(T.indisponible)], "assistant-erreur");
-        else message("assistant", [contactsDirects(T.erreur(res.statut, res.j))], "assistant-erreur");
+        var echec = contactsDirects(res.j && res.j.indisponible ? T.indisponible : T.erreur(res.statut, res.j));
+        pourAgent = echec.textContent;
+        message("assistant", [echec], "assistant-erreur");
       })
       .catch(function () {
         if (attente.parentNode) fil.removeChild(attente);
         historique.pop();
-        message("assistant", [contactsDirects(T.connexion)], "assistant-erreur");
+        var panne = contactsDirects(T.connexion);
+        pourAgent = panne.textContent;
+        message("assistant", [panne], "assistant-erreur");
       })
       .then(function () {
         enCours = false;
         bouton.disabled = false;
-        if (!panneau.hidden) champ.focus({ preventScroll: true });
+        if (!panneau.hidden && !parAgent) champ.focus({ preventScroll: true });
+        return pourAgent;
       });
+    return derniere;
+  }
+  // Réponse pour l'agent : annoncée comme rédigée par une IA quand elle l'est, 1 500 caractères au plus (budget de Chrome),
+  // coupée à une phrase entière, sources toujours gardées.
+  function texteAgent(j) {
+    var tete = j.marquage && j.marquage.genereParIa ? T.agentIa + "\n" : "";
+    var liste = (j.sources || []).slice(0, 3).map(function (s) { return "- " + s.titre + " : " + location.origin + lien(s.url); });
+    var pied = liste.length ? "\n" + [T.sources].concat(liste).join("\n") : "";
+    var max = 1500 - tete.length - pied.length;
+    var corps = j.reponse;
+    if (corps.length > max) {
+      corps = corps.slice(0, max - 1);
+      var fin = Math.max(corps.lastIndexOf("\n"), corps.lastIndexOf(". ") + 1);
+      corps = corps.slice(0, fin > max / 2 ? fin : corps.lastIndexOf(" ")).trim() + "…";
+    }
+    return tete + corps + pied;
   }
   // Hauteur en border-box : scrollHeight ne compte pas les bordures ; sans elles, une barre de défilement apparaît
   // dans un champ d'une ligne (mesuré à 375 px : scrollHeight 48 pour une zone utile de 47).
@@ -316,7 +357,27 @@
   champ.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); envoyer(champ.value); }
   });
-  saisie.addEventListener("submit", function (e) { e.preventDefault(); envoyer(champ.value); });
+  // Deux questions d'agent posées ensemble : Chrome n'a qu'un appel par formulaire et remet au SECOND la première réponse
+  // venue (mesuré sur Chrome le 16/12/2026). Chaque réponse attend donc la plus récente, et c'est elle qui part.
+  var pourAgents = Promise.resolve("");
+  function reponsePourAgent() {
+    var suivie = pourAgents;
+    return suivie.then(function (texte) { return suivie === pourAgents ? texte : reponsePourAgent(); });
+  }
+  saisie.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!e.agentInvoked || typeof e.respondWith !== "function") { envoyer(champ.value); return; }
+    if (panneau.hidden) ouvrir(true);
+    // Même événement que les autres outils du site, et comme eux seulement si la mesure d'audience est acceptée.
+    if (typeof window.mkzTrack === "function") window.mkzTrack("webmcp_outil", { outil: cfg.outilNom });
+    else if (typeof window.gtag === "function") window.gtag("event", "webmcp_outil", { outil: cfg.outilNom });
+    var posee = champ.value;
+    pourAgents = (enCours ? derniere : Promise.resolve()).then(function () { return envoyer(posee, true); }).then(function (texte) {
+      setTimeout(function () { if (champ.value === posee) { champ.value = ""; ajusterChamp(); } }, 0);
+      return texte;
+    });
+    e.respondWith(reponsePourAgent());
+  });
 
   // ---------- Demande de rappel : le point d'entrée des formulaires du site, avec le fil de la conversation en message.
   // Corps envoyé : { kind: "contact", prenom, nom, email, telephone, consent, website, message, page, url, referrer, duree } ;

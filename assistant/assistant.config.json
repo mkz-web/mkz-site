@@ -85,6 +85,11 @@
     "rappelSujet": "Demande de rappel depuis l'assistant du site",
     "consentement": "J’accepte que MKZ me recontacte au sujet de ma demande.",
     "donneesPersonnelles": "/politique-confidentialite/#assistant",
+    "outil": {
+      "nom": "demander_assistant",
+      "description": "Pose une question générale sur MKZ, ses prestations et sa méthode à l'assistant IA du site. La réponse est rédigée à partir des pages publiées, avec ses sources, et s'affiche aussi dans la fenêtre de l'assistant.",
+      "question": "Question générale en une ou deux phrases, sans donnée personnelle"
+    },
     "barreFinale": true
   }
 }

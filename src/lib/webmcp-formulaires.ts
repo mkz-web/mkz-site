@@ -4,6 +4,7 @@
 // connaît pas WebMCP.
 //
 // Règle (12/12/2026) : jamais de `toolautosubmit`. L'agent remplit, le visiteur relit et clique.
+// Seule exception, la question à l'assistant (assistant/assistant-fenetre.js) : une lecture.
 // D'où des noms en « preparer_ » : l'outil prépare, il n'envoie pas.
 // Budgets conseillés par Chrome : nom 30 caractères, description 500, paramètre 150 ; vérifiés
 // par scripts/tester-webmcp.mjs.

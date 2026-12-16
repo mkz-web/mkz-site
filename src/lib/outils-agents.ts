@@ -37,7 +37,6 @@ export const TEXTES = {
   fr: {
     adresseVide: "Adresse manquante : donnez l'adresse d'un site public, par exemple exemple.fr.",
     sujetVide: "Sujet manquant : donnez un ou plusieurs mots, par exemple « fiche Google ».",
-    questionVide: "Question manquante : écrivez la question à poser, en une ou deux phrases.",
     cible: "Adresse refusée : il faut l'adresse d'un site public, par exemple exemple.fr.",
     injoignable: "Le site ne répond pas en HTTPS : aucune mesure possible.",
     debit: "Trop de demandes pour le moment : réessayez dans une minute, ou ouvrez la page " + SITE + "/outils/.",
@@ -50,13 +49,10 @@ export const TEXTES = {
     a: " à ",
     par: " par ",
     gratuit: "gratuit",
-    ia: "Réponse rédigée par une IA à partir des pages du site :",
-    sources: "Sources :",
   },
   en: {
     adresseVide: "Missing address: give the address of a public website, for example example.com.",
     sujetVide: "Missing topic: give one or more words, for example \"hreflang\".",
-    questionVide: "Missing question: write the question to ask, in one or two sentences.",
     cible: "Address refused: it must be a public website, for example example.com.",
     injoignable: "The site does not answer over HTTPS: nothing could be measured.",
     debit: "Too many requests right now: try again in a minute, or open " + SITE + "/en/tools/.",
@@ -69,8 +65,6 @@ export const TEXTES = {
     a: " to ",
     par: " per ",
     gratuit: "free",
-    ia: "Answer written by an AI from the pages of this site:",
-    sources: "Sources:",
   },
 } as const;
 

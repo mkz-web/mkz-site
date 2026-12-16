@@ -420,6 +420,9 @@ export function baliseFenetre(configBrute, src, surcharge) {
   if (Array.isArray(f.actions)) a["data-actions"] = f.actions.join(",");
   // Lien posé sur des mots de la mention : { mots, href } ; les mots doivent figurer dans la mention.
   if (f.mentionLien && f.mentionLien.mots && f.mentionLien.href && String(f.mention || "").includes(f.mentionLien.mots)) { a["data-mention-lien-mots"] = f.mentionLien.mots; a["data-mention-lien-href"] = f.mentionLien.href; }
+  // Outil WebMCP du champ de question : { nom, description, question }, lu par les agents IA du navigateur. Sans lui, le
+  // champ reste un formulaire que PageSpeed signale « sans annotations » (note agentique à 5 sur 5 au lieu de 6 sur 6).
+  if (f.outil && f.outil.nom && f.outil.description && f.outil.question) { a["data-outil-nom"] = f.outil.nom; a["data-outil-description"] = f.outil.description; a["data-outil-question"] = f.outil.question; }
   const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return "<script " + Object.entries(a).map(([k, v]) => (v === true ? k : `${k}="${esc(v)}"`)).join(" ") + "></script>";
 }

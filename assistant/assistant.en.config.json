@@ -87,6 +87,11 @@
     "rappelSujet": "Demande de rappel depuis l'assistant du site (pages anglaises)",
     "consentement": "I agree that MKZ may contact me about my request.",
     "donneesPersonnelles": "/en/privacy-policy/#site-assistant",
+    "outil": {
+      "nom": "ask_assistant",
+      "description": "Asks the site's AI assistant a general question about MKZ, its services and its method. The answer is written from the published pages, with its sources, and also appears in the assistant window.",
+      "question": "General question in one or two sentences, free of personal data"
+    },
     "barreFinale": true
   }
 }
