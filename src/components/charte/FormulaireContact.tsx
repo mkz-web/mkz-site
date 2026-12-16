@@ -80,6 +80,8 @@ export default function FormulaireContact({ locale = "fr" }: { locale?: Locale }
           <p className="champ champ--large"><label htmlFor="message">{l.message}</label><textarea id="message" name="message" toolparamdescription={formulaireContact[locale].champs.message} placeholder={l.messageEx} required></textarea></p>
         </div>
         <button className="bouton bouton--plein" type="submit" disabled={etat === "envoi"}>{l.envoyer}</button>
+        {/* Information au moment de la collecte (RGPD, article 13) : qui, pourquoi, combien de temps, quels droits */}
+        <p className="formulaire__info">{t.infoDonnees} <a href={t.infoLienHref}>{t.infoLien}</a>.</p>
       </form>
       <p className="formulaire__retour" role="status" aria-live="polite">{retour}</p>
     </>

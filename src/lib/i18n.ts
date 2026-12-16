@@ -262,6 +262,9 @@ export interface UiStrings {
       /** Préfixe du sujet de l'e-mail reçu, pour trier les leads par langue. */
       mailSubjectPrefix: string;
       defaultSubject: string;
+      infoDonnees: string;
+      infoLien: string;
+      infoLienHref: string;
     };
   };
   /** Chrome de l'outil d'audit (/audit-seo/ et /en/seo-audit/). Le contenu
@@ -546,6 +549,10 @@ export const ui: Record<Locale, UiStrings> = {
           "Une erreur est survenue. Veuillez réessayer ou contactez-moi au 07 69 09 39 09.",
         mailSubjectPrefix: "Nouveau message mkz-consulting.fr : ",
         defaultSubject: "Contact",
+        infoDonnees:
+          "MKZ utilise ces informations pour répondre à votre demande et les garde 3 ans au plus après notre dernier échange. Vos droits sont détaillés dans la",
+        infoLien: "politique de confidentialité",
+        infoLienHref: "/politique-confidentialite/",
       },
     },
     audit: {
@@ -948,6 +955,10 @@ export const ui: Record<Locale, UiStrings> = {
           "Something went wrong. Please try again, or call me on +33 7 69 09 39 09.",
         mailSubjectPrefix: "[EN] New message mkz-consulting.fr: ",
         defaultSubject: "Contact",
+        infoDonnees:
+          "MKZ uses this information to answer your request and keeps it for up to three years after our last contact. Your rights are set out in the",
+        infoLien: "privacy policy",
+        infoLienHref: "/en/privacy-policy/",
       },
     },
     audit: {

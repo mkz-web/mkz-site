@@ -20,11 +20,15 @@ import Script from "next/script";
 // Comme ce chargeur n'injecte le tag qu'APRÈS acceptation dans le bandeau, il
 // envoie consentv2 "granted" dans la même passe, via la file du stub.
 //
-// Retrait du consentement : clarity("consent", false), l'API documentée qui
-// efface les cookies Clarity et coupe le suivi jusqu'à un nouveau
-// consentement ; le prochain chargement de page ne charge plus rien.
+// Retrait du consentement (refait le 16/12/2026) : clarity("stop"), puis effacement des cookies
+// _clck et _clsk par le site lui-même. L'appel documenté, clarity("consent", false), ne suffit pas :
+// _clck restait sur l'appareil dès que l'accord avait été donné sur une page précédente (mesuré en
+// ligne), et clarity.js relance 250 ms plus tard un enregistrement « sans cookie » (lu dans le script
+// 0.8.82-beta). L'effacement est rejoué à chaque chargement sans accord : il nettoie aussi les
+// retraits faits avant cette date. Après un arrêt, un nouvel accord sur la même page ne relance pas
+// Clarity (recharger son tag lève une erreur, mesuré) : il reprend à la page suivante.
 const clarityLoader = `(function () {
-  var w = window, d = document, loaded = false;
+  var w = window, d = document, loaded = false, stopped = false;
   var TAG = "https://www.clarity.ms/tag/xxtffll8xk";
   function consented() {
     var m = d.cookie.match(/(?:^|;\\s*)mkz-consent=([^;]*)/);
@@ -39,7 +43,19 @@ const clarityLoader = `(function () {
   function signalGranted() {
     w.clarity("consentv2", { ad_Storage: "granted", analytics_Storage: "granted" });
   }
+  // Sur l'hôte, sur l'hôte déclaré et sur le domaine nu : un cookie ne s'efface qu'avec son domaine d'origine.
+  function forget() {
+    var bare = location.hostname.replace(/^www\\./, "");
+    ["_clck", "_clsk"].forEach(function (n) {
+      if (!new RegExp("(?:^|; )" + n + "=").test(d.cookie)) return;
+      ["", "; domain=" + location.hostname, "; domain=." + bare].forEach(function (dom) {
+        d.cookie = n + "=; Max-Age=0; path=/" + dom;
+      });
+    });
+    try { sessionStorage.removeItem("_cltk"); } catch (e) {}
+  }
   function load() {
+    if (stopped) return;
     if (loaded) { signalGranted(); return; }
     loaded = true;
     w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
@@ -51,9 +67,16 @@ const clarityLoader = `(function () {
     if (f && f.parentNode) { f.parentNode.insertBefore(s, f); } else { d.head.appendChild(s); }
   }
   function halt() {
-    if (loaded && typeof w.clarity === "function") w.clarity("consent", false);
+    if (loaded) {
+      stopped = true;
+      // Rejoué : un retrait plus rapide que le chargement du tag laisserait Clarity démarrer après coup.
+      [0, 500, 1500, 4000, 10000].forEach(function (ms) {
+        setTimeout(function () { if (!consented()) { w.clarity("stop"); forget(); } }, ms);
+      });
+    }
+    forget();
   }
-  if (consented()) load();
+  if (consented()) load(); else forget();
   d.addEventListener("mkz-consent", function (e) {
     var dt = e && e.detail;
     if (!dt || typeof dt.audience !== "boolean") return;

@@ -337,6 +337,9 @@
 .charte .champ textarea { min-height: 140px; resize: vertical; }
 .charte .champ input:focus, .charte .champ textarea:focus { outline: none; border-color: var(--violet); background: #fff; box-shadow: 0 0 0 4px rgba(112, 83, 152, .14); }
 .charte .formulaire .bouton { margin-top: 20px; width: 100%; }
+.charte .formulaire__info { margin: 14px 0 0; font-size: 1rem; line-height: 1.5; color: var(--texte-doux); }
+.charte .formulaire__info a { color: var(--violet); text-decoration: underline; text-underline-offset: 2px; }
+.charte .formulaire__info a:hover { color: var(--nuit); }
 .charte .formulaire__retour { margin: 12px 0 0; font-size: .875rem; color: var(--violet); text-align: center; }
 .charte .formulaire__retour:empty { display: none; }
 

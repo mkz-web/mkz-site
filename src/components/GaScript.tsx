@@ -24,7 +24,8 @@ import Script from "next/script";
 //
 // Retrait du consentement : consent update à denied, window["ga-disable-ID"]
 // à true (gtag n'envoie plus rien, API documentée), et effacement des cookies
-// _ga* sur l'hôte et sur le domaine nu. Le prochain chargement ne charge rien.
+// _ga* sur l'hôte et sur le domaine nu. Le prochain chargement ne charge rien, et efface encore ce qui
+// resterait sans accord valide : le choix expire à 6 mois, _ga vit 13 mois (16/12/2026).
 //
 // ⚠️ Toute nouvelle ressource externe passe par la CSP de public/_headers :
 // www.googletagmanager.com (script, img, connect) et *.google-analytics.com,
@@ -70,10 +71,7 @@ const gaLoader = `(function () {
     var f = d.getElementsByTagName("script")[0];
     if (f && f.parentNode) { f.parentNode.insertBefore(s, f); } else { d.head.appendChild(s); }
   }
-  function halt() {
-    if (!loaded) return;
-    gtag("consent", "update", { analytics_storage: "denied" });
-    w["ga-disable-" + ID] = true;
+  function forget() {
     var names = d.cookie.split(";").map(function (c) { return c.split("=")[0].trim(); })
       .filter(function (n) { return n === "_ga" || n.indexOf("_ga_") === 0; });
     var bare = location.hostname.replace(/^www\\./, "");
@@ -82,6 +80,13 @@ const gaLoader = `(function () {
       d.cookie = n + "=; Max-Age=0; path=/; domain=" + location.hostname;
       d.cookie = n + "=; Max-Age=0; path=/; domain=." + bare;
     });
+  }
+  function halt() {
+    if (loaded) {
+      gtag("consent", "update", { analytics_storage: "denied" });
+      w["ga-disable-" + ID] = true;
+    }
+    forget();
   }
   // Événements de conversion (28/08/2026). track() ne part que si le tag est
   // chargé (donc consenti) et non désactivé : sans consentement, silence.
@@ -112,7 +117,7 @@ const gaLoader = `(function () {
       track("clic_whatsapp", { page: location.pathname });
     }
   }, true);
-  if (consented()) load();
+  if (consented()) load(); else forget();
   d.addEventListener("mkz-consent", function (e) {
     var dt = e && e.detail;
     if (!dt || typeof dt.audience !== "boolean") return;
