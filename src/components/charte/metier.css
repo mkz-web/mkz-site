@@ -199,7 +199,7 @@
 .charte .definition .petit::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--violet), var(--rose-profond)); }
 
 /* ---------- Tableaux comparatifs ---------- */
-.charte .tableau { margin: 22px 0 18px; border-radius: var(--r-moyen); background: #fff; box-shadow: 0 24px 48px -34px rgba(42, 64, 137, .55); border: 1px solid #ECEAF3; overflow: hidden; }
+.charte .tableau { margin: 22px 0 18px; border-radius: var(--r-moyen); background: #fff; box-shadow: var(--ombre-douce); border: 1px solid #ECEAF3; overflow: hidden; }
 .charte .tableau table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.45; }
 .charte .tableau caption { caption-side: top; padding: 16px 20px 0; text-align: left; font-size: .8125rem; font-weight: 600; color: var(--violet); }
 .charte .tableau th { padding: 14px 18px; text-align: left; font: 600 .8125rem/1.3 var(--f-texte); color: var(--texte-doux); border-bottom: 1px solid #ECEAF3; }

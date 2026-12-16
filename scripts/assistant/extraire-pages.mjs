@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const NOMMEES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", laquo: "«", raquo: "»", hellip: "…", eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", euro: "€" };
+const APOSTROPHE_COURBE = new RegExp(String.fromCharCode(0x2019), "g"); // l'affichage la pose, l'index garde la droite
 const ESPACES_INSECABLES = new RegExp("[" + String.fromCharCode(0xa0) + String.fromCharCode(0x202f) + "]", "g");
 
 export function decoder(t) {
@@ -72,6 +73,7 @@ export function texteDuHtml(fragment) {
     .replace(/<[^>]+>/g, "");
   return decoder(h)
     .replace(ESPACES_INSECABLES, " ")
+    .replace(APOSTROPHE_COURBE, "'")
     .split("\n")
     .map((l) => l.replace(/[ \t]+/g, " ").replace(/\s*\|\s*$/, "").trim())
     .join("\n")
@@ -94,7 +96,7 @@ export function lirePage(html, url) {
   const h1 = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
   const titreBalise = (html.match(/<title>([^<]*)<\/title>/i) || ["", ""])[1].replace(/\s*\|\s*MKZ\s*$/, "");
   // Balises en ligne retirées sans espace (« mesuré<em>,</em> » ne doit pas devenir « mesuré , ») ; <br> vaut une espace.
-  const titre = decoder((h1 ? h1[1] : titreBalise).replace(/<br\b[^>]*>/gi, " ").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "")).replace(ESPACES_INSECABLES, " ").replace(/\s+/g, " ").trim();
+  const titre = decoder((h1 ? h1[1] : titreBalise).replace(/<br\b[^>]*>/gi, " ").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "")).replace(ESPACES_INSECABLES, " ").replace(APOSTROPHE_COURBE, "'").replace(/\s+/g, " ").trim();
   const page = { url, titre, texte: texteDuHtml(main) };
   if (/^\/conseils\/[^/]+\/[^/]+$/.test(url) || /^\/en\/insights\/[^/]+\/[^/]+$/.test(url)) {
     const chapo = premier(main, /<p\b[^>]*class="[^"]*\bart-chapo\b[^"]*"[^>]*>[\s\S]*?<\/p>/i);

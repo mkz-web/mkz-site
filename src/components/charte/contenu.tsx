@@ -7,7 +7,7 @@ import { articleUrl, formatDateEn, formatDateFr, getCategory, localeOf } from "@
 import type { Article, Inline } from "@/lib/articles/types";
 import type { Locale } from "@/lib/i18n";
 import { horsNext } from "@/lib/charte";
-import { espacesFr, espacesInline } from "@/lib/typo";
+import { typoFr, typoInline } from "@/lib/typo";
 
 // Habillage d'une rubrique, relevé sur la maquette (hub Conseils, pages de rubrique, articles)
 export type Rubrique = {
@@ -170,8 +170,8 @@ export function versCarte(a: Article): CarteArticleDonnees {
     slug: a.slug,
     categorie: a.category,
     categoryName: getCategory(a.category, locale)?.name ?? a.category,
-    title: locale === "en" ? a.title : espacesFr(a.title),
-    excerpt: locale === "en" ? a.excerpt : espacesInline(a.excerpt),
+    title: locale === "en" ? a.title : typoFr(a.title),
+    excerpt: locale === "en" ? a.excerpt : typoInline(a.excerpt),
     url: articleUrl(a),
     dateLabel: locale === "en" ? formatDateEn(a.datePublished) : formatDateFr(a.datePublished),
     readingMinutes: a.readingMinutes,

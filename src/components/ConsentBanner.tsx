@@ -51,7 +51,7 @@ const C = {
   filet: "rgba(32, 39, 72, .14)",
 };
 
-// Mêmes mesures que .art-corps (pages.css) : sommaire 240 px, colonne de 720 px, écart entre les deux.
+// Mêmes mesures que .art-corps (pages.css) : sommaire 240 px, colonne de 630 px, écart entre les deux.
 const ECART = "clamp(32px, 5vw, 80px)";
 const avecSommaire = (regles: string) => `
   @media (min-width: 1001px) {
@@ -88,10 +88,33 @@ const Dialog = styled.section`
   }
 
   ${avecSommaire(`
-    left: max(256px + ${ECART}, 50% - 240px + ${ECART} / 2);
-    right: max(16px, 50% - 480px - ${ECART} / 2);
+    left: max(256px + ${ECART}, 50% - 195px + ${ECART} / 2);
+    right: max(16px, 50% - 435px - ${ECART} / 2);
     max-width: none;
   `)}
+`;
+
+// Premier arrêt de la touche Tab : le bandeau prend le focus à l'ouverture, on peut donc passer au
+// contenu sans traverser ses boutons (16/12/2026). Invisible tant qu'il n'est pas sélectionné.
+const Passer = styled.a`
+  position: absolute;
+  left: 16px;
+  top: -56px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: ${C.nuit};
+  color: #fff;
+  font: 600 15px/1.4 ${C.corps};
+  text-decoration: none;
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  &:hover {
+    background: ${C.violet};
+  }
 `;
 
 const Title = styled.p`
@@ -128,7 +151,7 @@ const Panel = styled.div`
   gap: 12px;
   margin: 0 0 14px;
   padding: 12px 14px;
-  border-radius: 16px;
+  border-radius: 18px;
   background: ${C.lavande};
 `;
 
@@ -280,6 +303,7 @@ export default function ConsentBanner({ locale = "fr" }: { locale?: Locale }) {
       tabIndex={-1}
       data-consent=""
     >
+      <Passer href="#contenu">{locale === "en" ? "Skip to content" : "Aller au contenu"}</Passer>
       <Title id="mkz-consent-title">{t.title}</Title>
       <Text id="mkz-consent-text">
         {t.text} <Link href={t.privacyHref}>{t.privacy}</Link>.

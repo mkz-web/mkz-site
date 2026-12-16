@@ -12,7 +12,7 @@ import {
   relatedArticles,
 } from "@/lib/articles";
 import { articleFaqSchema, articleSchema, breadcrumbSchema } from "@/lib/schema";
-import { espacesArticle, espacesFr } from "@/lib/typo";
+import { typoArticle, typoFr } from "@/lib/typo";
 import ArticleCharte from "@/components/charte/ArticleCharte";
 
 export function generateStaticParams() {
@@ -59,7 +59,7 @@ export default async function ArticlePage({
 
   const cat = getCategory(article.category)!;
   // Version affichée (insécables) : la FAQ balisée est celle qui est affichée, au caractère près
-  const affiche = espacesArticle(article);
+  const affiche = typoArticle(article);
   const faqSchema = articleFaqSchema(affiche);
 
   return (
@@ -82,12 +82,12 @@ export default async function ArticlePage({
         datePublishedLabel={formatDateFr(article.datePublished)}
         dateModifiedLabel={formatDateFr(article.dateModified)}
         suites={relatedArticles(article).map((r) => ({
-          title: espacesFr(r.title),
+          title: typoFr(r.title),
           url: articleUrl(r),
           categorie: r.category,
           categoryName: getCategory(r.category)?.name ?? r.category,
         }))}
-        auteur={{ ...AUTHOR, bio: espacesFr(AUTHOR.bio) }}
+        auteur={{ ...AUTHOR, bio: typoFr(AUTHOR.bio) }}
       />
     </>
   );

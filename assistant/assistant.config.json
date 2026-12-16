@@ -75,15 +75,15 @@
   "fenetre": {
     "titre": "Assistant {site}",
     "accueil": "Bonjour ! Une question sur les prix, les prestations ou la méthode ?",
-    "mention": "Réponses générées par IA à partir du site. N'y indiquez pas de données personnelles.",
+    "mention": "Réponses générées par IA à partir du site. N’y indiquez pas de données personnelles.",
     "mentionLien": { "mots": "données personnelles", "href": "/politique-confidentialite/#assistant" },
-    "suggestions": ["Prix d'un site vitrine", "Être cité par ChatGPT", "L'accompagnement mensuel"],
+    "suggestions": ["Prix d’un site vitrine", "Être cité par ChatGPT", "L’accompagnement mensuel"],
     "actions": ["rappel"],
     "rappelApi": "https://api.web3forms.com/submit",
     "rappelFormat": "web3forms",
     "rappelCle": "5f80cd7f-a0fb-484c-995c-a6a1a5534c34",
     "rappelSujet": "Demande de rappel depuis l'assistant du site",
-    "consentement": "J'accepte que MKZ me recontacte au sujet de ma demande.",
+    "consentement": "J’accepte que MKZ me recontacte au sujet de ma demande.",
     "donneesPersonnelles": "/politique-confidentialite/#assistant",
     "barreFinale": true
   }

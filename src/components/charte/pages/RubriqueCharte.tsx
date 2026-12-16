@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { ui, type Locale } from "@/lib/i18n";
 import ChartePage from "../ChartePage";
-import { espacesFr } from "@/lib/typo";
+import { typoFr } from "@/lib/typo";
 import { CarteArticle, classeGrille, enLigne, rubrique, type CarteArticleDonnees } from "../contenu";
 import "../metier.css";
 import "../pages.css";
@@ -45,7 +45,7 @@ export default function RubriqueCharte({
   // « SEO : être trouvé sur Google… » : la partie avant les deux-points porte le dégradé
   // (en anglais « French SEO: making… », sans espace avant les deux-points)
   const i = title.indexOf(" : ") > 0 ? title.indexOf(" : ") : title.indexOf(": ");
-  const fr = locale === "fr" ? espacesFr : (s: string) => s;
+  const fr = locale === "fr" ? typoFr : (s: string) => s;
   const tete = fr(i > 0 ? title.slice(0, i) : title);
   const suite = fr(i > 0 ? title.slice(i) : "");
   return (

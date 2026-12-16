@@ -57,6 +57,7 @@ html:has(.charte) {
 
   --r-grand: 28px;
   --r-moyen: 22px;
+  --ombre-douce: 0 24px 48px -34px rgba(42, 64, 137, .55);
   --ombre-forte: 0 34px 60px -28px rgba(42, 64, 137, .55), 0 4px 14px rgba(32, 39, 72, .08);
   --pad: clamp(56px, 6.5vw, 104px);
   --pad-serre: clamp(48px, 5vw, 76px);
@@ -80,8 +81,9 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte h1, .charte h2, .charte h3 { margin: 0; }
 .charte :focus-visible { outline: 3px solid var(--halo-bleu); outline-offset: 3px; border-radius: 6px; }
 .charte .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.charte .evitement { position: absolute; left: 16px; top: -64px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--nuit); color: #fff; }
+.charte .evitement { position: absolute; left: 16px; top: -64px; z-index: 100; padding: 10px 16px; border-radius: 14px; background: var(--nuit); color: #fff; }
 .charte .evitement:focus { top: 12px; }
+.charte .evitement:hover { background: var(--violet); }
 
 .charte .enveloppe { width: min(1200px, 100% - 32px); margin-inline: auto; }
 .charte .centre { text-align: center; margin: clamp(32px, 4vw, 48px) 0 0; }
@@ -166,6 +168,7 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte .nav--sombre { background: rgba(12, 14, 32, .62); color: #fff; border-bottom-color: rgba(255, 255, 255, .08); }
 .charte .nav__in { display: flex; align-items: center; gap: 22px; height: 100%; }
 .charte .nav__logo { display: block; flex: none; }
+.charte .nav__logo:hover { opacity: .75; }
 .charte .nav__logo svg { height: 24px; width: auto; fill: currentColor; }
 .charte .nav__principal { margin-left: auto; }
 .charte .nav__liens { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: .875rem; }
@@ -182,6 +185,7 @@ body:has(.charte) { margin: 0; font-family: var(--f-texte); font-size: 1.0625rem
 .charte .nav--sombre .nav__cta { background-color: #fff; color: var(--nuit); }
 .charte .nav__langue { font-size: .8125rem; opacity: .7; white-space: nowrap; }
 .charte .nav__langue a { text-decoration: none; }
+.charte .nav__tel:hover, .charte .nav__langue a:hover, .charte .pied__appel strong a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .charte .nav__menu { display: none; margin-left: 4px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: 600 .875rem var(--f-texte); cursor: pointer; }
 
 /* ---------- 1 · Hero ---------- */

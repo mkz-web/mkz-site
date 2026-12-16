@@ -9,7 +9,8 @@
 // espace ET suivie d'une espace, d'une fin ou d'un signe fermant : le deux-points d'une adresse
 // ou d'une heure n'est donc jamais touché.
 // typoFr : espacesFr, plus l'apostrophe typographique entre deux lettres et les points de
-// suspension en un caractère.
+// suspension en un caractère. Appliquée depuis le 16/12/2026 à tous les articles français, à leurs
+// cartes et aux rubriques (une apostrophe suivie d'un **gras**, d'un [lien](/) ou d'un `code` compte aussi).
 import type { Article, ArticleFaqItem, Block } from "@/lib/articles/types";
 
 const INSECABLE = String.fromCharCode(160);
@@ -24,14 +25,14 @@ export function espacesFr(texte: string): string {
 }
 
 export function typoFr(texte: string): string {
-  return espacesFr(texte.replace(/\.\.\./g, "…").replace(/(\p{L})'(?=\p{L})/gu, "$1’"));
+  return espacesFr(texte.replace(/\.\.\./g, "…").replace(/(\p{L})'(?=[\p{L}\d*«[]|$)/gu, "$1’"));
 }
 
 /** Mini-markdown des contenus : le `code` n'est pas de la prose, il reste tel quel. */
-export function espacesInline(texte: string): string {
+export function typoInline(texte: string): string {
   return texte
     .split(/(`[^`]+`)/)
-    .map((t) => (t.startsWith("`") ? t : espacesFr(t)))
+    .map((t) => (t.startsWith("`") ? t : typoFr(t)))
     .join("");
 }
 
@@ -40,49 +41,49 @@ export function espacesFaq<T extends ArticleFaqItem>(faq: T[]): T[] {
   return faq.map((f) => ({ ...f, q: espacesFr(f.q), a: espacesFr(f.a) }));
 }
 
-function espacesBloc(b: Block): Block {
+function typoBloc(b: Block): Block {
   switch (b.type) {
     case "p":
-      return { ...b, text: espacesInline(b.text) };
+      return { ...b, text: typoInline(b.text) };
     case "h2":
     case "h3":
-      return { ...b, text: espacesFr(b.text) };
+      return { ...b, text: typoFr(b.text) };
     case "ul":
     case "ol":
-      return { ...b, items: b.items.map(espacesInline) };
+      return { ...b, items: b.items.map(typoInline) };
     case "table":
       return {
         ...b,
-        caption: b.caption && espacesFr(b.caption),
-        headers: b.headers.map(espacesFr),
-        rows: b.rows.map((r) => r.map(espacesInline)),
+        caption: b.caption && typoFr(b.caption),
+        headers: b.headers.map(typoFr),
+        rows: b.rows.map((r) => r.map(typoInline)),
       };
     case "callout":
       return {
         ...b,
-        title: b.title && espacesFr(b.title),
-        text: b.text && espacesInline(b.text),
-        items: b.items?.map(espacesInline),
+        title: b.title && typoFr(b.title),
+        text: b.text && typoInline(b.text),
+        items: b.items?.map(typoInline),
       };
     case "cta":
-      return { ...b, title: espacesFr(b.title), text: espacesInline(b.text), button: espacesFr(b.button) };
+      return { ...b, title: typoFr(b.title), text: typoInline(b.text), button: typoFr(b.button) };
     case "screenshot":
-      return { ...b, caption: espacesFr(b.caption) };
+      return { ...b, caption: typoFr(b.caption) };
     case "quote":
-      return { ...b, text: espacesFr(b.text), author: b.author && espacesFr(b.author) };
+      return { ...b, text: typoFr(b.text), author: b.author && typoFr(b.author) };
     case "code":
       return b;
   }
 }
 
 /** Article prêt à afficher. Adresses, ancres, code, métadonnées et textes alternatifs intacts. */
-export function espacesArticle(a: Article): Article {
+export function typoArticle(a: Article): Article {
   return {
     ...a,
-    title: espacesFr(a.title),
-    excerpt: espacesInline(a.excerpt),
-    tldr: a.tldr.map(espacesInline),
-    blocks: a.blocks.map(espacesBloc),
-    faq: espacesFaq(a.faq),
+    title: typoFr(a.title),
+    excerpt: typoInline(a.excerpt),
+    tldr: a.tldr.map(typoInline),
+    blocks: a.blocks.map(typoBloc),
+    faq: a.faq.map((f) => ({ ...f, q: typoFr(f.q), a: typoFr(f.a) })),
   };
 }

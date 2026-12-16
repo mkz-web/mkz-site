@@ -1,5 +1,6 @@
 // Pied de page de la charte : généré depuis la maquette du 20/10/2026 par construire-socle.mjs.
 // Le bouton « Gérer les cookies » est branché par CharteScripts (ou AccueilScripts) sur openConsent.
+// prefetch={false} sur ses liens (16/12/2026) : arriver en bas de page demandait une quarantaine de fichiers pour rien.
 import Link from "next/link";
 import { CALENDLY, switcherTargetFor, ui, type Locale } from "@/lib/i18n";
 import { horsNext } from "@/lib/charte";
@@ -23,22 +24,22 @@ export default function Pied({ chemin = "/", locale = "fr" }: { chemin?: string;
             <p className="petit">MKZ · SIRET 983 662 784 00013 · RCS Meaux<br />1 rue Françoise Sagan, 77230 Dammartin-en-Goële</p>
           </div>
           <nav aria-labelledby="pied-services"><h3 id="pied-services">Services</h3><ul>
-            <li><Link href="/creation-site-internet/">Création de site internet</Link></li>
-            <li><Link href="/referencement-seo/">Référencement SEO</Link></li>
-            <li><Link href="/referencement-ia/">Référencement IA (GEO)</Link></li>
-            <li><Link href="/agence-web-77/">Agence web Seine-et-Marne</Link></li>
-            <li><Link href="/audit-seo/">Audit SEO gratuit en ligne</Link></li>
-            <li><Link href="/audit-geo/">Audit GEO gratuit</Link></li>
+            <li><Link prefetch={false} href="/creation-site-internet/">Création de site internet</Link></li>
+            <li><Link prefetch={false} href="/referencement-seo/">Référencement SEO</Link></li>
+            <li><Link prefetch={false} href="/referencement-ia/">Référencement IA (GEO)</Link></li>
+            <li><Link prefetch={false} href="/agence-web-77/">Agence web Seine-et-Marne</Link></li>
+            <li><Link prefetch={false} href="/audit-seo/">Audit SEO gratuit en ligne</Link></li>
+            <li><Link prefetch={false} href="/audit-geo/">Audit GEO gratuit</Link></li>
             {/* Lien simple, pas <Link> : /empreinte-ia/ est une page statique servie hors de Next, et
                 le préchargement du routeur demandait son arbre de route (404 sur chaque page, mesuré le 01/11/2026). */}
             <li><a href="/empreinte-ia/">Empreinte d’une requête IA</a></li>
           </ul></nav>
           <nav aria-labelledby="pied-conseils"><h3 id="pied-conseils">Conseils</h3><ul>
-            <li><Link href="/conseils/tutoriels/">Tutoriels pas à pas</Link></li>
-            <li><Link href="/conseils/creation-site-internet/">Création de site</Link></li>
-            <li><Link href="/conseils/seo/">SEO &amp; visibilité</Link></li>
-            <li><Link href="/conseils/referencement-ia/">Référencement IA</Link></li>
-            <li><Link href="/conseils/">Tous les conseils</Link></li>
+            <li><Link prefetch={false} href="/conseils/tutoriels/">Tutoriels pas à pas</Link></li>
+            <li><Link prefetch={false} href="/conseils/creation-site-internet/">Création de site</Link></li>
+            <li><Link prefetch={false} href="/conseils/seo/">SEO &amp; visibilité</Link></li>
+            <li><Link prefetch={false} href="/conseils/referencement-ia/">Référencement IA</Link></li>
+            <li><Link prefetch={false} href="/conseils/">Tous les conseils</Link></li>
             <li><a href="/feed.xml">Flux RSS</a></li>
           </ul></nav>
           <div><h3>Contact</h3><ul>
@@ -47,18 +48,18 @@ export default function Pied({ chemin = "/", locale = "fr" }: { chemin?: string;
             <li>Lun-sam 9h-21h<br />Réponse sous 24 h</li>
           </ul></div>
           <nav aria-labelledby="pied-liens"><h3 id="pied-liens">Liens</h3><ul>
-            <li><Link href="/">Accueil</Link></li>
-            <li><Link href="/services/">Services</Link></li>
-            <li><Link href="/outils/">Outils gratuits</Link></li>
-            <li><Link href="/tarifs/">Tarifs</Link></li>
-            <li><Link href="/about/">À propos</Link></li>
-            <li><Link href="/contact/">Contact</Link></li>
+            <li><Link prefetch={false} href="/">Accueil</Link></li>
+            <li><Link prefetch={false} href="/services/">Services</Link></li>
+            <li><Link prefetch={false} href="/outils/">Outils gratuits</Link></li>
+            <li><Link prefetch={false} href="/tarifs/">Tarifs</Link></li>
+            <li><Link prefetch={false} href="/about/">À propos</Link></li>
+            <li><Link prefetch={false} href="/contact/">Contact</Link></li>
             <li><a href={switcherTargetFor(chemin, "fr").href} lang="en" hrefLang="en">English</a></li>
           </ul></nav>
         </div>
         <div className="pied__bas">
           <p>© 2026 MKZ · Tous droits réservés</p>
-          <p><Link href="/mentions-legales/">Mentions légales</Link> <Link href="/politique-confidentialite/">Politique de confidentialité</Link> <button type="button" className="pied__cookies">Gérer les cookies</button></p>
+          <p><Link prefetch={false} href="/mentions-legales/">Mentions légales</Link> <Link prefetch={false} href="/politique-confidentialite/">Politique de confidentialité</Link> <button type="button" className="pied__cookies">Gérer les cookies</button></p>
         </div>
       </div>
     </footer>
@@ -74,7 +75,7 @@ function PiedEn({ chemin }: { chemin: string }) {
   const groupe = (g: (typeof t.groups)[number], i: number) => {
     const id = "pied-en-" + i;
     const liens = g.links.map((l) => (
-      <li key={l.href}>{l.href.startsWith("/") && !horsNext(l.href) ? <Link href={l.href}>{l.label}</Link> : <a href={l.href}>{l.label}</a>}</li>
+      <li key={l.href}>{l.href.startsWith("/") && !horsNext(l.href) ? <Link prefetch={false} href={l.href}>{l.label}</Link> : <a href={l.href}>{l.label}</a>}</li>
     ));
     if (g.showHours) liens.push(<li key="heures">{t.contact.hours}<br />{t.contact.reply}</li>);
     if (g.showLangLink) liens.push(<li key="langue"><a href={francais} lang="fr" hrefLang="fr">Français</a></li>);
@@ -101,7 +102,7 @@ function PiedEn({ chemin }: { chemin: string }) {
         </div>
         <div className="pied__bas">
           <p>{t.copyright}</p>
-          <p>{t.legalLinks.map((l) => <span key={l.href}><Link href={l.href}>{l.name}</Link> </span>)}<button type="button" className="pied__cookies">{ui.en.consent.manage}</button></p>
+          <p>{t.legalLinks.map((l) => <span key={l.href}><Link prefetch={false} href={l.href}>{l.name}</Link> </span>)}<button type="button" className="pied__cookies">{ui.en.consent.manage}</button></p>
         </div>
       </div>
     </footer>
