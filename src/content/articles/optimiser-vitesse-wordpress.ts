@@ -27,7 +27,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Vous êtes artisan, commerçant ou dirigeant de TPE ? Votre site a sans doute été créé par un prestataire, et vous n'osez pas y toucher de peur de tout casser. Ce tutoriel est pensé pour vous : uniquement des actions sûres, un avertissement clair avant chaque manipulation sensible, et la liste honnête de ce qu'il vaut mieux déléguer."
+      "text": "Vous êtes artisan, commerçant ou dirigeant de TPE ? Votre site a sans doute été créé par un prestataire, et vous n'osez pas y toucher de peur de tout casser. Ce tutoriel est pensé pour vous : uniquement des actions sûres, un avertissement clair avant chaque manipulation sensible, et la liste honnête de ce qu'il vaut mieux déléguer. Le jour où vous confiez le site à quelqu'un, voyez [quel accès WordPress lui donner](/conseils/tutoriels/deleguer-wordpress-prestataire/)."
     },
     {
       "type": "h2",
@@ -213,7 +213,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Une **sauvegarde** est une copie complète de votre site : ses fichiers (textes, images, thème) et sa base de données (le contenu de vos pages). La méthode la plus simple sans compétence technique : l'extension gratuite **UpdraftPlus**."
+      "text": "Une **sauvegarde** est une copie complète de votre site : ses fichiers (images, thème, extensions) et sa base de données (les textes de vos pages). La méthode la plus simple sans compétence technique : l'extension gratuite **UpdraftPlus**."
     },
     {
       "type": "ol",

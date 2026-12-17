@@ -260,7 +260,7 @@ const article: Article = {
       "type": "callout",
       "variant": "attention",
       "title": "Couper l'accès OVH ne coupe pas le reste",
-      "text": "Le FTP (l'accès qui sert à déposer les fichiers du site), la base de données (là où le site range ses contenus) et l'administration de votre site ont leurs propres mots de passe. Changez ceux que le prestataire connaît, et retirez son compte de votre site s'il en a un. Votre site est sur Webflow ? Voyez comment [inviter puis retirer un freelance](/conseils/tutoriels/deleguer-webflow-freelance/)."
+      "text": "Le FTP (l'accès qui sert à déposer les fichiers du site), la base de données (là où le site range ses contenus) et l'administration de votre site ont leurs propres mots de passe. Changez ceux que le prestataire connaît, et retirez son compte de votre site s'il en a un : voici [comment faire sur WordPress](/conseils/tutoriels/deleguer-wordpress-prestataire/). Votre site est sur Webflow ? Voyez comment [inviter puis retirer un freelance](/conseils/tutoriels/deleguer-webflow-freelance/)."
     },
     {
       "type": "h2",
