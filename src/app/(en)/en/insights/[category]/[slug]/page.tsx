@@ -4,7 +4,7 @@ import { createMetadata, ogImageOf } from "@/lib/metadata";
 import JsonLd from "@/lib/JsonLd";
 import {
   AUTHOR_EN,
-  articlesEn,
+  articlesServis,
   articleUrl,
   categoryUrl,
   formatDateEn,
@@ -16,7 +16,7 @@ import { articleFaqSchema, articleSchema, breadcrumbSchema, SITE } from "@/lib/s
 import ArticleCharte from "@/components/charte/ArticleCharte";
 
 export function generateStaticParams() {
-  return articlesEn.map((a) => ({ category: a.category, slug: a.slug }));
+  return articlesServis("en").map((a) => ({ category: a.category, slug: a.slug }));
 }
 
 export async function generateMetadata({
@@ -33,6 +33,7 @@ export async function generateMetadata({
     description: article.metaDescription,
     keywords: article.keywords,
     path,
+    ...(article.noindex && { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article",
       locale: "en_GB",

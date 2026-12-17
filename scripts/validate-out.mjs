@@ -412,6 +412,22 @@ if (existsSync(join(outDir, "_headers")) && /^\s+Origin-Trial:/im.test(readFileS
   }
 }
 
+// 14. Articles et noindex (ajouté le 17/12/2026) : un article indexable est au sitemap ; un article en noindex
+//     n'est cité ni par le sitemap, ni par les fichiers pour moteurs et assistants, ni par aucune autre page.
+{
+  const site = "https://mkz-consulting.fr";
+  const lire = (n) => (existsSync(join(outDir, n)) ? readFileSync(join(outDir, n), "utf8") : "");
+  const pagesHtml = htmlFiles(outDir).map((p) => ({ url: "/" + relative(outDir, p).split(/[\\/]/).slice(0, -1).join("/") + "/", html: readFileSync(p, "utf8") }));
+  const plan = lire("sitemap.xml");
+  for (const { url, html } of pagesHtml) {
+    if (!/^\/(conseils|en\/insights)\/[^/]+\/[^/]+\/$/.test(url)) continue;
+    const cachee = /<meta name="robots" content="[^"]*noindex/.test(html);
+    if (!cachee) { if (!plan.includes(`<loc>${site}${url}</loc>`)) errors.push(`${url} : article indexable absent du sitemap`); continue; }
+    for (const n of ["sitemap.xml", "llms.txt", "llms-full.txt", "feed.xml", "en/feed.xml"]) if (lire(n).includes(url)) errors.push(`${url} : article en noindex cité par ${n}`);
+    for (const p of pagesHtml) if (p.url !== url && p.html.includes(`href="${url}"`)) errors.push(`${url} : article en noindex lié depuis ${p.url}`);
+  }
+}
+
 const frPages = [...localeGraph.values()].filter((p) => p.lang === "fr").length;
 const enPages = [...localeGraph.values()].filter((p) => p.lang === "en").length;
 

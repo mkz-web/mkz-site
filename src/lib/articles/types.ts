@@ -81,6 +81,8 @@ export interface Article {
   faq: ArticleFaqItem[];
   related: string[]; // slugs d'articles liés (maillage cocon)
   keywords: string[];
+  /** Page servie à qui a son adresse, jamais indexée ni listée (hubs, sitemap, flux, llms, assistant). */
+  noindex?: boolean;
 }
 
 export interface PillarPage {

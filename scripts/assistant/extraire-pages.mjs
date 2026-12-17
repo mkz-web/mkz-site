@@ -129,7 +129,10 @@ export function extrairePages(dossierOut, langue) {
     const url = "/" + rel;
     const anglaise = url === "/en" || url.startsWith("/en/");
     if (anglaise !== en || url === "/404") continue;
-    const p = lirePage(fs.readFileSync(f, "utf8"), url === "/" ? "/" : url.replace(/\/+$/, ""));
+    const html = fs.readFileSync(f, "utf8");
+    // Une page en noindex (article hors listes) ne nourrit pas l'assistant.
+    if (/<meta name="robots" content="[^"]*noindex/.test(html)) continue;
+    const p = lirePage(html, url === "/" ? "/" : url.replace(/\/+$/, ""));
     if (p && p.texte) pages.push(p);
   }
   return pages.sort((a, b) => a.url.localeCompare(b.url));

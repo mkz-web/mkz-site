@@ -16,8 +16,16 @@ const byDateDesc = (a: Article, b: Article) =>
 /** Locale d'un article ; les articles français historiques n'ont pas le champ. */
 export const localeOf = (a: Article | Category): Locale => a.locale ?? "fr";
 
-export const articles: Article[] = [...registry].sort(byDateDesc);
-export const articlesEn: Article[] = [...registryEn].sort(byDateDesc);
+// Un article en « noindex » n'entre dans aucune liste : il n'est joignable que par son adresse.
+const indexable = (a: Article) => !a.noindex;
+
+export const articles: Article[] = registry.filter(indexable).sort(byDateDesc);
+export const articlesEn: Article[] = registryEn.filter(indexable).sort(byDateDesc);
+
+/** Articles dont la page est construite, « noindex » compris. */
+export function articlesServis(locale: Locale): Article[] {
+  return locale === "en" ? registryEn : registry;
+}
 
 /** Tous les articles, toutes langues (sitemap, contrôles globaux). */
 export const allArticles: Article[] = [...articles, ...articlesEn].sort(byDateDesc);
@@ -39,7 +47,7 @@ export function getArticle(
   slug: string,
   locale: Locale = "fr"
 ): Article | undefined {
-  return articlesOf(locale).find((a) => a.category === category && a.slug === slug);
+  return articlesServis(locale).find((a) => a.category === category && a.slug === slug);
 }
 
 export function getArticleBySlug(slug: string, locale: Locale = "fr"): Article | undefined {
