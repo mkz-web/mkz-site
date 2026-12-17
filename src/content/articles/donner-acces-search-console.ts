@@ -199,7 +199,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Profitez-en pour faire le tour des autres accès de la mission : la [fiche Google](/conseils/tutoriels/donner-acces-fiche-google/), l'[administration de votre site WordPress](/conseils/tutoriels/deleguer-wordpress-prestataire/) ou de votre [boutique Shopify](/conseils/tutoriels/donner-acces-shopify-prestataire/), l'[hébergement](/conseils/tutoriels/ajouter-prestataire-ovh/)."
+      "text": "Profitez-en pour faire le tour des autres accès de la mission : la [fiche Google](/conseils/tutoriels/donner-acces-fiche-google/), l'[administration de votre site WordPress](/conseils/tutoriels/deleguer-wordpress-prestataire/), l'[hébergement](/conseils/tutoriels/ajouter-prestataire-ovh/)."
     },
     {
       "type": "h2",
