@@ -105,7 +105,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Dans le doute, commencez par **Éditeur**. Ce rôle ne voit ni les extensions, ni l'apparence (menu et pied de page compris), ni les réglages, ni les comptes. S'il manque un écran au prestataire, il vous dira lequel, et vous monterez son rôle. Pour les produits d'une boutique WooCommerce, prenez plutôt **Gestionnaire de boutique**."
+      "text": "Dans le doute, commencez par **Éditeur**. Ce rôle ne voit ni les extensions, ni l'apparence (menu et pied de page compris), ni les réglages, ni les comptes. S'il manque un écran au prestataire, il vous dira lequel, et vous monterez son rôle. Pour les produits d'une boutique WooCommerce, prenez plutôt **Gestionnaire de boutique**. Votre boutique est sur Shopify ? [Le geste n'est pas le même](/conseils/tutoriels/donner-acces-shopify-prestataire/)."
     },
     {
       "type": "callout",
