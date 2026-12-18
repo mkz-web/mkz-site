@@ -223,7 +223,7 @@ const article: Article = {
       title: "Run these seven questions on me",
       text: "Thirty minutes, free, and you should be sceptical throughout. I will answer all seven, then look at your French pages and tell you what I see. You keep the findings whether or not you hire me.",
       button: "Book a free 30-min review",
-      href: "https://calendly.com/mkz-consulting/30min",
+      href: "https://fireflies.ai/@mickael-leclerc/30-mins",
     },
   ],
   faq: [

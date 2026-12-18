@@ -156,7 +156,7 @@ export function PrivacyPolicyEn() {
       <Text>
         <strong>Cloudflare, Inc.</strong> hosts and delivers the site (United States).{" "}
         <strong>Web3Forms</strong> (Web3Creative) transmits contact form submissions and
-        audit report requests, and nothing else (India). <strong>Calendly LLC</strong> handles online booking if you
+        audit report requests, and nothing else (India). <strong>Fireflies.ai Corp.</strong> handles online booking if you
         reserve a slot (United States). <strong>Microsoft Corporation</strong> processes
         audience measurement data through Microsoft Clarity, only after your consent
         (United States). <strong>Google Ireland Limited</strong> processes audience measurement
@@ -174,14 +174,14 @@ export function PrivacyPolicyEn() {
         Clauses (Article 46).
       </Text>
       <Text>
-        Cloudflare, Calendly, Microsoft and Google LLC are additionally certified under the
+        Cloudflare, Fireflies, Microsoft and Google LLC are additionally certified under the
         EU&nbsp;-&nbsp;US Data Privacy Framework, covered by the European Commission
         adequacy decision of 10&nbsp;July 2023 (Article 45). India has no adequacy
         decision, so the Standard Contractual Clauses are the sole basis for the transfer
         to Web3Forms. Details are in{" "}
         <Link href="https://www.cloudflare.com/trust-hub/gdpr/" target="_blank" rel="noopener noreferrer">Cloudflare&rsquo;s compliance hub</Link>,{" "}
         <Link href="https://web3forms.com/dpa" target="_blank" rel="noopener noreferrer">the Web3Forms DPA</Link>,{" "}
-        <Link href="https://calendly.com/legal/data-processing-addendum" target="_blank" rel="noopener noreferrer nofollow">the Calendly DPA</Link>,{" "}
+        <Link href="https://fireflies.ai/data-processing-agreement" target="_blank" rel="noopener noreferrer nofollow">the Fireflies DPA</Link>,{" "}
         <Link href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">the Microsoft privacy statement</Link> and{" "}
         <Link href="https://business.safety.google/adsprocessorterms/" target="_blank" rel="noopener noreferrer">the Google data processing terms</Link>.
       </Text>

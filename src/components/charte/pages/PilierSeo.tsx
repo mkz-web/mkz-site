@@ -2,13 +2,13 @@
 // Le texte vit aussi dans src/content/pillars/referencement-seo.ts (JSON-LD FAQPage, llms-full.txt) :
 // scripts/controler-charte.mjs refuse le build si une phrase du contenu n'est plus affichée ici.
 // Écarts voulus : FAQ générée depuis le contenu (source unique du visible et du JSON-LD), fiche Google
-// lue dans avis-google.ts, liens internes en next/link, Calendly en nofollow.
+// lue dans avis-google.ts, liens internes en next/link, Fireflies en nofollow.
 // Composant GÉNÉRÉ depuis la maquette (referencement-seo.html, version du 20/10/2026) par construire-page.mjs,
 // puis branché sur les données du site ; les écarts voulus sont listés ci-dessus.
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/referencement-seo";
@@ -27,7 +27,7 @@ export default function PilierSeo() {
             <h1 className="titre-1" data-entree="">Consultant SEO en Seine-et-Marne : <em className="degrade">un référencement qui ramène des clients</em></h1>
             <p className="mhero__intro" data-entree="">Vos clients vous cherchent déjà sur Google. Nous faisons en sorte qu’ils vous trouvent, vous, pas vos concurrents. Méthode transparente, tarifs annoncés avant signature, résultats mesurés chaque mois.</p>
             <div className="hero__actions" data-entree="">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
               <a className="mhero__tel" href="tel:0769093909">ou 07 69 09 39 09</a>
             </div>
             <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener" data-entree=""><span className="etoile" aria-hidden="true">★</span> {libellesAvis.fr.badge}</a>
@@ -142,7 +142,7 @@ export default function PilierSeo() {
         <div className="enveloppe relance__in" data-revele="">
           <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="52" height="52" alt="" loading="lazy" />
           <p><strong>Une question sur « Pourquoi le référencement local est vital pour un artisan ou commerçant en Seine-et-Marne » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-          <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+          <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
         </div>
       </aside>
 
@@ -204,7 +204,7 @@ export default function PilierSeo() {
                 <aside className="relance relance--carte" aria-label="Une question ?" data-revele="">
               <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="44" height="44" alt="" loading="lazy" />
               <p><strong>Une question sur « 2. Corrections techniques : un site rapide que Google comprend » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
             </aside>
               </div></li>
               <li><span className="frise__rond"><svg className="ico" aria-hidden="true"><use href="#i-eclair"/></svg></span><div className="frise__corps">
@@ -237,7 +237,7 @@ export default function PilierSeo() {
               <p className="cta-bande__titre">Et votre site, <em className="degrade">où en est-il</em> ?</p>
               <p>En 30 minutes, nous analysons votre site et votre fiche Google. Vous repartez avec un diagnostic clair, que vous travailliez ensuite avec nous ou non.</p>
             </div>
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit SEO gratuit</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit SEO gratuit</a>
           </div>
         </div>
       </section>
@@ -278,7 +278,7 @@ export default function PilierSeo() {
         <div className="enveloppe relance__in" data-revele="">
           <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="52" height="52" alt="" loading="lazy" />
           <p><strong>Une question sur « Combien de temps avant les premiers résultats » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-          <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+          <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
         </div>
       </aside>
 
@@ -344,7 +344,7 @@ export default function PilierSeo() {
             <aside className="relance relance--carte" aria-label="Une question ?" data-revele="">
               <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="44" height="44" alt="" loading="lazy" />
               <p><strong>Une question sur « Un ingénieur IT avec 20 ans d’expérience, pas un commercial » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
             </aside>
             <h3 className="titre-3" data-revele="">Un ingénieur IT avec 20 ans d’expérience, pas un commercial</h3>
             <p data-revele="">Derrière MKZ, un visage : Mickaël Leclerc, ingénieur informatique depuis 20 ans, installé à Dammartin-en-Goële. Il fait lui-même le travail, de l’audit au suivi mensuel, et vous parle en direct : pas de commercial, pas de ticket, pas de promesse en l’air.</p>
@@ -375,7 +375,7 @@ export default function PilierSeo() {
             <div className="cta-carte" data-theme="sombre" data-revele="">
               <p className="cta-bande__titre">Réservez votre <em className="degrade">audit SEO gratuit</em></p>
               <p>Choisissez un créneau de 30 minutes : nous analysons votre site et votre fiche Google en direct, et vous repartez avec un plan d’action.</p>
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon créneau de 30 min</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon créneau de 30 min</a>
             </div>
           </div>
         </div>
@@ -388,7 +388,7 @@ export default function PilierSeo() {
             <h2 className="titre-2">Questions <em className="degrade-rose">fréquentes</em></h2>
           </header>
           <p className="faq__note">Votre question n’est pas dans la liste ci-dessous ? Posez-la de vive voix, on y répond en trente minutes. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-          <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
+          <p className="centre"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
           <div className="faq">
             {espacesFaq(pillar.faq).map((f) => (
               <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
@@ -407,7 +407,7 @@ export default function PilierSeo() {
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit SEO gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit SEO gratuit</a>
             </div>
             <p className="appel__direct"><img className="appel__avatar" src="/images/charte/mickael-160.webp" width="40" height="40" alt="" loading="lazy" /><span>Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</span></p>
           </div>

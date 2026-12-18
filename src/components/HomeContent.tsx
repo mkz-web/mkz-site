@@ -8,7 +8,7 @@ import Button from "@/components/Button";
 import { homeFaqFr } from "@/content/home-faq";
 import { avisGoogle, ficheGoogle } from "@/content/avis-google";
 
-const CALENDLY = "https://calendly.com/mkz-consulting/30min";
+const RDV = "https://fireflies.ai/@mickael-leclerc/30-mins";
 
 /* ─── Structure « chapitres » ─── */
 
@@ -972,7 +972,7 @@ export default function HomeContent() {
           </MethodGrid>
           {/* Rappel d'action à mi-page (règle parcours de livraison-web). */}
           <div style={{ marginTop: 40 }}>
-            <Button href={CALENDLY}>R&eacute;server mes 30 minutes</Button>
+            <Button href={RDV}>R&eacute;server mes 30 minutes</Button>
           </div>
         </Container>
       </Section>
@@ -1064,7 +1064,7 @@ export default function HomeContent() {
             </DiffGrid>
           </DiffLayout>
           <div style={{ marginTop: 36 }}>
-            <Button href={CALENDLY}>Parler de mon projet, 30 min gratuites</Button>
+            <Button href={RDV}>Parler de mon projet, 30 min gratuites</Button>
           </div>
         </Container>
       </Section>
@@ -1154,7 +1154,7 @@ export default function HomeContent() {
             Gratuit, sans engagement, plan d&rsquo;action offert.
           </FinalText>
           <FinalActions>
-            <Button href={CALENDLY}>R&eacute;server mon cr&eacute;neau</Button>
+            <Button href={RDV}>R&eacute;server mon cr&eacute;neau</Button>
             <Button href="/contact/" variant="onDark">M&rsquo;&eacute;crire un message</Button>
           </FinalActions>
           <FinalMeta>

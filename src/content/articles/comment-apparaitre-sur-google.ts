@@ -352,7 +352,7 @@ const article: Article = {
       "title": "Trente minutes pour voir où vous en êtes",
       "text": "Fiche, site, avis : on regarde ensemble ce que Google montre de vous et ce qui bloque, sans jargon et sans engagement. Vous repartez avec les trois gestes à faire en premier, que vous travailliez avec nous ou non.",
       "button": "Réserver mon diagnostic gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

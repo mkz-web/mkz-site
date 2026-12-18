@@ -261,7 +261,7 @@ const article: Article = {
       "title": "Un site complet, qui vous appartient",
       "text": "Trente minutes au téléphone pour faire le point sur votre site, sans engagement.",
       "button": "Réserver un appel",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

@@ -1,10 +1,10 @@
 // Page /about/ à la nouvelle charte (maquette codée du 20/10/2026).
-// Écart voulu : liens internes en next/link, Calendly en nofollow.
+// Écart voulu : liens internes en next/link, Fireflies en nofollow.
 // Composant GÉNÉRÉ depuis la maquette (a-propos.html, version du 20/10/2026) par construire-page.mjs,
 // puis branché sur les données du site ; les écarts voulus sont listés ci-dessus.
 
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import "@/components/charte/metier.css";
 import "@/components/charte/pages.css";
@@ -20,7 +20,7 @@ export default function AProposCharte() {
           <h1 data-entree="">Mickaël <em className="degrade">Leclerc</em></h1>
           <p className="console__intro" data-entree="">Président de MKZ · ingénieur IT, +20 ans d’expérience</p>
           <div className="hero__actions" data-entree="">
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
             <span className="bio-console__ou">ou</span>
             <a className="bouton bouton--trait bouton--tel" href="tel:0769093909"><svg aria-hidden="true"><use href="#i-tel"/></svg>07 69 09 39 09</a>
           </div>
@@ -70,7 +70,7 @@ export default function AProposCharte() {
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
             </div>
             <p className="appel__direct"><img className="appel__avatar" src="/images/charte/mickael-160.webp" width="40" height="40" alt="" loading="lazy" /><span>Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</span></p>
           </div>

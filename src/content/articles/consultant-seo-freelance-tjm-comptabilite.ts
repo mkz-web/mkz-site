@@ -244,7 +244,7 @@ const article: Article = {
       "title": "Monte ton TJM sans casser tes prix",
       "text": "Tu veux qu'on travaille ta visibilité pour pouvoir, justement, augmenter ton TJM sans brader tes tarifs ? C'est exactement mon métier. Discutons-en 30 minutes, sans engagement.",
       "button": "Prendre rendez-vous",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

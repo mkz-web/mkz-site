@@ -2,13 +2,13 @@
 // Le texte vit aussi dans src/content/pillars/agence-web-77.ts (JSON-LD FAQPage, llms-full.txt) :
 // scripts/controler-charte.mjs refuse le build si une phrase du contenu n'est plus affichée ici.
 // Écarts voulus : FAQ générée depuis le contenu (source unique du visible et du JSON-LD), fiche Google
-// lue dans avis-google.ts, liens internes en next/link, Calendly en nofollow.
+// lue dans avis-google.ts, liens internes en next/link, Fireflies en nofollow.
 // Composant GÉNÉRÉ depuis la maquette (agence-web-77.html, version du 20/10/2026) par construire-page.mjs,
 // puis branché sur les données du site ; les écarts voulus sont listés ci-dessus.
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/agence-web-77";
@@ -27,7 +27,7 @@ export default function PilierAgence77() {
             <h1 className="titre-1" data-entree="">Agence web en Seine-et-Marne (77) ? <em className="degrade">Un consultant pour votre site et votre SEO</em></h1>
             <p className="mhero__intro" data-entree="">Création de sites internet et référencement local pour artisans, commerçants et TPE. Basés à Dammartin-en-Goële, nous intervenons dans tout le 77 : Meaux, Melun, Chelles, Roissy, Marne-la-Vallée. Vous êtes propriétaire de votre site à 100 %, et vous savez tout, noir sur blanc, avant de signer.</p>
             <div className="hero__actions" data-entree="">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
               <a className="mhero__tel" href="tel:0769093909">ou 07 69 09 39 09</a>
             </div>
             <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener" data-entree=""><span className="etoile" aria-hidden="true">★</span> {libellesAvis.fr.badge}</a>
@@ -147,7 +147,7 @@ export default function PilierAgence77() {
             <aside className="relance relance--carte" aria-label="Une question ?" data-revele="">
               <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="44" height="44" alt="" loading="lazy" />
               <p><strong>Une question sur « Référencement local (SEO) : être trouvé par les clients de votre ville » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
             </aside>
             <aside className="concret" aria-label="MKZ, concrètement" data-revele="">
               <ul className="engagements" data-revele-groupe="">
@@ -192,7 +192,7 @@ export default function PilierAgence77() {
               <svg className="retenir__chevron" viewBox="906 237.8 119.3 146" aria-hidden="true"><use href="#chevron"/></svg>
               <p className="petit">Un prix ferme, sans engagement</p>
               <p>30 minutes au téléphone ou autour d’un café : on analyse votre situation, on identifie les actions prioritaires, et vous repartez avec un devis ferme, que vous signiez ou non.</p>
-              <div className="retenir__action"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></div>
+              <div className="retenir__action"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></div>
             </aside>
           </div>
         </div>
@@ -202,7 +202,7 @@ export default function PilierAgence77() {
         <div className="enveloppe relance__in" data-revele="">
           <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="52" height="52" alt="" loading="lazy" />
           <p><strong>Une question sur « Propriétaire de votre site, vraiment : la différence avec la location » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-          <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+          <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
         </div>
       </aside>
 
@@ -275,7 +275,7 @@ export default function PilierAgence77() {
             <aside className="relance relance--carte" aria-label="Une question ?" data-revele="">
               <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="44" height="44" alt="" loading="lazy" />
               <p><strong>Une question sur « Meaux, Roissy et le nord Seine-et-Marne » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
             </aside>
             <div className="secteurs">
               <div className="secteur" data-revele="">
@@ -332,7 +332,7 @@ export default function PilierAgence77() {
               <p className="cta-bande__titre">Parlons de <em className="degrade">votre projet</em></p>
               <p>Audit gratuit de 30 minutes, réponse à toute demande sous 24 h, et un devis ferme avant tout engagement. Appelez le 07 69 09 39 09 ou choisissez un créneau en ligne : on se déplace partout en Seine-et-Marne.</p>
             </div>
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit (30 min)</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit (30 min)</a>
           </div>
         </div>
       </section>
@@ -344,7 +344,7 @@ export default function PilierAgence77() {
             <h2 className="titre-2">Questions <em className="degrade-rose">fréquentes</em></h2>
           </header>
           <p className="faq__note">Votre question n’est pas dans la liste ci-dessous ? Posez-la de vive voix, on y répond en trente minutes. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-          <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
+          <p className="centre"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
           <div className="faq">
             {espacesFaq(pillar.faq).map((f) => (
               <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
@@ -363,7 +363,7 @@ export default function PilierAgence77() {
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
             </div>
             <p className="appel__direct"><img className="appel__avatar" src="/images/charte/mickael-160.webp" width="40" height="40" alt="" loading="lazy" /><span>Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</span></p>
           </div>

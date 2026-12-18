@@ -1,6 +1,6 @@
 // Accueil MKZ à la nouvelle charte (maquette codée du 20/10/2026, V3 de l'accueil).
 // Écarts voulus avec la maquette :
-//   - liens internes relatifs (next/link), Calendly en nofollow, fiche Google lue dans avis-google.ts ;
+//   - liens internes relatifs (next/link), Fireflies en nofollow, fiche Google lue dans avis-google.ts ;
 //   - formulaire « Tester mon site » branché sur /audit-seo/?site= (GET natif, marche sans JavaScript) ;
 //   - avis et FAQ générés depuis leurs modules (source unique du visible et du JSON-LD FAQPage) ;
 //   - prix de l'accompagnement mis à la grille du 21/10/2026 (590 à 890 € HT, mesure IA comprise) ;
@@ -12,7 +12,7 @@
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { homeFaqFr } from "@/content/home-faq";
 import { avisGoogle, etoiles, ficheGoogle, libellesAvis } from "@/content/avis-google";
@@ -33,7 +33,7 @@ export default function AccueilContent() {
             <h1 className="titre-1" data-entree="">Un site internet qui fait <em className="degrade">sonner le téléphone</em>.</h1>
             <p className="hero__intro" data-entree="">Visible sur Google, cité par ChatGPT, et à vous. Je le crée, je le référence et je vous explique en français ce que je fais. Pour les artisans, commerçants et TPE d’Île-de-France qui veulent des clients, pas un joli site qui dort.</p>
             <div className="hero__actions" data-entree="">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">30 min avec Mickaël, gratuites</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">30 min avec Mickaël, gratuites</a>
               <Link className="bouton bouton--trait" href="/tarifs/">Voir les prix</Link>
             </div>
             <VideoIntro locale="fr" />
@@ -116,7 +116,7 @@ export default function AccueilContent() {
                   <button className="bouton bouton--plein" type="submit">Tester mon site</button>
                 </form>
                 <div className="ecran-ui__liens">
-                  <a className="bouton bouton--verre" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">30 min avec Mickaël, gratuites</a>
+                  <a className="bouton bouton--verre" href={RDV} target="_blank" rel="noopener noreferrer nofollow">30 min avec Mickaël, gratuites</a>
                   <Link className="lien" href="/outils/">Tous les outils gratuits</Link>
                 </div>
               </div>
@@ -279,7 +279,7 @@ export default function AccueilContent() {
             <li className="etape"><span className="etape__num" aria-hidden="true">02</span><h3 className="titre-3">Un plan, un prix, une date</h3><p>Un devis fixe, écrit. Le prix posé est le prix payé, et vous savez quand c'est livré. Pas d'option cachée qui arrive à la deuxième facture.</p></li>
             <li className="etape"><span className="etape__num" aria-hidden="true">03</span><h3 className="titre-3">Chaque mois, un point en français</h3><p>Ce qui a été fait, ce que ça a donné en demandes reçues, et la suite. Si ça ne bouge pas, on change de plan. C'est la réalité du référencement : on mesure, on corrige.</p></li>
           </ol>
-          <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mes 30 minutes</a></p>
+          <p className="centre"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mes 30 minutes</a></p>
         </div>
       </section>
 
@@ -343,7 +343,7 @@ export default function AccueilContent() {
               <p className="surtitre">Qui fait le travail</p>
               <h2 className="titre-2">Un consultant, <em className="degrade">pas une agence</em>.</h2>
               <p className="chapeau">Quand je dis consultant, c’est-à-dire : la personne qui vous répond au téléphone est celle qui fait le travail. Pas de commercial, pas de chef de projet, pas de stagiaire derrière. Ça coûte moins cher, et ça va plus vite. C’est tout.</p>
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Parler de mon projet, 30 min gratuites</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Parler de mon projet, 30 min gratuites</a>
             </header>
           </div>
           <ul className="engagements">
@@ -421,7 +421,7 @@ export default function AccueilContent() {
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon créneau</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon créneau</a>
               <Link className="bouton bouton--trait" href="/contact/">M’écrire un message</Link>
             </div>
             <p className="appel__direct"><img className="appel__avatar" src="/images/accueil/mickael.webp" width="40" height="40" alt="" loading="lazy" /><span>Ou directement : <a href="tel:0769093909">07 69 09 39 09</a> · réponse sous 24 h</span></p>

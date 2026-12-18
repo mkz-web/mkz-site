@@ -5,7 +5,7 @@
 // (rechargement complet), et son préchargement par next/link appliquait ses polices ici. Il
 // vise la page équivalente quand elle existe (pagePairs), l'accueil de l'autre langue sinon.
 import Link from "next/link";
-import { CALENDLY, switcherTargetFor, ui, type Locale } from "@/lib/i18n";
+import { RDV, switcherTargetFor, ui, type Locale } from "@/lib/i18n";
 
 const NAV_FR = [
   { name: "Accueil", href: "/" },
@@ -36,7 +36,7 @@ export default function Nav({ actif, chemin, locale = "fr" }: { actif: string | 
           </ul>
         </nav>
         <a className="nav__tel" href={en ? ui.en.header.phoneHref : "tel:0769093909"}>{en ? ui.en.header.phoneLabel : "07 69 09 39 09"}</a>
-        <a className="bouton bouton--plein nav__cta" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{en ? ui.en.header.cta : "Audit gratuit"}</a>
+        <a className="bouton bouton--plein nav__cta" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{en ? ui.en.header.cta : "Audit gratuit"}</a>
         {en ? (
           <span className="nav__langue"><a href={autre} lang="fr" hrefLang="fr">FR</a> / <span aria-current="true">EN</span></span>
         ) : (

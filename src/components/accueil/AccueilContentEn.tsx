@@ -8,7 +8,7 @@
 // FAQ visible et JSON-LD FAQPage de la même source (home-faq.ts). Animations : AccueilScripts.
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { CALENDLY, ui } from "@/lib/i18n";
+import { RDV, ui } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { homeFaqEn } from "@/content/home-faq";
 import { avisGoogle, etoiles, ficheGoogle, libellesAvis } from "@/content/avis-google";
@@ -51,7 +51,7 @@ export default function AccueilContentEn() {
             <h1 className="titre-1" data-entree="">Your site ranks in English. In France, it’s <em className="degrade">flat</em>.</h1>
             <p className="hero__intro" data-entree="">That is almost never a translation problem. It is a research problem: your French pages target your English keywords, in French. I do the keyword research in French first, then build the pages that rank on it, and make sure AI answers in French cite you rather than your competitor.</p>
             <div className="hero__actions" data-entree="">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Book a free 30-min review</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Book a free 30-min review</a>
               <Link className="bouton bouton--trait" href="/en/french-seo/">How French SEO works</Link>
             </div>
             <VideoIntro locale="en" />
@@ -133,7 +133,7 @@ export default function AccueilContentEn() {
                   <button className="bouton bouton--plein" type="submit">Test my site</button>
                 </form>
                 <div className="ecran-ui__liens">
-                  <a className="bouton bouton--verre" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Book a free 30-min review</a>
+                  <a className="bouton bouton--verre" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Book a free 30-min review</a>
                   <Link className="lien" href="/en/tools/">All the free tools</Link>
                 </div>
               </div>
@@ -275,7 +275,7 @@ export default function AccueilContentEn() {
               <li key={e.titre} className="etape"><span className="etape__num" aria-hidden="true">{String(k + 1).padStart(2, "0")}</span><h3 className="titre-3">{e.titre}</h3><p>{e.texte}</p></li>
             ))}
           </ol>
-          <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Book a free 30-min review</a></p>
+          <p className="centre"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Book a free 30-min review</a></p>
         </div>
       </section>
 
@@ -301,7 +301,7 @@ export default function AccueilContentEn() {
           </div>
         </div>
         <div className="enveloppe">
-          <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Talk about your French market, 30 min free</a></p>
+          <p className="centre"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Talk about your French market, 30 min free</a></p>
         </div>
       </section>
 
@@ -316,7 +316,7 @@ export default function AccueilContentEn() {
             <header className="consultant__texte">
               <p className="surtitre">Why me</p>
               <h2 className="titre-2">A French consultant, <em className="degrade">not a French-speaking department</em>.</h2>
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Book a free 30-min review</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Book a free 30-min review</a>
             </header>
           </div>
           <ul className="engagements">
@@ -377,7 +377,7 @@ export default function AccueilContentEn() {
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Book my slot</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Book my slot</a>
               <Link className="bouton bouton--trait" href="/en/contact/">Send me a message</Link>
             </div>
             <p className="appel__direct"><img className="appel__avatar" src="/images/accueil/mickael.webp" width="40" height="40" alt="" loading="lazy" /><span>Or directly: <a href={TEL}>{TEL_TEXTE}</a> · reply within 24h</span></p>

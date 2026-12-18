@@ -182,7 +182,7 @@ Une fusion sur `master` part en production en un peu plus d'une minute (66 s pou
 
 **MKZ**, SAS à associé unique, SIRET 983 662 784 00013, RCS Meaux. 1 rue Françoise Sagan, 77230 Dammartin-en-Goële. Le cabinet de [Mickaël Leclerc](https://mkz-consulting.fr/about/), ingénieur IT depuis plus de vingt ans (infrastructure, automatisation, DevOps), consultant indépendant en SEO et référencement IA en Seine-et-Marne. Un consultant, pas une agence : la personne qui répond est celle qui fait.
 
-Contact : [contact@mkz-consulting.fr](mailto:contact@mkz-consulting.fr) · 07 69 09 39 09 · [Réserver 30 minutes d'audit gratuit](https://calendly.com/mkz-consulting/30min)
+Contact : [contact@mkz-consulting.fr](mailto:contact@mkz-consulting.fr) · 07 69 09 39 09 · [Réserver 30 minutes d'audit gratuit](https://fireflies.ai/@mickael-leclerc/30-mins)
 
 ## Licence
 

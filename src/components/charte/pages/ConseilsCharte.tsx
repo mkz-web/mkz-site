@@ -4,7 +4,7 @@
 // Tout est lu dans les données : un article publié par la veille entre dans sa rubrique et dans
 // l'éventail sans retouche.
 import Link from "next/link";
-import { CALENDLY, ui, type Locale } from "@/lib/i18n";
+import { RDV, ui, type Locale } from "@/lib/i18n";
 import ChartePage from "../ChartePage";
 import { CarteArticle, classeGrille, pictoArticle, rubrique, type CarteArticleDonnees } from "../contenu";
 import "../metier.css";
@@ -112,7 +112,7 @@ export default function ConseilsCharte({ rubriques, derniers, locale = "fr" }: {
           <div data-revele="">
             <h2 className="titre-2">{t.ctaTitleBefore}<em className="degrade">{t.ctaTitleEm}</em>{t.ctaTitleAfter}</h2>
             <p className="chapeau">{t.ctaText}</p>
-            <p className="ligne-appel"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{t.ctaButton}</a></p>
+            <p className="ligne-appel"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{t.ctaButton}</a></p>
           </div>
           <div className="coup-main__outils" data-revele="">
             <span className="coup-main__icos" aria-hidden="true"><i><svg><use href="#i-loupe" /></svg></i><i><svg><use href="#i-etincelle" /></svg></i></span>

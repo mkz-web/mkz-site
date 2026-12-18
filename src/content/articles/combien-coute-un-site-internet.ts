@@ -502,7 +502,7 @@ const article: Article = {
       "title": "Parlons de votre projet, chiffres à l'appui",
       "text": "30 minutes au téléphone : on regarde votre activité, votre zone et votre budget. On vous dit honnêtement ce dont vous avez besoin, et ce dont vous n'avez pas besoin. Gratuit, sans engagement.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

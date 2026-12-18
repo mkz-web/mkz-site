@@ -95,7 +95,7 @@ const pillar: PillarPage = {
       title: "Not sure whether you need a rebuild or just better French pages?",
       text: "Thirty minutes, free. I look at what you have and tell you honestly which one it is. Saying you do not need a rebuild is a perfectly normal outcome of that call.",
       button: "Book a free 30-min review",
-      href: "https://calendly.com/mkz-consulting/30min",
+      href: "https://fireflies.ai/@mickael-leclerc/30-mins",
     },
   ],
   faq: [

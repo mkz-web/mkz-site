@@ -333,7 +333,7 @@ const article: Article = {
       "title": "Trente minutes pour remettre vos avis au travail",
       "text": "On regarde ensemble votre fiche, vos avis, vos réponses et ce qui bloque, puis vous repartez avec le lien, le QR code et la routine en place. Gratuit, sans engagement, que vous travailliez avec nous ou non.",
       "button": "Réserver mon diagnostic gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

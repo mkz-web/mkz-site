@@ -185,7 +185,7 @@ const pillar: PillarPage = {
       "title": "Et votre site, où en est-il ?",
       "text": "En 30 minutes, nous analysons votre site et votre fiche Google. Vous repartez avec un diagnostic clair, que vous travailliez ensuite avec nous ou non.",
       "button": "Réserver mon audit SEO gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     },
     {
       "type": "h2",
@@ -345,7 +345,7 @@ const pillar: PillarPage = {
       "title": "Réservez votre audit SEO gratuit",
       "text": "Choisissez un créneau de 30 minutes : nous analysons votre site et votre fiche Google en direct, et vous repartez avec un plan d'action.",
       "button": "Réserver mon créneau de 30 min",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

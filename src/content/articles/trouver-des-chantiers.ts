@@ -303,7 +303,7 @@ const article: Article = {
       "title": "Trente minutes pour chiffrer votre coût par chantier",
       "text": "On regarde ensemble ce que vous payez aux plateformes, ce que votre fiche et votre site ramènent déjà, et les trois gestes qui feront basculer la balance. Gratuit, sans engagement, que vous travailliez avec moi ou non.",
       "button": "Réserver mon diagnostic gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

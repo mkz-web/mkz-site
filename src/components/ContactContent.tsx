@@ -4,7 +4,7 @@ import styled from "@emotion/styled";
 import Link from "next/link";
 import { theme } from "@/lib/theme";
 import ContactForm from "@/components/ContactForm";
-import { ui, CALENDLY, type Locale } from "@/lib/i18n";
+import { ui, RDV, type Locale } from "@/lib/i18n";
 
 const PageHeader = styled.section`
   padding: 96px 24px 48px;
@@ -58,7 +58,7 @@ const ContentGrid = styled.div`
   @media (min-width: ${theme.breakpoints.lg}) { grid-template-columns: 2fr 1fr; gap: 48px; }
 `;
 
-/* Sous lg, les canaux directs (téléphone, Calendly) passent AVANT le
+/* Sous lg, les canaux directs (téléphone, Fireflies) passent AVANT le
    formulaire : sur téléphone, l'appel est le canal naturel et il tombait à
    1 198px, derrière 4 champs à remplir (mesuré les 21 et 28/08/2026).
    Le padding réduit rend aux champs 30px de large sur un écran de 375. */
@@ -124,7 +124,7 @@ const InfoLink = styled.a`
 // mais en <Link> Next (cibles internes).
 const InfoNavLink = InfoLink.withComponent(Link);
 
-const CalendlyCell = styled.a`
+const RdvCell = styled.a`
   display: block;
   background: ${theme.colors.accent};
   color: white;
@@ -134,14 +134,14 @@ const CalendlyCell = styled.a`
   &:hover { background: ${theme.colors.accentLight}; }
 `;
 
-const CalendlyTitle = styled.span`
+const RdvTitle = styled.span`
   display: block;
   font-family: ${theme.fonts.display};
   font-size: 19px;
   font-weight: 600;
 `;
 
-const CalendlyDesc = styled.span`
+const RdvDesc = styled.span`
   display: block;
   margin-top: 6px;
   font-size: 13px;
@@ -162,10 +162,10 @@ export default function ContactContent({ locale = "fr" }: { locale?: Locale }) {
       <ContentGrid>
         <FormCard><ContactForm locale={locale} /></FormCard>
         <SideStack>
-          <CalendlyCell href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">
-            <CalendlyTitle>{t.calendlyTitle}</CalendlyTitle>
-            <CalendlyDesc>{t.calendlyDesc}</CalendlyDesc>
-          </CalendlyCell>
+          <RdvCell href={RDV} target="_blank" rel="noopener noreferrer nofollow">
+            <RdvTitle>{t.rdvTitle}</RdvTitle>
+            <RdvDesc>{t.rdvDesc}</RdvDesc>
+          </RdvCell>
           <InfoCell>
             <InfoLabel>{t.labels.phone}</InfoLabel>
             <InfoLink href={phone.phoneHref}>{phone.phoneLabel}</InfoLink>

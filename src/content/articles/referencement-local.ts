@@ -536,7 +536,7 @@ const article: Article = {
       "title": "On regarde ensemble, gratuitement ?",
       "text": "En 30 minutes, Mickaël analyse en direct votre visibilité locale : fiche Google, avis, site, concurrents. Vous repartez avec un plan d'action clair, que vous travailliez avec nous ou non.",
       "button": "Réserver mon audit gratuit de 30 min",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

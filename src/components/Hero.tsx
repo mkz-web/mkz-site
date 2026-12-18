@@ -4,7 +4,7 @@ import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import Button, { baseStyles, primaryStyles } from "./Button";
 
-const CALENDLY = "https://calendly.com/mkz-consulting/30min";
+const RDV = "https://fireflies.ai/@mickael-leclerc/30-mins";
 
 const Section = styled.section`
   padding: 88px 24px 72px;
@@ -239,7 +239,7 @@ export default function Hero() {
           </ScanForm>
 
           <Actions>
-            <Button href={CALENDLY} variant="secondary">30 min avec Micka&euml;l, gratuites</Button>
+            <Button href={RDV} variant="secondary">30 min avec Micka&euml;l, gratuites</Button>
             <QuietLink href="/tarifs/">Voir les prix</QuietLink>
           </Actions>
           <MetaLine>

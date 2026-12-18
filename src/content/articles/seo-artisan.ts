@@ -228,7 +228,7 @@ const article: Article = {
       "title": "Un doute sur votre site actuel ?",
       "text": "En 30 minutes au téléphone, nous passons votre site et votre fiche Google au crible. Vous repartez avec des actions concrètes, avec ou sans nous ensuite.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     },
     {
       "type": "h2",
@@ -378,7 +378,7 @@ const article: Article = {
       "title": "Et si on regardait votre visibilité ensemble ?",
       "text": "Audit gratuit de 30 minutes : où vous apparaissez sur Google, ce que les IA disent de vous, et les 3 actions prioritaires pour décrocher plus de chantiers. Sans engagement, sans jargon.",
       "button": "Réserver mon audit gratuit de 30 min",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

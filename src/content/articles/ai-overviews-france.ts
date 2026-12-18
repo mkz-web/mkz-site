@@ -308,7 +308,7 @@ const article: Article = {
       "title": "Trente minutes pour relever vos requêtes",
       "text": "On regarde ensemble ce que Google affiche sur les recherches de vos clients, avec ou sans aperçu, ce que votre fiche et votre site y font, et les trois gestes à faire d'abord. Gratuit, sans engagement.",
       "button": "Réserver mon diagnostic gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

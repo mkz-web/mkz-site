@@ -7,7 +7,7 @@ import styled from "@emotion/styled";
 import { usePathname } from "next/navigation";
 import { theme } from "@/lib/theme";
 import Button from "@/components/Button";
-import { ui, CALENDLY, homeOf, switcherTargetFor, type Locale } from "@/lib/i18n";
+import { ui, RDV, homeOf, switcherTargetFor, type Locale } from "@/lib/i18n";
 import { openConsent } from "@/lib/consent";
 
 // Méga-footer « second héros » : accroche éditoriale + colonnes + signature.
@@ -266,7 +266,7 @@ export default function Footer({ locale = "fr" }: { locale?: Locale }) {
             {t.taglineAfter}
           </Tagline>
           <TopActions>
-            <Button href={CALENDLY}>{t.cta}</Button>
+            <Button href={RDV}>{t.cta}</Button>
             <TopPhone href={ui[locale].header.phoneHref}>
               {t.phonePrefix} <strong>{ui[locale].header.phoneLabel}</strong>
             </TopPhone>
@@ -303,7 +303,7 @@ export default function Footer({ locale = "fr" }: { locale?: Locale }) {
                       <FooterExtLink
                         href={link.href}
                         // nofollow comme dans Button : la nav du pied de page est rendue
-                        // sur toutes les pages, donc son lien externe (Calendly) sortait
+                        // sur toutes les pages, donc son lien externe (Fireflies) sortait
                         // 44 fois en suivi, mesuré le 19/08/2026. Les entrées tel: et
                         // mailto: ne sont pas concernées, elles ne transmettent rien.
                         {...(link.href.startsWith("http")

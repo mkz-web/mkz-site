@@ -12,7 +12,7 @@ import Link from "next/link";
 import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import Button from "@/components/Button";
-import { CALENDLY, ui, type Locale } from "@/lib/i18n";
+import { RDV, ui, type Locale } from "@/lib/i18n";
 
 export interface ToolCard {
   kicker: string;
@@ -326,7 +326,7 @@ export default function ToolsContent({
           <CtaTitle>{content.ctaTitle}</CtaTitle>
           <CtaText>{content.ctaText}</CtaText>
           <div style={{ marginTop: 32 }}>
-            <Button href={CALENDLY}>{content.ctaButton}</Button>
+            <Button href={RDV}>{content.ctaButton}</Button>
           </div>
         </CtaInner>
       </CtaSection>

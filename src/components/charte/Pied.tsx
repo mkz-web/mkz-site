@@ -2,7 +2,7 @@
 // Le bouton « Gérer les cookies » est branché par CharteScripts (ou AccueilScripts) sur openConsent.
 // prefetch={false} sur ses liens (16/12/2026) : arriver en bas de page demandait une quarantaine de fichiers pour rien.
 import Link from "next/link";
-import { CALENDLY, switcherTargetFor, ui, type Locale } from "@/lib/i18n";
+import { RDV, switcherTargetFor, ui, type Locale } from "@/lib/i18n";
 import { horsNext } from "@/lib/charte";
 
 export default function Pied({ chemin = "/", locale = "fr" }: { chemin?: string; locale?: Locale }) {
@@ -13,7 +13,7 @@ export default function Pied({ chemin = "/", locale = "fr" }: { chemin?: string;
         <div className="pied__haut">
           <p className="pied__phrase">Votre téléphone devrait <em className="teinte">sonner</em> plus souvent.</p>
           <div className="pied__appel">
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
             <p>ou directement : <strong><a href="tel:0769093909">07 69 09 39 09</a></strong></p>
           </div>
         </div>
@@ -88,7 +88,7 @@ function PiedEn({ chemin }: { chemin: string }) {
         <div className="pied__haut">
           <p className="pied__phrase">{t.taglineBefore}<em className="teinte">{t.taglineEm}</em>{t.taglineAfter}</p>
           <div className="pied__appel">
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{t.cta}</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{t.cta}</a>
             <p>{t.phonePrefix} <strong><a href={ui.en.header.phoneHref}>{ui.en.header.phoneLabel}</a></strong></p>
           </div>
         </div>

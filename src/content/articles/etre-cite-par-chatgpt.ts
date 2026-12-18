@@ -178,7 +178,7 @@ const article: Article = {
       "title": "Vous voulez savoir ce que l'IA dit de vous, aujourd'hui ?",
       "text": "Audit gratuit de 30 minutes : nous interrogeons ChatGPT, Perplexity et Google sur vos requêtes métier devant vous, et vous repartez avec la liste des concurrents cités à votre place.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     },
     {
       "type": "h2",

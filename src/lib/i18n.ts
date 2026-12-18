@@ -235,8 +235,8 @@ export interface UiStrings {
     kicker: string;
     title: string;
     subtitle: string;
-    calendlyTitle: string;
-    calendlyDesc: string;
+    rdvTitle: string;
+    rdvDesc: string;
     labels: { phone: string; email: string; address: string; hours: string };
     addressLines: string[];
     hoursLines: string[];
@@ -327,7 +327,7 @@ export interface UiStrings {
   };
 }
 
-const CALENDLY = "https://calendly.com/mkz-consulting/30min";
+const RDV = "https://fireflies.ai/@mickael-leclerc/30-mins";
 
 // Raisons d'un check autorité « na » (moteur functions/api/_engine.mjs) : la
 // phrase dit pourquoi la base n'a pas été lue, jamais une estimation à la place.
@@ -442,7 +442,7 @@ export const ui: Record<Locale, UiStrings> = {
             { label: "Référencement IA (GEO)", href: "/referencement-ia/" },
             { label: "Agence web Seine-et-Marne", href: "/agence-web-77/" },
             // Depuis le 21/08/2026, cette entrée pointe vers l'outil d'audit en
-            // libre-service et non plus vers Calendly : le CTA du bloc du haut
+            // libre-service et non plus vers Fireflies : le CTA du bloc du haut
             // couvre déjà la prise de rendez-vous, et le lien devient interne.
             { label: "Audit SEO gratuit en ligne", href: "/audit-seo/" },
             { label: "Empreinte d'une requête IA", href: "/empreinte-ia/" },
@@ -518,8 +518,8 @@ export const ui: Record<Locale, UiStrings> = {
       title: "Parlons de votre projet.",
       subtitle:
         "Remplissez le formulaire ou contactez-moi directement. Je réponds sous 24 h, et c'est bien moi qui décroche.",
-      calendlyTitle: "Réserver un créneau",
-      calendlyDesc: "Audit gratuit de 30 min, sans engagement",
+      rdvTitle: "Réserver un créneau",
+      rdvDesc: "Audit gratuit de 30 min, sans engagement",
       labels: { phone: "Téléphone", email: "Email", address: "Adresse", hours: "Horaires" },
       addressLines: ["1 rue Françoise Sagan", "77230 Dammartin-en-Goële"],
       hoursLines: ["Lundi - samedi : 9h - 21h", "Réponse sous 24 h garantie"],
@@ -853,7 +853,7 @@ export const ui: Record<Locale, UiStrings> = {
             { label: "AI search optimisation", href: "/en/ai-search-optimization/" },
             { label: "Website design", href: "/en/website-design/" },
             // Même bascule que côté français le 21/08/2026 : l'entrée vise
-            // l'outil d'audit, Calendly reste servi par le CTA du bloc du haut.
+            // l'outil d'audit, Fireflies reste servi par le CTA du bloc du haut.
             { label: "Free SEO & AI audit", href: "/en/seo-audit/" },
             { label: "Free tools", href: "/en/tools/" },
           ],
@@ -924,8 +924,8 @@ export const ui: Record<Locale, UiStrings> = {
       title: "Tell me about the French market problem.",
       subtitle:
         "Use the form or contact me directly. I reply within 24 hours, in English, and it is me answering rather than an inbox.",
-      calendlyTitle: "Book a slot",
-      calendlyDesc: "Free 30-minute review, no commitment",
+      rdvTitle: "Book a slot",
+      rdvDesc: "Free 30-minute review, no commitment",
       labels: { phone: "Phone", email: "Email", address: "Address", hours: "Hours" },
       addressLines: ["1 rue Françoise Sagan", "77230 Dammartin-en-Goële, France"],
       hoursLines: ["Monday to Saturday, 9am - 9pm CET", "Reply within 24 hours"],
@@ -1174,4 +1174,4 @@ export const ui: Record<Locale, UiStrings> = {
   },
 };
 
-export { CALENDLY };
+export { RDV };

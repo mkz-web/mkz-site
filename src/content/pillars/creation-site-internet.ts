@@ -226,7 +226,7 @@ const pillar: PillarPage = {
       "title": "Et si on regardait votre projet ensemble ?",
       "text": "30 minutes au téléphone : on étudie votre zone, vos concurrents et ce qu'un site peut vraiment vous rapporter. Gratuit, sans engagement, sans jargon.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     },
     {
       "type": "h2",
@@ -293,7 +293,7 @@ const pillar: PillarPage = {
       "title": "Votre site, vos clients, votre propriété",
       "text": "Réservez votre audit gratuit de 30 minutes : nous chiffrons votre projet, vérifions vos aides régionales et vous repartez avec un plan clair, que vous signiez avec nous ou non.",
       "button": "Réserver mon audit gratuit (30 min)",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

@@ -6,7 +6,7 @@
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { formulaireScan } from "@/lib/webmcp-formulaires";
 import "@/components/charte/metier.css";
@@ -164,7 +164,7 @@ export default function OutilsCharte() {
             <img className="signature__photo" src="/images/charte/mickael-480.webp" width="480" height="480" loading="lazy" alt="Mickaël Leclerc, fondateur de MKZ" />
             <h2 className="titre-2">Un humain plutôt <em className="degrade">qu’un outil</em> ?</h2>
             <p className="chapeau">30 minutes gratuites avec Mickaël : on regarde vos résultats ensemble, et vous repartez avec un plan d’action concret. Que vous travailliez avec nous ou non.</p>
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mes 30 minutes gratuites</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mes 30 minutes gratuites</a>
           </div>
         </div>
       </section>

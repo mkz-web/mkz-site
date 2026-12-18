@@ -6,7 +6,7 @@
 // (ProfilePage) que les moteurs de réponse citent.
 // Les quatre règles de « How I work » deviennent les quatre engagements numérotés de la maquette.
 import Link from "next/link";
-import { CALENDLY, ui } from "@/lib/i18n";
+import { RDV, ui } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import "@/components/charte/metier.css";
 import "@/components/charte/pages.css";
@@ -30,7 +30,7 @@ export default function AProposCharteEn() {
           <h1 data-entree="">The person who will actually <em className="degrade">do the work.</em></h1>
           <p className="console__intro" data-entree="">If you are hiring someone to make your French market work, there is really only one question worth asking: is this person genuinely French, and do they measure what they claim? Here is my answer to both, with enough detail that you can check it.</p>
           <div className="hero__actions" data-entree="">
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{p.ctaPrimary}</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{p.ctaPrimary}</a>
             <span className="bio-console__ou">or</span>
             <a className="bouton bouton--trait bouton--tel" href={ui.en.header.phoneHref}><svg aria-hidden="true"><use href="#i-tel"/></svg>{ui.en.header.phoneLabel}</a>
           </div>
@@ -93,7 +93,7 @@ export default function AProposCharteEn() {
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{p.ctaPrimary}</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{p.ctaPrimary}</a>
             </div>
             <p className="appel__direct"><img className="appel__avatar" src="/images/charte/mickael-160.webp" width="40" height="40" alt="" loading="lazy" /><span>{p.fallbackPrefix} <a href={ui.en.header.phoneHref}>{ui.en.header.phoneLabel}</a>. {p.fallbackSuffix}</span></p>
           </div>

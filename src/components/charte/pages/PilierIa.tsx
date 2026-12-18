@@ -2,12 +2,12 @@
 // Le texte vit aussi dans src/content/pillars/referencement-ia.ts (JSON-LD FAQPage, llms-full.txt) :
 // scripts/controler-charte.mjs refuse le build si une phrase du contenu n'est plus affichée ici.
 // Écarts voulus : FAQ générée depuis le contenu (source unique du visible et du JSON-LD), fiche Google
-// lue dans avis-google.ts, liens internes en next/link, Calendly en nofollow.
+// lue dans avis-google.ts, liens internes en next/link, Fireflies en nofollow.
 // Composant GÉNÉRÉ depuis la maquette (referencement-ia.html, version du 20/10/2026) par construire-page.mjs,
 // puis branché sur les données du site ; les écarts voulus sont listés ci-dessus.
 
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { espacesFaq } from "@/lib/typo";
 import pillar from "@/content/pillars/referencement-ia";
@@ -26,7 +26,7 @@ export default function PilierIa() {
             <h1 className="titre-1" data-entree="">Référencement IA : <em className="degrade-chaud">devenez la source que ChatGPT cite</em></h1>
             <p className="mhero__intro" data-entree="">Vos clients ne tapent plus dix mots-clés, ils posent une question. Et l’IA ne répond pas par dix liens : elle donne une réponse, avec deux ou trois sources. Nous faisons en sorte que l’une d’elles soit vous.</p>
             <div className="hero__actions" data-entree="">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
               <a className="mhero__tel" href="tel:0769093909">ou 07 69 09 39 09</a>
             </div>
             <a className="note-google" href={ficheGoogle.url} target="_blank" rel="noopener" data-entree=""><span className="etoile" aria-hidden="true">★</span> {libellesAvis.fr.badge}</a>
@@ -140,7 +140,7 @@ export default function PilierIa() {
         <div className="enveloppe relance__in" data-revele="">
           <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="52" height="52" alt="" loading="lazy" />
           <p><strong>Une question sur « Ce que nous faisons concrètement pour vous faire citer » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-          <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+          <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
         </div>
       </aside>
 
@@ -190,7 +190,7 @@ export default function PilierIa() {
               <p className="cta-bande__titre">Vous êtes cité, ou pas ? <em className="degrade">On peut le vérifier en 30 minutes.</em></p>
               <p>Audit gratuit et sans engagement : nous interrogeons ChatGPT, Perplexity et Google sur vos requêtes métier devant vous, et vous repartez avec la liste de ce qui vous empêche d’être repris.</p>
             </div>
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
           </div>
         </div>
       </section>
@@ -214,7 +214,7 @@ export default function PilierIa() {
         <div className="enveloppe relance__in" data-revele="">
           <img className="relance__avatar" src="/images/charte/mickael-160.webp" width="52" height="52" alt="" loading="lazy" />
           <p><strong>Une question sur « Est-ce que ça vaut le coup pour une TPE » ?</strong> Trente minutes au téléphone, sans engagement, et vous repartez avec un avis clair. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-          <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
+          <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a>
         </div>
       </aside>
 
@@ -270,7 +270,7 @@ export default function PilierIa() {
             <h2 className="titre-2">Questions <em className="degrade-rose">fréquentes</em></h2>
           </header>
           <p className="faq__note">Votre question n’est pas dans la liste ci-dessous ? Posez-la de vive voix, on y répond en trente minutes. Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</p>
-          <p className="centre"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
+          <p className="centre"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit gratuit</a></p>
           <div className="faq">
             {espacesFaq(pillar.faq).map((f) => (
               <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
@@ -289,7 +289,7 @@ export default function PilierIa() {
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit IA gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon audit IA gratuit</a>
             </div>
             <p className="appel__direct"><img className="appel__avatar" src="/images/charte/mickael-160.webp" width="40" height="40" alt="" loading="lazy" /><span>Ou appelez directement : <a href="tel:0769093909">07 69 09 39 09</a>. On décroche.</span></p>
           </div>

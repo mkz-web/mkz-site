@@ -509,7 +509,7 @@ const article: Article = {
       "title": "Faites auditer votre site gratuitement (30 min, sans jargon)",
       "text": "Réservez un créneau de 30 minutes : je passe votre site et votre fiche Google au contrôle technique, en direct avec vous, et vous repartez avec vos 3 priorités. Gratuit, sans engagement, et vous comprenez chaque mot.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

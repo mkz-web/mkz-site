@@ -265,7 +265,7 @@ const article: Article = {
       "title": "Toujours introuvable ? On regarde ensemble",
       "text": "Trente minutes gratuites avec Mickaël : on ouvre votre Search Console, on identifie la cause exacte et vous repartez avec la correction à faire, ou faite avec vous. Sans engagement.",
       "button": "Réserver mes 30 minutes gratuites",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

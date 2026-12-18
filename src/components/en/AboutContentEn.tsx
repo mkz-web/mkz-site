@@ -4,7 +4,7 @@ import Link from "next/link";
 import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import Button from "@/components/Button";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 
 // « À propos » anglais. Ce n'est pas la traduction de AboutContent.tsx : la page
 // française rassure un artisan sur le fait qu'on parlera sans jargon, la page
@@ -171,7 +171,7 @@ export default function AboutContentEn() {
         {/* Une action dans le premier écran, comme sur la page française :
             avant, le seul CTA de la page vivait dans le bandeau final. */}
         <div style={{ marginTop: 28 }}>
-          <Button href={CALENDLY}>Book a free 30-min review</Button>
+          <Button href={RDV}>Book a free 30-min review</Button>
         </div>
 
         <IdentityCard>
@@ -283,7 +283,7 @@ export default function AboutContentEn() {
           cite you. Free, no commitment, and the findings are yours whether or not you
           work with me.
         </CtaText>
-        <Button href={CALENDLY}>Book a free 30-min review</Button>
+        <Button href={RDV}>Book a free 30-min review</Button>
       </CtaBand>
     </>
   );

@@ -5,7 +5,7 @@
 // JavaScript il envoie vers /en/seo-audit/?site=. FAQ visible et JSON-LD FAQPage de la même source.
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { CALENDLY, ui } from "@/lib/i18n";
+import { RDV, ui } from "@/lib/i18n";
 import type { AuditFaqItem, AuditPageContent } from "@/components/audit/AuditContent";
 import ChartePage from "@/components/charte/ChartePage";
 import AuditScan from "@/components/audit/AuditScan";
@@ -105,7 +105,7 @@ export default function AuditCharteEn({ content: c, faq }: { content: AuditPageC
             <img className="signature__photo" src="/images/charte/mickael-480.webp" width="480" height="480" loading="lazy" alt="Mickaël Leclerc, founder of MKZ" />
             <h2 className="titre-2">Rather talk to <em className="degrade">a human</em>?</h2>
             <p className="chapeau">{c.ctaText}</p>
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{c.ctaButton}</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{c.ctaButton}</a>
           </div>
         </div>
       </section>

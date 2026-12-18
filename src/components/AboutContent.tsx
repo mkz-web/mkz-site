@@ -6,7 +6,7 @@ import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import Button from "@/components/Button";
 
-const CALENDLY = "https://calendly.com/mkz-consulting/30min";
+const RDV = "https://fireflies.ai/@mickael-leclerc/30-mins";
 
 const PageHeader = styled.section`
   padding: 96px 24px 48px;
@@ -213,7 +213,7 @@ export default function AboutContent() {
         <Title>Micka&euml;l Leclerc</Title>
         <Subtitle>Pr&eacute;sident de MKZ · ing&eacute;nieur IT, +20 ans d&rsquo;exp&eacute;rience</Subtitle>
         <HeaderActions>
-          <Button href={CALENDLY}>R&eacute;server mon audit gratuit</Button>
+          <Button href={RDV}>R&eacute;server mon audit gratuit</Button>
           <ActionPhone href="tel:0769093909">ou 07 69 09 39 09</ActionPhone>
         </HeaderActions>
       </PageHeader>
@@ -311,7 +311,7 @@ export default function AboutContent() {
           <CTATitle>Envie d&rsquo;en <em>discuter</em> ?</CTATitle>
           <CTAText>R&eacute;servez un cr&eacute;neau de 30 minutes. C&rsquo;est gratuit et sans engagement.</CTAText>
           <div style={{ marginTop: 32 }}>
-            <Button href={CALENDLY}>R&eacute;server mon audit gratuit</Button>
+            <Button href={RDV}>R&eacute;server mon audit gratuit</Button>
           </div>
         </CTAInner>
       </CTASection>

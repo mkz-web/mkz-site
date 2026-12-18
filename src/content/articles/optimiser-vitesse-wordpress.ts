@@ -512,7 +512,7 @@ const article: Article = {
       "title": "Audit vitesse offert : 30 minutes au téléphone",
       "text": "Réservez un créneau : nous testons votre site en direct avec vous, nous identifions ce qui le ralentit vraiment, et vous repartez avec un plan d'action clair, étape par étape. Sans engagement.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

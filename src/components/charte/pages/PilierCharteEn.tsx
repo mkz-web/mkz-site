@@ -8,7 +8,7 @@
 // titre qui suit ~3 000 caractères sans action, 8 au plus, plus un rappel avant la FAQ.
 import Link from "next/link";
 import type { Block, PillarPage } from "@/lib/articles/types";
-import { CALENDLY, ui } from "@/lib/i18n";
+import { RDV, ui } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import { Bloc } from "@/components/charte/ArticleCharte";
 import { enLigne } from "@/components/charte/contenu";
@@ -22,7 +22,7 @@ function Rappel({ texte }: { texte: string }) {
   return (
     <aside className="encadre encadre--appel">
       <p>{texte}</p>
-      <div><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{p.ctaPrimary}</a></div>
+      <div><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{p.ctaPrimary}</a></div>
     </aside>
   );
 }
@@ -77,7 +77,7 @@ export default function PilierCharteEn({
             <h1 className="titre-1" data-entree="">{tete}<em className="degrade">{fin}</em></h1>
             <p className="mhero__intro" data-entree="">{enLigne(pillar.heroLead)}</p>
             <div className="hero__actions" data-entree="">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{p.ctaPrimary}</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{p.ctaPrimary}</a>
               <a className="mhero__tel" href={ui.en.header.phoneHref}>{p.phonePrefix} {ui.en.header.phoneLabel}</a>
             </div>
           </div>
@@ -133,7 +133,7 @@ export default function PilierCharteEn({
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{finalCta.button}</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{finalCta.button}</a>
             </div>
             <p className="appel__direct"><img className="appel__avatar" src="/images/charte/mickael-160.webp" width="40" height="40" alt="" loading="lazy" /><span>{p.fallbackPrefix} <a href={ui.en.header.phoneHref}>{ui.en.header.phoneLabel}</a>. {p.fallbackSuffix}</span></p>
           </div>

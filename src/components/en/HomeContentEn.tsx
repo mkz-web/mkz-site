@@ -4,7 +4,7 @@ import Link from "next/link";
 import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import Button, { baseStyles, primaryStyles } from "@/components/Button";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import { homeFaqEn } from "@/content/home-faq";
 import { avisGoogle, ficheGoogle } from "@/content/avis-google";
 
@@ -934,7 +934,7 @@ export default function HomeContentEn() {
               <ScanButton type="submit">Test my site</ScanButton>
             </ScanForm>
             <HeroActions>
-              <Button href={CALENDLY} variant="secondary">Book a free 30-min review</Button>
+              <Button href={RDV} variant="secondary">Book a free 30-min review</Button>
               <QuietLink href="/en/french-seo/">How French SEO works</QuietLink>
             </HeroActions>
             <HeroMeta>
@@ -1115,7 +1115,7 @@ export default function HomeContentEn() {
           {/* Mid-page action: 7 mobile screens without one between the services section and
               the final block, measured 21/08/2026 (livraison-web journey rule). */}
           <div style={{ marginTop: 40 }}>
-            <Button href={CALENDLY}>Book a free 30-min review</Button>
+            <Button href={RDV}>Book a free 30-min review</Button>
           </div>
         </Container>
       </Section>
@@ -1175,7 +1175,7 @@ export default function HomeContentEn() {
             ))}
           </ReviewGrid>
           <div style={{ marginTop: 36 }}>
-            <Button href={CALENDLY}>Talk about your French market, 30 min free</Button>
+            <Button href={RDV}>Talk about your French market, 30 min free</Button>
           </div>
         </Container>
       </Section>
@@ -1247,7 +1247,7 @@ export default function HomeContentEn() {
             no strings, and you keep them either way.
           </FinalText>
           <FinalActions>
-            <Button href={CALENDLY}>Book my slot</Button>
+            <Button href={RDV}>Book my slot</Button>
             <Button href="/en/contact/" variant="onDark">Send me a message</Button>
           </FinalActions>
           <FinalMeta>

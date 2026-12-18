@@ -10,7 +10,7 @@ import {
   renderInline,
 } from "@/components/article/ArticleRenderer";
 import type { Block } from "@/lib/articles/types";
-import { ui, CALENDLY, type Locale } from "@/lib/i18n";
+import { ui, RDV, type Locale } from "@/lib/i18n";
 
 // Gabarit des pages piliers transactionnelles, dans les deux langues
 // (/creation-site-internet/, /referencement-seo/, /agence-web-77/ côté français ;
@@ -251,7 +251,7 @@ export default function PillarContent({
           {t.pillar.fallbackPrefix} <a href={t.header.phoneHref}>{t.header.phoneLabel}</a>. {t.pillar.fallbackSuffix}
         </small>
       </p>
-      <Button href={CALENDLY}>{t.pillar.ctaPrimary}</Button>
+      <Button href={RDV}>{t.pillar.ctaPrimary}</Button>
     </MidCta>
   );
   const rappelFaq = rappelDe(t.pillar.preFaqCtaText);
@@ -270,7 +270,7 @@ export default function PillarContent({
             <HeroTitle>{data.title}</HeroTitle>
             <HeroLead>{renderInline(data.lead)}</HeroLead>
             <HeroCtas>
-              <Button href={CALENDLY}>{t.pillar.ctaPrimary}</Button>
+              <Button href={RDV}>{t.pillar.ctaPrimary}</Button>
               <HeroPhone href={t.header.phoneHref}>
                 {t.pillar.phonePrefix} {t.header.phoneLabel}
               </HeroPhone>
@@ -318,7 +318,7 @@ export default function PillarContent({
       <FinalCta>
         <FinalTitle>{data.finalCta.title}</FinalTitle>
         <FinalText>{data.finalCta.text}</FinalText>
-        <Button href={CALENDLY}>{data.finalCta.button}</Button>
+        <Button href={RDV}>{data.finalCta.button}</Button>
         <FinalFallback>
           {t.pillar.fallbackPrefix}{" "}
           <a href={t.header.phoneHref}>{t.header.phoneLabel}</a>. {t.pillar.fallbackSuffix}

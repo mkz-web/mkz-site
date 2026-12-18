@@ -469,7 +469,7 @@ const article: Article = {
       "title": "Faites le point en 30 minutes, gratuitement",
       "text": "Vous hésitez entre le faire vous-même, un freelance ou une agence ? Réservez un audit gratuit de 30 minutes avec Mickaël : on vous dit honnêtement ce dont vous avez besoin, même si la réponse est « faites-le vous-même ».",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

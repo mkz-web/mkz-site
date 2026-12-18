@@ -5,7 +5,7 @@
 // reste en français (décision mesurée du 15/08/2026) : sa carte le dit.
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { CALENDLY, ui } from "@/lib/i18n";
+import { RDV, ui } from "@/lib/i18n";
 import type { ToolsPageContent } from "@/components/ToolsContent";
 import ChartePage from "@/components/charte/ChartePage";
 import { enLigne } from "@/components/charte/contenu";
@@ -129,7 +129,7 @@ export default function OutilsCharteEn({ content: c }: { content: ToolsPageConte
             <img className="signature__photo" src="/images/charte/mickael-480.webp" width="480" height="480" loading="lazy" alt="Mickaël Leclerc, founder of MKZ" />
             <h2 className="titre-2">Rather talk to <em className="degrade">a human</em>?</h2>
             <p className="chapeau">{c.ctaText}</p>
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">{c.ctaButton}</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">{c.ctaButton}</a>
           </div>
         </div>
       </section>

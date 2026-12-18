@@ -153,7 +153,7 @@ const article: Article = {
       "title": "Pas sûr de ce que votre serveur répond vraiment ?",
       "text": "Audit gratuit de 30 minutes : nous regardons ensemble votre robots.txt réellement servi, les robots autorisés, et ce que les moteurs IA répondent aujourd'hui sur votre métier.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     },
     {
       "type": "h2",

@@ -8,7 +8,7 @@
 import styled from "@emotion/styled";
 import Link from "next/link";
 import { theme } from "@/lib/theme";
-import { CALENDLY, type Locale } from "@/lib/i18n";
+import { RDV, type Locale } from "@/lib/i18n";
 import AuditScan from "./AuditScan";
 
 export interface AuditFaqItem {
@@ -278,7 +278,7 @@ export default function AuditContent({
         <CtaBand>
           <CtaTitle>{content.ctaTitle}</CtaTitle>
           <CtaText>{content.ctaText}</CtaText>
-          <CtaButton href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">
+          <CtaButton href={RDV} target="_blank" rel="noopener noreferrer nofollow">
             {content.ctaButton}
           </CtaButton>
         </CtaBand>

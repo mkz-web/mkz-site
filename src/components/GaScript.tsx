@@ -98,7 +98,7 @@ const gaLoader = `(function () {
     gtag("event", name, p);
   }
   w.mkzTrack = track;
-  // Clics sortants de contact, délégués au document : Calendly, téléphone,
+  // Clics sortants de contact, délégués au document : Fireflies, téléphone,
   // WhatsApp, où que soit le lien (header, footer, corps). Comparaison par
   // HOSTNAME, jamais par sous-chaîne (les liens de la barre « Résumer avec
   // l'IA » portent l'URL canonique en paramètre).
@@ -115,7 +115,7 @@ const gaLoader = `(function () {
     if (href.indexOf("tel:") === 0) { track("clic_tel", { page: location.pathname }); return; }
     var host;
     try { host = new URL(a.href, location.href).hostname; } catch (err) { return; }
-    if (host === "calendly.com" || host.slice(-13) === ".calendly.com") {
+    if (host === "fireflies.ai" || host.slice(-13) === ".fireflies.ai") {
       track("clic_calendly", { page: location.pathname });
     } else if (host === "wa.me" || host === "api.whatsapp.com") {
       track("clic_whatsapp", { page: location.pathname });

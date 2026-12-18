@@ -6,7 +6,7 @@ import styled from "@emotion/styled";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { theme } from "@/lib/theme";
-import { ui, CALENDLY, homeOf, switcherTargetFor, type Locale } from "@/lib/i18n";
+import { ui, RDV, homeOf, switcherTargetFor, type Locale } from "@/lib/i18n";
 
 const HeaderWrapper = styled.header`
   position: fixed;
@@ -341,7 +341,7 @@ export default function Header({ locale = "fr" }: { locale?: Locale }) {
         <RightSide>
           <DesktopOnly>
             <Phone href={t.header.phoneHref}>{t.header.phoneLabel}</Phone>
-            <CTALink href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">
+            <CTALink href={RDV} target="_blank" rel="noopener noreferrer nofollow">
               {t.header.cta}
             </CTALink>
           </DesktopOnly>
@@ -383,7 +383,7 @@ export default function Header({ locale = "fr" }: { locale?: Locale }) {
                 visible sans ouvrir le menu. Le dupliquer ferait deux boutons
                 identiques à l'écran quand le menu est ouvert. */}
             <li>
-              <MobileCTA href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow" onClick={() => setMobileOpen(false)}>
+              <MobileCTA href={RDV} target="_blank" rel="noopener noreferrer nofollow" onClick={() => setMobileOpen(false)}>
                 {t.header.cta}
               </MobileCTA>
             </li>

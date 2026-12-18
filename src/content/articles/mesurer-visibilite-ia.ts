@@ -194,7 +194,7 @@ const article: Article = {
       "title": "On peut faire ce relevé ensemble, gratuitement",
       "text": "Audit de 30 minutes : nous posons vos questions métier à ChatGPT, Perplexity et Google devant vous. Vous repartez avec votre part de voix de départ, les concurrents cités à votre place, et les priorités dans l'ordre.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     },
     {
       "type": "h2",

@@ -524,7 +524,7 @@ const article: Article = {
       "title": "Audit gratuit de 30 minutes",
       "text": "On regarde ensemble votre fiche, votre site et votre visibilité locale. Vous repartez avec un plan d'action clair, que vous travailliez avec nous ou non.",
       "button": "Réserver mon créneau gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

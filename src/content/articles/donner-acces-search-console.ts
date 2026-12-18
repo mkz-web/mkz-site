@@ -260,7 +260,7 @@ const article: Article = {
       "title": "Vos chiffres Google, lus avec vous",
       "text": "Trente minutes au téléphone pour regarder ce que votre Search Console dit de votre site, sans engagement.",
       "button": "Réserver un appel",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

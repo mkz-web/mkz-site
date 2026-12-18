@@ -466,7 +466,7 @@ const article: Article = {
       "title": "Et si on regardait votre site ensemble ?",
       "text": "30 minutes au téléphone, gratuites et sans engagement : nous passons votre site en revue et vous disons franchement si une refonte se justifie, et à quel prix.",
       "button": "Réserver mon audit gratuit de 30 min",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

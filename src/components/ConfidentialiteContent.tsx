@@ -33,7 +33,7 @@ export default function ConfidentialiteContent() {
       <Text>Nous collectons uniquement les donn&eacute;es que vous nous transmettez volontairement via :</Text>
       <List>
         <ListItem><strong>Le formulaire de contact :</strong> nom, adresse email, sujet et message</ListItem>
-        <ListItem><strong>La prise de rendez-vous :</strong> nom et adresse email (via Calendly)</ListItem>
+        <ListItem><strong>La prise de rendez-vous :</strong> nom et adresse email (via Fireflies)</ListItem>
         <ListItem><strong>Les appels t&eacute;l&eacute;phoniques :</strong> num&eacute;ro de t&eacute;l&eacute;phone et informations &eacute;chang&eacute;es</ListItem>
         <ListItem><strong>L&rsquo;outil d&rsquo;audit SEO gratuit :</strong> adresse email et adresse du site analys&eacute;,
         uniquement si vous demandez le rapport et cochez la case de consentement. Le scan lui-m&ecirc;me ne
@@ -81,7 +81,7 @@ export default function ConfidentialiteContent() {
         <ListItem><strong>Cloudflare, Inc.</strong> : h&eacute;bergement et diffusion du site web (&Eacute;tats-Unis)</ListItem>
         <ListItem><strong>Web3Forms</strong> (Web3Creative) : acheminement des messages envoy&eacute;s via le
         formulaire de contact et des demandes de rapport de l&rsquo;outil d&rsquo;audit (Inde)</ListItem>
-        <ListItem><strong>Calendly LLC</strong> : gestion de la prise de rendez-vous en ligne (&Eacute;tats-Unis)</ListItem>
+        <ListItem><strong>Fireflies.ai Corp.</strong> : gestion de la prise de rendez-vous en ligne (&Eacute;tats-Unis)</ListItem>
         <ListItem><strong>Microsoft Corporation</strong> : mesure d&rsquo;audience et analyse de l&rsquo;usage du site
         via Microsoft Clarity, uniquement apr&egrave;s votre consentement (&Eacute;tats-Unis)</ListItem>
         <ListItem><strong>Google Ireland Limited</strong> : mesure d&rsquo;audience via Google Analytics 4,
@@ -92,7 +92,7 @@ export default function ConfidentialiteContent() {
       <SectionTitle>Transferts de donn&eacute;es hors Union europ&eacute;enne</SectionTitle>
       <Text>
         Quatre de nos cinq sous-traitants sont &eacute;tablis hors de l&rsquo;Union europ&eacute;enne : <strong>Cloudflare, Inc.</strong>,
-        <strong> Calendly LLC</strong> et <strong>Microsoft Corporation</strong> aux &Eacute;tats-Unis,
+        <strong> Fireflies.ai Corp.</strong> et <strong>Microsoft Corporation</strong> aux &Eacute;tats-Unis,
         <strong> Web3Forms</strong> en Inde ; <strong>Google Ireland Limited</strong> est &eacute;tabli en Irlande
         mais peut transf&eacute;rer les donn&eacute;es de Google Analytics vers Google LLC aux &Eacute;tats-Unis. L&rsquo;h&eacute;bergement du site, l&rsquo;envoi du formulaire de contact,
         la prise de rendez-vous et la mesure d&rsquo;audience impliquent donc un transfert de
@@ -122,7 +122,7 @@ export default function ConfidentialiteContent() {
         Le d&eacute;tail de ces engagements est consultable sur&nbsp;
         <Link href="https://www.cloudflare.com/trust-hub/gdpr/" target="_blank" rel="noopener noreferrer">le centre de conformit&eacute; de Cloudflare</Link>,&nbsp;
         <Link href="https://web3forms.com/dpa" target="_blank" rel="noopener noreferrer">l&rsquo;accord de traitement de Web3Forms</Link>,&nbsp;
-        <Link href="https://calendly.com/legal/data-processing-addendum" target="_blank" rel="noopener noreferrer nofollow">celui de Calendly</Link>,&nbsp;
+        <Link href="https://fireflies.ai/data-processing-agreement" target="_blank" rel="noopener noreferrer nofollow">celui de Fireflies</Link>,&nbsp;
         <Link href="https://privacy.microsoft.com/fr-fr/privacystatement" target="_blank" rel="noopener noreferrer">la d&eacute;claration de confidentialit&eacute; de Microsoft</Link>
         &nbsp;et&nbsp;
         <Link href="https://business.safety.google/adsprocessorterms/" target="_blank" rel="noopener noreferrer">les conditions de traitement des donn&eacute;es de Google</Link>.

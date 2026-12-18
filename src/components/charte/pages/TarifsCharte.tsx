@@ -9,7 +9,7 @@
 // puis branché sur les données du site ; les écarts voulus sont listés ci-dessus.
 
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import "@/components/charte/metier.css";
 import "@/components/charte/pages.css";
@@ -88,7 +88,7 @@ export default function TarifsCharte({ faq }: { faq: { q: string; a: string }[] 
             <div className="formule"><h3 className="titre-3">Partenaire</h3><p className="formule__prix">99 € HT/mois</p><ul><li>Tout Sérénité</li><li>3 h d’évolutions par mois</li><li>Point trimestriel sur vos chiffres</li></ul></div>
           </div>
           <p className="note-prix" data-revele="">Sans engagement de durée. Repère marché 2026 : de 39 à 290 €/mois, et de 100 à 500 €/mois en agence.</p>
-          <div className="ligne-appel" data-revele=""><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Parler de mon site, 30 min gratuites</a><p>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</p></div>
+          <div className="ligne-appel" data-revele=""><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Parler de mon site, 30 min gratuites</a><p>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</p></div>
         </div>
       </section>
 
@@ -115,7 +115,7 @@ export default function TarifsCharte({ faq }: { faq: { q: string; a: string }[] 
               <li><strong>Article sponsorisé</strong> : pour vous faire connaître des lecteurs d’un site choisi avec vous. Son prix d’achat est refacturé à l’euro près, plus <strong>70 € de sélection et de pose</strong>. Le lien est signalé comme payé, comme Google le demande : il peut vous amener des visiteurs, il ne sert pas à monter dans le classement.</li>
             </ul>
           </div>
-          <div className="ligne-appel" data-revele=""><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Parler de mon SEO, 30 min gratuites</a><p>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</p></div>
+          <div className="ligne-appel" data-revele=""><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Parler de mon SEO, 30 min gratuites</a><p>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</p></div>
         </div>
       </section>
 
@@ -151,7 +151,7 @@ export default function TarifsCharte({ faq }: { faq: { q: string; a: string }[] 
             <div className="formule formule--phare"><h3 className="titre-3">Croissance</h3><p className="formule__prix">890 € HT/mois</p><ul><li>Tout l’Essentiel</li><li>Un deuxième contenu par mois</li><li>Chaque mois, des démarches pour vous faire citer par des sites reconnus, sans achat de liens</li><li>Suivi de votre visibilité locale</li><li>1 h de conseil en visio</li></ul></div>
           </div>
           <p className="note-prix" data-revele="">Sans engagement de durée, préavis de 30 jours. Le Suivi convient à une entreprise qui a déjà son équipe ou son prestataire et veut une mesure indépendante. Sur Google, comptez 6 mois pour des résultats solides : nous le disons avant de facturer, pas après. Côté IA, aucune garantie d’être cité : les moteurs changent de réponse d’un appel à l’autre, et personne ne contrôle leurs choix. Ce qui est garanti, c’est une mesure honnête, refaite à l’identique chaque mois.</p>
-          <div className="ligne-appel" data-revele=""><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Choisir ma formule, 30 min gratuites</a><p>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</p></div>
+          <div className="ligne-appel" data-revele=""><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Choisir ma formule, 30 min gratuites</a><p>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</p></div>
         </div>
       </section>
 
@@ -162,7 +162,7 @@ export default function TarifsCharte({ faq }: { faq: { q: string; a: string }[] 
           <div>
             <h2 className="titre-2">Pack Décollage : <em className="degrade-rose">site + visibilité locale</em></h2>
             <p>Site vitrine « Pro » + Pack visibilité locale, le socle technique IA déjà compris dans le site. L’équipement complet d’un artisan ou d’un commerce qui démarre sa visibilité.</p>
-            <p className="ligne-appel"><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon diagnostic gratuit</a></p>
+            <p className="ligne-appel"><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon diagnostic gratuit</a></p>
           </div>
           <p className="pack__prix"><b>1 690 €</b><s>au lieu de 1 880 €</s></p>
         </div>
@@ -190,7 +190,7 @@ export default function TarifsCharte({ faq }: { faq: { q: string; a: string }[] 
       </tbody></table></div>
           </div>
           <p className="note-prix" data-revele="">Positionnement volontaire : des prix d’indépendant expérimenté, sous les grilles d’agence, pour des livrables mesurés et vérifiables.</p>
-          <div className="ligne-appel" data-revele=""><a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Parler de mon projet, 30 min gratuites</a><p>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</p></div>
+          <div className="ligne-appel" data-revele=""><a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Parler de mon projet, 30 min gratuites</a><p>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</p></div>
         </div>
       </section>
 
@@ -219,7 +219,7 @@ export default function TarifsCharte({ faq }: { faq: { q: string; a: string }[] 
           </div>
           <div className="appel__actions">
             <div className="hero__actions">
-              <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mon diagnostic gratuit</a>
+              <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mon diagnostic gratuit</a>
             </div>
           </div>
         </div>

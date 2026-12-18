@@ -136,7 +136,7 @@ const pillar: PillarPage = {
       "title": "Un prix ferme, sans engagement",
       "text": "30 minutes au téléphone ou autour d'un café : on analyse votre situation, on identifie les actions prioritaires, et vous repartez avec un devis ferme, que vous signiez ou non.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     },
     {
       "type": "h2",
@@ -297,7 +297,7 @@ const pillar: PillarPage = {
       "title": "Parlons de votre projet",
       "text": "Audit gratuit de 30 minutes, réponse à toute demande sous 24 h, et un devis ferme avant tout engagement. Appelez le 07 69 09 39 09 ou choisissez un créneau en ligne : on se déplace partout en Seine-et-Marne.",
       "button": "Réserver mon audit gratuit (30 min)",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

@@ -2,7 +2,7 @@
 // codée du 20/10/2026 (écran partagé : panneau pour se joindre, formulaire à côté ; puis « avant
 // d'écrire »), textes du dictionnaire ui.en.contact, les mêmes que l'ancienne page anglaise.
 import Link from "next/link";
-import { CALENDLY, ui } from "@/lib/i18n";
+import { RDV, ui } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import FormulaireContact from "@/components/charte/FormulaireContact";
 import "@/components/charte/metier.css";
@@ -37,7 +37,7 @@ export default function ContactCharteEn() {
           <div className="formulaire" data-entree="">
             <FormulaireContact locale="en" />
           </div>
-          <a className="creneau" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow" data-entree=""><span className="creneau__ico" aria-hidden="true"><svg><use href="#i-chrono"/></svg></span><span><b>{t.calendlyTitle}</b><small>{t.calendlyDesc}</small></span><span className="creneau__fleche" aria-hidden="true">›</span></a>
+          <a className="creneau" href={RDV} target="_blank" rel="noopener noreferrer nofollow" data-entree=""><span className="creneau__ico" aria-hidden="true"><svg><use href="#i-chrono"/></svg></span><span><b>{t.rdvTitle}</b><small>{t.rdvDesc}</small></span><span className="creneau__fleche" aria-hidden="true">›</span></a>
         </div>
       </section>
 

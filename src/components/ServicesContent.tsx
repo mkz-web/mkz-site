@@ -5,7 +5,7 @@ import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import Button from "@/components/Button";
 
-const CALENDLY = "https://calendly.com/mkz-consulting/30min";
+const RDV = "https://fireflies.ai/@mickael-leclerc/30-mins";
 
 const PageHeader = styled.section`
   padding: 96px 24px 56px;
@@ -244,7 +244,7 @@ export default function ServicesContent() {
             et vous repartez avec un plan d&rsquo;action concret.
           </CTAText>
           <div style={{ marginTop: 32 }}>
-            <Button href={CALENDLY}>R&eacute;server mon audit gratuit</Button>
+            <Button href={RDV}>R&eacute;server mon audit gratuit</Button>
           </div>
         </CTAInner>
       </CTASection>

@@ -10,7 +10,7 @@
 // FAQ générée depuis la page (source unique du visible et du JSON-LD FAQPage).
 
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import AuditGeoScan from "@/components/audit/AuditGeoScan";
 import { formulaireGeo } from "@/lib/webmcp-formulaires";
@@ -110,7 +110,7 @@ export default function AuditGeoCharte({ faq }: { faq: { q: string; a: string }[
             <img className="signature__photo" src="/images/charte/mickael-480.webp" width="480" height="480" loading="lazy" alt="Mickaël Leclerc, fondateur de MKZ" />
             <h2 className="titre-2">On lit vos réponses <em className="degrade">ensemble</em> ?</h2>
             <p className="chapeau">30 minutes gratuites avec Mickaël : on regarde ce que l’IA a répondu sur votre métier, pourquoi, et ce qui peut le changer. Que vous travailliez avec nous ou non.</p>
-            <a className="bouton bouton--plein" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow">Réserver mes 30 minutes gratuites</a>
+            <a className="bouton bouton--plein" href={RDV} target="_blank" rel="noopener noreferrer nofollow">Réserver mes 30 minutes gratuites</a>
           </div>
         </div>
       </section>

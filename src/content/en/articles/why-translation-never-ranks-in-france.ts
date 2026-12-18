@@ -178,7 +178,7 @@ const article: Article = {
       title: "Want me to run this check on your site?",
       text: "Thirty minutes, free. I take your French pages, run the keyword comparison above, and tell you whether your targeting is the problem. You keep the findings whether or not you hire me.",
       button: "Book a free 30-min review",
-      href: "https://calendly.com/mkz-consulting/30min",
+      href: "https://fireflies.ai/@mickael-leclerc/30-mins",
     },
   ],
   faq: [

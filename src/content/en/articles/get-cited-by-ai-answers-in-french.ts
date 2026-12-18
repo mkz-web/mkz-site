@@ -234,7 +234,7 @@ const article: Article = {
       title: "Want your AI visibility baseline measured?",
       text: "Thirty minutes, free. We check whether AI crawlers can reach you, then count how often French and English AI answers cite you today. You keep the numbers either way.",
       button: "Book a free 30-min review",
-      href: "https://calendly.com/mkz-consulting/30min",
+      href: "https://fireflies.ai/@mickael-leclerc/30-mins",
     },
   ],
   faq: [

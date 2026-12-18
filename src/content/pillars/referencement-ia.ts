@@ -191,7 +191,7 @@ const pillar: PillarPage = {
       title: "Vous êtes cité, ou pas ? On peut le vérifier en 30 minutes.",
       text: "Audit gratuit et sans engagement : nous interrogeons ChatGPT, Perplexity et Google sur vos requêtes métier devant vous, et vous repartez avec la liste de ce qui vous empêche d'être repris.",
       button: "Réserver mon audit gratuit",
-      href: "https://calendly.com/mkz-consulting/30min",
+      href: "https://fireflies.ai/@mickael-leclerc/30-mins",
     },
 
     {

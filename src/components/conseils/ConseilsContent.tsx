@@ -8,7 +8,7 @@ import Button from "@/components/Button";
 import { ArticleCard, CardsGrid, type ArticleCardData } from "./cards";
 import { renderInline } from "@/components/article/ArticleRenderer";
 
-const CALENDLY = "https://calendly.com/mkz-consulting/30min";
+const RDV = "https://fireflies.ai/@mickael-leclerc/30-mins";
 
 export interface CategoryCardData {
   slug: string;
@@ -301,7 +301,7 @@ export default function ConseilsContent({
             {t.ctaTitleAfter}
           </CtaTitle>
           <CtaText>{t.ctaText}</CtaText>
-          <Button href={CALENDLY}>{t.ctaButton}</Button>
+          <Button href={RDV}>{t.ctaButton}</Button>
           <CtaAlt>
             {t.tools.before} <a href={t.tools.href}>{t.tools.label}</a>.
           </CtaAlt>

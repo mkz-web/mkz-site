@@ -464,7 +464,7 @@ const article: Article = {
       "title": "30 minutes pour y voir clair sur votre visibilité Google",
       "text": "Audit gratuit, sans engagement : on regarde ensemble votre Search Console (ou on l'installe avec vous) et on vous dit ce qui rapporterait le plus, chiffres à l'appui.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     }
   ],
   "faq": [

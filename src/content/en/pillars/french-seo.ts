@@ -203,7 +203,7 @@ const pillar: PillarPage = {
       title: "Where your site really stands in France, in thirty minutes",
       text: "Thirty minutes, free. I look at your French pages, your hreflang, and whether French AI answers ever cite you. You leave with the findings and a plan, whether or not you work with me.",
       button: "Book a free 30-min review",
-      href: "https://calendly.com/mkz-consulting/30min",
+      href: "https://fireflies.ai/@mickael-leclerc/30-mins",
     },
   ],
   faq: [

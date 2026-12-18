@@ -193,7 +193,7 @@ const article: Article = {
       "title": "Vous préférez que quelqu'un s'en occupe ?",
       "text": "Audit gratuit de 30 minutes : on regarde votre robots.txt réellement servi, vos données structurées, et ce que les moteurs IA répondent aujourd'hui sur votre métier. Vous repartez avec les priorités, dans l'ordre.",
       "button": "Réserver mon audit gratuit",
-      "href": "https://calendly.com/mkz-consulting/30min"
+      "href": "https://fireflies.ai/@mickael-leclerc/30-mins"
     },
     {
       "type": "h2",

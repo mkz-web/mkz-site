@@ -1,11 +1,11 @@
 // Page /contact/ à la nouvelle charte (maquette codée du 20/10/2026).
 // Écart voulu : formulaire branché (FormulaireContact : Web3Forms, sujet prérempli par ?sujet=,
-// événement GA4 envoi_contact), liens internes en next/link, Calendly en nofollow.
+// événement GA4 envoi_contact), liens internes en next/link, Fireflies en nofollow.
 // Composant GÉNÉRÉ depuis la maquette (contact.html, version du 20/10/2026) par construire-page.mjs,
 // puis branché sur les données du site ; les écarts voulus sont listés ci-dessus.
 
 import Link from "next/link";
-import { CALENDLY } from "@/lib/i18n";
+import { RDV } from "@/lib/i18n";
 import ChartePage from "@/components/charte/ChartePage";
 import FormulaireContact from "@/components/charte/FormulaireContact";
 import "@/components/charte/metier.css";
@@ -32,7 +32,7 @@ export default function ContactCharte() {
           <div className="formulaire" data-entree="">
             <FormulaireContact />
           </div>
-          <a className="creneau" href={CALENDLY} target="_blank" rel="noopener noreferrer nofollow" data-entree=""><span className="creneau__ico" aria-hidden="true"><svg><use href="#i-chrono"/></svg></span><span><b>Réserver un créneau</b><small>Audit gratuit de 30 min, sans engagement</small></span><span className="creneau__fleche" aria-hidden="true">›</span></a>
+          <a className="creneau" href={RDV} target="_blank" rel="noopener noreferrer nofollow" data-entree=""><span className="creneau__ico" aria-hidden="true"><svg><use href="#i-chrono"/></svg></span><span><b>Réserver un créneau</b><small>Audit gratuit de 30 min, sans engagement</small></span><span className="creneau__fleche" aria-hidden="true">›</span></a>
         </div>
       </section>
 

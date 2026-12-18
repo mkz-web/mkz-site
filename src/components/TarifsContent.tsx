@@ -5,7 +5,7 @@ import styled from "@emotion/styled";
 import { theme } from "@/lib/theme";
 import Button from "@/components/Button";
 
-const CALENDLY = "https://calendly.com/mkz-consulting/30min";
+const RDV = "https://fireflies.ai/@mickael-leclerc/30-mins";
 // Le formulaire de contact lit ?sujet= et pré-remplit le champ (ContactForm).
 const TEST_IA = "/contact/?sujet=" + encodeURIComponent("Test gratuit « Votre nom sort-il ? »");
 
@@ -707,7 +707,7 @@ export default function TarifsContent({ faq }: { faq: TarifsFaqItem[] }) {
           et de 100 à 500&nbsp;€/mois en agence.
         </Note>
         <GroupCta>
-          <Button href={CALENDLY}>Parler de mon site, 30 min gratuites</Button>
+          <Button href={RDV}>Parler de mon site, 30 min gratuites</Button>
           <span>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</span>
         </GroupCta>
       </Section>
@@ -782,7 +782,7 @@ export default function TarifsContent({ faq }: { faq: TarifsFaqItem[] }) {
           </IncludedGrid>
         </IncludedBand>
         <GroupCta>
-          <Button href={CALENDLY}>Parler de mon SEO, 30 min gratuites</Button>
+          <Button href={RDV}>Parler de mon SEO, 30 min gratuites</Button>
           <span>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</span>
         </GroupCta>
       </Section>
@@ -906,7 +906,7 @@ export default function TarifsContent({ faq }: { faq: TarifsFaqItem[] }) {
           l&rsquo;identique chaque mois.
         </Note>
         <GroupCta>
-          <Button href={CALENDLY}>Choisir ma formule, 30 min gratuites</Button>
+          <Button href={RDV}>Choisir ma formule, 30 min gratuites</Button>
           <span>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</span>
         </GroupCta>
       </Section>
@@ -922,7 +922,7 @@ export default function TarifsContent({ faq }: { faq: TarifsFaqItem[] }) {
               d&rsquo;un commerce qui démarre sa visibilité.
             </PackText>
             <div style={{ marginTop: 18 }}>
-              <Button href={CALENDLY}>Réserver mon diagnostic gratuit</Button>
+              <Button href={RDV}>Réserver mon diagnostic gratuit</Button>
             </div>
           </PackBody>
           <PackPrice>
@@ -981,7 +981,7 @@ export default function TarifsContent({ faq }: { faq: TarifsFaqItem[] }) {
           grilles d&rsquo;agence, pour des livrables mesurés et vérifiables.
         </Note>
         <GroupCta>
-          <Button href={CALENDLY}>Parler de mon projet, 30 min gratuites</Button>
+          <Button href={RDV}>Parler de mon projet, 30 min gratuites</Button>
           <span>ou <a href="tel:+33769093909">07 69 09 39 09</a>, on décroche</span>
         </GroupCta>
       </Section>
@@ -1009,7 +1009,7 @@ export default function TarifsContent({ faq }: { faq: TarifsFaqItem[] }) {
             Sans engagement.
           </CTAText>
           <div style={{ marginTop: 32 }}>
-            <Button href={CALENDLY}>Réserver mon diagnostic gratuit</Button>
+            <Button href={RDV}>Réserver mon diagnostic gratuit</Button>
           </div>
         </CTAInner>
       </CTASection>
